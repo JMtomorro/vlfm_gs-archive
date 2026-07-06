@@ -1,4 +1,4 @@
-# Usage (from repo root project/vlfm):
+# Usage (from repo root project/vlfm_gs):
 #   cp docker/.env.example docker/.env   # edit paths if needed
 #   docker compose -f docker/docker-compose.yml build
 #   docker compose -f docker/docker-compose.yml run --rm vlfm bash
@@ -19,7 +19,8 @@ services:
     # VLM Flask servers on localhost:12181-12184 started in another terminal.
     network_mode: host
     environment:
-      PYTHONPATH: /workspace/vlfm
+      VLFM_WORKDIR: /workspace/project/vlfm_gs
+      PYTHONPATH: /workspace/project/vlfm_gs
       NUMBA_DISABLE_JIT: "1"
       MOBILE_SAM_CHECKPOINT: data/mobile_sam.pt
       GROUNDING_DINO_WEIGHTS: data/groundingdino_swint_ogc.pth
@@ -30,21 +31,23 @@ services:
       VLM_GPU_SAM: ${VLM_GPU_SAM:-2}
       VLM_GPU_YOLO: ${VLM_GPU_YOLO:-3}
       VLFM_HABITAT_GPU: ${VLFM_HABITAT_GPU:-3}
+    entrypoint: ["/workspace/project/vlfm_gs/docker/entrypoint.sh"]
     volumes:
-      # Live code edits without rebuild (includes data/pointnav_weights.pth)
-      - ..:/workspace/vlfm
+      # Live code edits without rebuild. Mounting the project parent keeps
+      # vlfm_gs/data -> ../vlfm/data valid inside the container.
+      - ../..:/workspace/project
       # Persist HuggingFace / torch hub / LAVIS downloads across container recreations
       - ${VLFM_CACHE}:/root/.cache
       # HM3D scenes (read-only). minival/* are often absolute symlinks into HM3D_RAW.
-      - ${HM3D_SCENES}:/workspace/vlfm/data/scene_datasets/hm3d_v0.2:ro
+      - ${HM3D_SCENES}:/workspace/project/vlfm/data/scene_datasets/hm3d_v0.2:ro
       - ${HM3D_RAW}:${HM3D_RAW}:ro
       # Paper eval: v1 episodes use scene_id hm3d/val/... (not hm3d_v0.2)
-      - ${HM3D_RAW}/val:/workspace/vlfm/data/scene_datasets/hm3d/val:ro
-      - ${HM3D_RAW}/hm3d_annotated_basis.scene_dataset_config.json:/workspace/vlfm/data/scene_datasets/hm3d/hm3d_annotated_basis.scene_dataset_config.json:ro
+      - ${HM3D_RAW}/val:/workspace/project/vlfm/data/scene_datasets/hm3d/val:ro
+      - ${HM3D_RAW}/hm3d_annotated_basis.scene_dataset_config.json:/workspace/project/vlfm/data/scene_datasets/hm3d/hm3d_annotated_basis.scene_dataset_config.json:ro
       # ObjectNav episodes
-      - ${OBJECTNAV_DATA}:/workspace/vlfm/data/datasets/objectnav/hm3d/v2:ro
-      - ${OBJECTNAV_V1_DATA}:/workspace/vlfm/data/datasets/objectnav/hm3d/v1:ro
-    working_dir: /workspace/vlfm
+      - ${OBJECTNAV_DATA}:/workspace/project/vlfm/data/datasets/objectnav/hm3d/v2:ro
+      - ${OBJECTNAV_V1_DATA}:/workspace/project/vlfm/data/datasets/objectnav/hm3d/v1:ro
+    working_dir: /workspace/project/vlfm_gs
     stdin_open: true
     tty: true
     shm_size: "8gb"

@@ -3,7 +3,8 @@
 # Pin each model to a separate GPU by default (0-3).
 set -euo pipefail
 
-cd /workspace/vlfm
+VLFM_WORKDIR="${VLFM_WORKDIR:-/workspace/vlfm}"
+cd "${VLFM_WORKDIR}"
 
 export VLFM_PYTHON=${VLFM_PYTHON:-/opt/conda/envs/vlfm/bin/python}
 export MOBILE_SAM_CHECKPOINT=${MOBILE_SAM_CHECKPOINT:-data/mobile_sam.pt}

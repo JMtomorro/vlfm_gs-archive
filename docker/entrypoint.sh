@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-cd /workspace/vlfm
-export PYTHONPATH="/workspace/vlfm:${PYTHONPATH:-}"
+VLFM_WORKDIR="${VLFM_WORKDIR:-/workspace/vlfm}"
+cd "${VLFM_WORKDIR}"
+export PYTHONPATH="${VLFM_WORKDIR}:${PYTHONPATH:-}"
 export NUMBA_DISABLE_JIT=1
 
 # Pin numba/numpy and patch frontier_exploration for all Python workers (see vlfm issue #81)
 SITE="$("${VLFM_PYTHON}" -c 'import site; print(site.getsitepackages()[0])')"
-install -m 644 /workspace/vlfm/docker/sitecustomize.py "${SITE}/sitecustomize.py"
+install -m 644 "${VLFM_WORKDIR}/docker/sitecustomize.py" "${SITE}/sitecustomize.py"
 # Force pin: unpinned numba (e.g. 0.60) breaks frontier_exploration @njit kernels.
 "${VLFM_PYTHON}" -m pip install -q --no-cache-dir --force-reinstall \
     "numpy==1.26.4" "numba==0.58.1" "llvmlite==0.41.1"

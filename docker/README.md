@@ -21,7 +21,7 @@
 3. 宿主机已有数据（可复用 `habitat-lab/data/`）：
    - HM3D v0.2 场景
    - ObjectNav HM3D **v2** episodes（含 `val_mini`）
-4. `project/vlfm/data/` 下权重（在项目根目录执行）：
+4. `project/vlfm/data/` 下权重（`vlfm_gs/data` 是指向它的软链）：
 
 ```bash
 cd /home/sjm/Habitat/project/vlfm/data
@@ -48,7 +48,7 @@ docker run --rm --gpus all nvidia/cuda:11.7.1-base-ubuntu22.04 nvidia-smi
 ## 1. 配置路径
 
 ```bash
-cd /home/sjm/Habitat/project/vlfm
+cd /home/sjm/Habitat/project/vlfm_gs
 cp docker/.env.example docker/.env
 # 按需修改 HM3D_SCENES / OBJECTNAV_DATA
 ```
@@ -132,7 +132,9 @@ python -m vlfm.run \
 
 | 容器路径 | 来源 |
 |----------|------|
-| `/workspace/vlfm` | 整个 `project/vlfm`（代码 + `data/` 权重） |
+| `/workspace/project` | 整个宿主机 `project/` 目录 |
+| `/workspace/project/vlfm_gs` | 当前实验代码目录，作为 `VLFM_WORKDIR` |
+| `/workspace/project/vlfm` | 原 VLFM 基线目录，提供 `data/` 与 `yolov7/` 软链目标 |
 | `data/scene_datasets/hm3d_v0.2` | 宿主机 HM3D 场景 |
 | `${HM3D_RAW}`（同宿主机绝对路径） | minival 绝对 symlink 的目标目录 |
 | `data/datasets/objectnav/hm3d/v2` | 宿主机 ObjectNav v2 |

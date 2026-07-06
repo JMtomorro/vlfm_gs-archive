@@ -7,8 +7,9 @@ os.environ["NUMBA_DISABLE_JIT"] = "1"
 
 import sys
 
-if "/workspace/vlfm" not in sys.path:
-    sys.path.insert(0, "/workspace/vlfm")
+vlfm_workdir = os.environ.get("VLFM_WORKDIR", "/workspace/vlfm")
+if vlfm_workdir not in sys.path:
+    sys.path.insert(0, vlfm_workdir)
 
 try:
     import vlfm.utils.frontier_numba_patch  # noqa: F401

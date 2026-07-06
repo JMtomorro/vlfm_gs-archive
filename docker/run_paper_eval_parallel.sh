@@ -69,6 +69,7 @@ echo "Starting ${NUM_WORKERS} parallel eval workers (habitat sim on GPU 0-3)."
 echo "Expected wall time: ~8-12h (vs ~30-40h single-GPU). VLM shared across workers."
 echo "Logs: ${LOG_DIR}/worker_*.log"
 
+CONTAINER_WORKDIR="${VLFM_CONTAINER_WORKDIR:-/workspace/project/vlfm_gs}"
 PIDS=()
 for ((i=0; i<NUM_WORKERS; i++)); do
   scenes="${SCENE_GROUPS[$i]}"
@@ -78,9 +79,9 @@ for ((i=0; i<NUM_WORKERS; i++)); do
   echo "  worker ${i}: GPU ${gpu}, scenes ${scenes}"
   docker compose -f docker/docker-compose.yml -f docker/docker-compose.gpu.yml run --rm \
     -e CUDA_VISIBLE_DEVICES="${gpu}" \
-    -e VLFM_EVAL_PROGRESS_FILE="/workspace/vlfm/eval_logs/worker_${i}.progress" \
+    -e VLFM_EVAL_PROGRESS_FILE="${CONTAINER_WORKDIR}/eval_logs/worker_${i}.progress" \
     vlfm bash -lc "
-cd /workspace/vlfm && python -m vlfm.run \
+cd \"\${VLFM_WORKDIR:-${CONTAINER_WORKDIR}}\" && python -m vlfm.run \
   habitat_baselines.evaluate=True \
   habitat_baselines.eval.split=val \
   habitat_baselines.test_episode_count=-1 \

@@ -2,7 +2,8 @@
 # Minimal ObjectNav smoke test inside the container (needs VLM servers in another shell).
 set -euo pipefail
 
-cd /workspace/vlfm
+VLFM_WORKDIR="${VLFM_WORKDIR:-/workspace/vlfm}"
+cd "${VLFM_WORKDIR}"
 
 SMOKE_EP=data/smoke_episodes/hm3d/minival_smoke.json.gz
 SCENE=data/scene_datasets/hm3d_v0.2/val/00808-y9hTuugGdiq/y9hTuugGdiq.basis.glb

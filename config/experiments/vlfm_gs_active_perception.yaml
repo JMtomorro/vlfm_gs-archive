@@ -1,0 +1,33 @@
+# @package _global_
+
+defaults:
+  - vlfm_objectnav_hm3d
+  - _self_
+
+habitat_baselines:
+  rl:
+    policy:
+      name: "HabitatITMPolicyV2GSActive"
+
+gs_active_perception:
+  enabled: false
+  backend: "gsplat"
+  tau_opacity: 0.3
+  dbscan_eps_deg: 8.0
+  dbscan_min_samples: 10
+  panorama_yaw_min_deg: -180
+  panorama_yaw_max_deg: 180
+  panorama_pitch_min_deg: -60
+  panorama_pitch_max_deg: 60
+  panorama_yaw_step_deg: 15
+  panorama_pitch_step_deg: 15
+  render_width: 120
+  render_height: 150
+  max_active_actions_per_decision: 1
+  min_steps_between_active_sensing: 5
+  min_low_opacity_cluster_area: 50
+  max_extra_sensing_ratio: 0.15
+  allow_turn_actions: true
+  allow_look_actions: true
+  debug: true
+  debug_dir: "outputs/gs_active_debug"

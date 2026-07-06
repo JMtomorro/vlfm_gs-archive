@@ -21,6 +21,7 @@ from torch import Tensor
 from vlfm.utils.geometry_utils import xyz_yaw_to_tf_matrix
 from vlfm.vlm.grounding_dino import ObjectDetections
 
+from ..gs_active_perception.active_perception_policy_wrapper import GSActivePerceptionMixin
 from ..mapping.obstacle_map import ObstacleMap
 from .base_objectnav_policy import BaseObjectNavPolicy, VLFMConfig
 from .itm_policy import ITMPolicy, ITMPolicyV2, ITMPolicyV3
@@ -120,6 +121,13 @@ class HabitatMixin:
         kwargs["device"] = torch.device(
             f"cuda:{gpu_id}" if torch.cuda.is_available() else "cpu"
         )
+
+        kwargs["gs_active_config"] = config.get("gs_active_perception", None)
+        kwargs["gs_active_orig_action_space"] = kwargs_unused.get("orig_action_space", kwargs_unused.get("action_space"))
+        kwargs["gs_active_action_names"] = _get_action_names_from_config(config)
+        kwargs["gs_active_turn_angle_deg"] = _get_turn_angle_deg(config)
+        kwargs["gs_active_look_angle_deg"] = _get_look_angle_deg(config)
+        kwargs["gs_active_full_config"] = config
 
         return cls(**kwargs)
 
@@ -282,8 +290,53 @@ class HabitatITMPolicyV2(HabitatMixin, ITMPolicyV2):
 
 
 @baseline_registry.register_policy
+class HabitatITMPolicyV2GSActive(GSActivePerceptionMixin, HabitatMixin, ITMPolicyV2):
+    pass
+
+
+@baseline_registry.register_policy
 class HabitatITMPolicyV3(HabitatMixin, ITMPolicyV3):
     pass
+
+
+def _get_action_names_from_config(config: DictConfig) -> Union[list[str], None]:
+    try:
+        actions = config.habitat.task.actions
+    except (AttributeError, KeyError):
+        return None
+    try:
+        return list(actions.keys())
+    except AttributeError:
+        return None
+
+
+def _get_turn_angle_deg(config: DictConfig) -> float:
+    for path in (
+        ("habitat", "simulator", "turn_angle"),
+        ("habitat", "task", "lab_sensors", "base_explorer", "turn_angle"),
+    ):
+        value = _get_nested_config_value(config, path)
+        if value is not None:
+            return float(value)
+    return 30.0
+
+
+def _get_look_angle_deg(config: DictConfig) -> float:
+    for action_name in ("look_up", "look_down"):
+        value = _get_nested_config_value(config, ("habitat", "task", "actions", action_name, "tilt_angle"))
+        if value is not None:
+            return float(value)
+    return 30.0
+
+
+def _get_nested_config_value(config: DictConfig, path: tuple[str, ...]) -> Union[Any, None]:
+    current: Any = config
+    for key in path:
+        try:
+            current = current[key]
+        except (AttributeError, KeyError, TypeError):
+            return None
+    return current
 
 
 @dataclass

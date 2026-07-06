@@ -22,9 +22,10 @@ fi
 HABITAT_GPU="${VLFM_HABITAT_GPU:-3}"
 LOG_DIR="${ROOT}/eval_logs"
 mkdir -p "$LOG_DIR"
-PROGRESS_FILE="/workspace/vlfm/eval_logs/single.progress"
+CONTAINER_WORKDIR="${VLFM_CONTAINER_WORKDIR:-/workspace/project/vlfm_gs}"
+PROGRESS_FILE="${CONTAINER_WORKDIR}/eval_logs/single.progress"
 
-PY_CMD="cd /workspace/vlfm && python -m vlfm.run habitat_baselines.evaluate=True habitat_baselines.eval.split=val habitat_baselines.test_episode_count=${COUNT} habitat_baselines.num_environments=1 habitat_baselines.load_resume_state_config=False habitat_baselines.torch_gpu_id=${HABITAT_GPU} habitat.simulator.habitat_sim_v0.gpu_device_id=${HABITAT_GPU}"
+PY_CMD="cd \"\${VLFM_WORKDIR:-${CONTAINER_WORKDIR}}\" && python -m vlfm.run habitat_baselines.evaluate=True habitat_baselines.eval.split=val habitat_baselines.test_episode_count=${COUNT} habitat_baselines.num_environments=1 habitat_baselines.load_resume_state_config=False habitat_baselines.torch_gpu_id=${HABITAT_GPU} habitat.simulator.habitat_sim_v0.gpu_device_id=${HABITAT_GPU}"
 
 COMPOSE="docker compose -f docker/docker-compose.yml -f docker/docker-compose.gpu.yml run --rm -it -e VLFM_EVAL_PROGRESS_FILE=${PROGRESS_FILE} vlfm bash -lc \"$PY_CMD\""
 
