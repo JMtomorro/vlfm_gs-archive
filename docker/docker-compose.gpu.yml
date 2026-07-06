@@ -1,0 +1,10 @@
+# Enable GPU via nvidia-container-toolkit (Compose v2 / Docker 19.03+).
+# Merge with base compose:
+#   docker compose -f docker/docker-compose.yml -f docker/docker-compose.gpu.yml run --rm vlfm bash
+
+services:
+  vlfm:
+    gpus: all
+    environment:
+      NVIDIA_VISIBLE_DEVICES: ${NVIDIA_VISIBLE_DEVICES:-all}
+      NVIDIA_DRIVER_CAPABILITIES: compute,utility,graphics

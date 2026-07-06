@@ -1,0 +1,50 @@
+# Usage (from repo root project/vlfm):
+#   cp docker/.env.example docker/.env   # edit paths if needed
+#   docker compose -f docker/docker-compose.yml build
+#   docker compose -f docker/docker-compose.yml run --rm vlfm bash
+#
+# GPU (recommended for VLFM):
+#   docker compose -f docker/docker-compose.yml -f docker/docker-compose.gpu.yml run --rm vlfm bash
+#
+# CPU-only sanity check (imports / dummy_policy, no nvidia-container-toolkit needed):
+#   docker compose -f docker/docker-compose.yml run --rm vlfm bash
+
+services:
+  vlfm:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: vlfm:habitat0.2.4
+    # Separate `docker compose run` sessions need host networking so eval can reach
+    # VLM Flask servers on localhost:12181-12184 started in another terminal.
+    network_mode: host
+    environment:
+      PYTHONPATH: /workspace/vlfm
+      NUMBA_DISABLE_JIT: "1"
+      MOBILE_SAM_CHECKPOINT: data/mobile_sam.pt
+      GROUNDING_DINO_WEIGHTS: data/groundingdino_swint_ogc.pth
+      HF_HOME: /root/.cache/huggingface
+      TORCH_HOME: /root/.cache/torch
+      VLM_GPU_GDINO: ${VLM_GPU_GDINO:-0}
+      VLM_GPU_ITM: ${VLM_GPU_ITM:-1}
+      VLM_GPU_SAM: ${VLM_GPU_SAM:-2}
+      VLM_GPU_YOLO: ${VLM_GPU_YOLO:-3}
+      VLFM_HABITAT_GPU: ${VLFM_HABITAT_GPU:-3}
+    volumes:
+      # Live code edits without rebuild (includes data/pointnav_weights.pth)
+      - ..:/workspace/vlfm
+      # Persist HuggingFace / torch hub / LAVIS downloads across container recreations
+      - ${VLFM_CACHE}:/root/.cache
+      # HM3D scenes (read-only). minival/* are often absolute symlinks into HM3D_RAW.
+      - ${HM3D_SCENES}:/workspace/vlfm/data/scene_datasets/hm3d_v0.2:ro
+      - ${HM3D_RAW}:${HM3D_RAW}:ro
+      # Paper eval: v1 episodes use scene_id hm3d/val/... (not hm3d_v0.2)
+      - ${HM3D_RAW}/val:/workspace/vlfm/data/scene_datasets/hm3d/val:ro
+      - ${HM3D_RAW}/hm3d_annotated_basis.scene_dataset_config.json:/workspace/vlfm/data/scene_datasets/hm3d/hm3d_annotated_basis.scene_dataset_config.json:ro
+      # ObjectNav episodes
+      - ${OBJECTNAV_DATA}:/workspace/vlfm/data/datasets/objectnav/hm3d/v2:ro
+      - ${OBJECTNAV_V1_DATA}:/workspace/vlfm/data/datasets/objectnav/hm3d/v1:ro
+    working_dir: /workspace/vlfm
+    stdin_open: true
+    tty: true
+    shm_size: "8gb"
