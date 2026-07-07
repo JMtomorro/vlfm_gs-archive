@@ -22,15 +22,21 @@ class GaussianMemory:
     def __init__(
         self,
         backend: str = "proxy",
-        max_points: int = 8000,
+        max_points: int = 2500,
         sample_stride: Optional[int] = None,
-        initial_opacity: float = 0.55,
-        max_render_points: int = 4096,
+        initial_opacity: float = 0.18,
+        max_render_points: int = 1536,
+        scale_multiplier: float = 0.9,
+        min_scale: float = 0.01,
+        max_scale: float = 0.2,
     ) -> None:
         self.backend = backend
         self.max_points = int(max_points)
         self.sample_stride = sample_stride
         self.initial_opacity = float(initial_opacity)
+        self.scale_multiplier = float(scale_multiplier)
+        self.min_scale = float(min_scale)
+        self.max_scale = float(max_scale)
         self.renderer = GaussianRenderer(backend=backend, max_render_points=max_render_points)
         self.reset()
 
@@ -60,7 +66,7 @@ class GaussianMemory:
         rgb_np = np.asarray(rgb)
         depth_m = _depth_to_meters(depth, intrinsics.min_depth, intrinsics.max_depth)
         height, width = depth_m.shape
-        stride = self.sample_stride or max(1, min(height, width) // 64)
+        stride = self.sample_stride or max(1, min(height, width) // 48)
         valid = np.isfinite(depth_m) & (depth_m > intrinsics.min_depth) & (depth_m < intrinsics.max_depth)
         if valid_mask is not None:
             valid &= np.asarray(valid_mask, dtype=bool)
@@ -97,7 +103,13 @@ class GaussianMemory:
         if rgb_float.max() > 1.0:
             rgb_float /= 255.0
         colors = rgb_float[grid_y[sampled_valid], grid_x[sampled_valid], :3].clip(0.0, 1.0)
-        scales = np.clip(z / max((float(intrinsics.fx) + float(intrinsics.fy)) * 0.5, 1.0), 0.02, 0.25)
+        focal_mean = max((float(intrinsics.fx) + float(intrinsics.fy)) * 0.5, 1.0)
+        pixel_footprint = z * float(stride) / focal_mean
+        scales = np.clip(
+            pixel_footprint * self.scale_multiplier,
+            self.min_scale,
+            self.max_scale,
+        )
         opacities = np.full((points_world.shape[0],), self.initial_opacity, dtype=np.float32)
 
         self.means = np.concatenate([self.means, points_world.astype(np.float32)], axis=0)

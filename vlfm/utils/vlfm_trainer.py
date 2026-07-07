@@ -1,7 +1,9 @@
 # Copyright (c) 2023 Boston Dynamics AI Institute LLC. All rights reserved.
 
 import os
+from pathlib import Path
 import sys
+from datetime import datetime
 from collections import defaultdict
 from typing import Any, Dict, List
 
@@ -43,6 +45,35 @@ from omegaconf import OmegaConf
 def extract_scalars_from_info(info: Dict[str, Any]) -> Dict[str, float]:
     info_filtered = {k: v for k, v in info.items() if not isinstance(v, list)}
     return extract_scalars_from_info_habitat(info_filtered)
+
+
+def _existing_video_files(video_dir: str) -> set[Path]:
+    path = Path(video_dir)
+    if not path.exists():
+        return set()
+    return {p.resolve() for p in path.glob("*.mp4")}
+
+
+def _rename_latest_video(video_dir: str, episode_id: str) -> None:
+    before = getattr(_rename_latest_video, "_before", set())
+    current = _existing_video_files(video_dir)
+    created = sorted(current - before, key=lambda p: p.stat().st_mtime)
+    if not created:
+        return
+    newest = created[-1]
+    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    target = newest.with_name(f"episode{episode_id}_{timestamp}{newest.suffix}")
+    suffix = 1
+    while target.exists():
+        target = newest.with_name(f"episode{episode_id}_{timestamp}_{suffix}{newest.suffix}")
+        suffix += 1
+    newest.rename(target)
+
+
+def _generate_video_with_stable_name(*, video_dir: str, episode_id: str, **kwargs: Any) -> None:
+    _rename_latest_video._before = _existing_video_files(video_dir)
+    generate_video(video_dir=video_dir, episode_id=episode_id, **kwargs)
+    _rename_latest_video(video_dir, episode_id)
 
 
 @baseline_registry.register_trainer(name="vlfm")
@@ -296,7 +327,7 @@ class VLFMTrainer(PPOTrainer):
 
                     if len(self.config.habitat_baselines.eval.video_option) > 0:
                         rgb_frames[i] = hab_vis.flush_frames(failure_cause)
-                        generate_video(
+                        _generate_video_with_stable_name(
                             video_option=self.config.habitat_baselines.eval.video_option,
                             video_dir=self.config.habitat_baselines.video_dir,
                             images=rgb_frames[i],

@@ -1,9 +1,8 @@
-"""Small Gaussian-like proxy renderer for active perception smoke tests.
+"""Gaussian render backends for active perception.
 
-The proxy backend uses VLFM's camera convention: local +X is forward, +Y is
-left, and +Z is up. It is not a full differentiable 3D Gaussian Splatting
-renderer; it exists to keep the policy integration testable when gsplat or a
-CUDA rasterizer is unavailable.
+The fallback proxy backend uses VLFM's camera convention: local +X is forward,
++Y is left, and +Z is up. When available, gsplat or diff-gaussian rasterization
+can be used for true CUDA splatting instead of the proxy renderer.
 """
 
 from dataclasses import dataclass
@@ -55,6 +54,18 @@ class GaussianRenderer:
         backend, fallback_reason = self._resolve_backend()
         self.last_backend = backend
         self.last_fallback_reason = fallback_reason
+        if backend == "gsplat":
+            native = self._render_gsplat(cloud, camera_pose, width, height, fx, fy)
+            if native is not None:
+                return native
+            backend = "proxy"
+            fallback_reason = self.last_fallback_reason
+        if backend == "diff_gaussian":
+            native = self._render_diff_gaussian(cloud, camera_pose, width, height, fx, fy)
+            if native is not None:
+                return native
+            backend = "proxy"
+            fallback_reason = self.last_fallback_reason
         return self._render_proxy(cloud, camera_pose, width, height, fx, fy, fallback_reason)
 
     def _resolve_backend(self) -> Tuple[str, Optional[str]]:
@@ -62,12 +73,20 @@ class GaussianRenderer:
         if backend == "proxy":
             return "proxy", None
         if backend == "gsplat":
+            if not _module_available("torch"):
+                return "proxy", "torch is unavailable; using proxy rendering"
+            if not _torch_cuda_available():
+                return "proxy", "CUDA is unavailable; using proxy rendering"
             if _module_available("gsplat"):
-                return "proxy", "gsplat import succeeded, but v1 active perception uses proxy rendering"
+                return "gsplat", None
             return "proxy", "gsplat is unavailable; using proxy rendering"
         if backend in {"diff_gaussian", "diff-gaussian"}:
+            if not _module_available("torch"):
+                return "proxy", "torch is unavailable; using proxy rendering"
+            if not _torch_cuda_available():
+                return "proxy", "CUDA is unavailable; using proxy rendering"
             if _module_available("diff_gaussian_rasterization"):
-                return "proxy", "diff_gaussian import succeeded, but v1 active perception uses proxy rendering"
+                return "diff_gaussian", None
             return "proxy", "diff_gaussian_rasterization is unavailable; using proxy rendering"
         return "proxy", f"unsupported backend '{self.requested_backend}'; using proxy rendering"
 
@@ -120,6 +139,7 @@ class GaussianRenderer:
         cy = float(height - 1) / 2.0
         transmittance = np.ones((height, width), dtype=np.float32)
         weighted_depth = np.zeros((height, width), dtype=np.float32)
+        weighted_rgb = np.zeros((height, width, 3), dtype=np.float32)
 
         for point, color, alpha_base, scale in zip(camera_points, colors, opacities, scales):
             x_forward = max(float(point[0]), self.min_depth)
@@ -138,13 +158,14 @@ class GaussianRenderer:
             alpha = (float(alpha_base) * np.exp(-0.5 * dist2 / (sigma * sigma))).clip(0.0, 0.995)
             local_t = transmittance[y0:y1, x0:x1]
             weights = local_t * alpha
-            rgb[y0:y1, x0:x1] += weights[..., None] * color[None, None, :]
+            weighted_rgb[y0:y1, x0:x1] += weights[..., None] * color[None, None, :]
             weighted_depth[y0:y1, x0:x1] += weights * x_forward
             transmittance[y0:y1, x0:x1] = local_t * (1.0 - alpha)
 
         opacity = (1.0 - transmittance).clip(0.0, 1.0)
         depth_mask = opacity > 1e-6
         depth[depth_mask] = weighted_depth[depth_mask] / opacity[depth_mask]
+        rgb[depth_mask] = weighted_rgb[depth_mask] / opacity[depth_mask, None]
         return RenderOutput(
             rgb=rgb.clip(0.0, 1.0),
             depth=depth,
@@ -153,6 +174,199 @@ class GaussianRenderer:
             fallback_reason=fallback_reason,
         )
 
+    def _render_gsplat(
+        self,
+        cloud: GaussianCloud,
+        camera_pose: np.ndarray,
+        width: int,
+        height: int,
+        fx: float,
+        fy: float,
+    ) -> Optional[RenderOutput]:
+        try:
+            import torch
+
+            rasterization = _load_gsplat_rasterization()
+        except Exception as exc:
+            self.last_fallback_reason = f"gsplat import failed: {exc}"
+            return None
+
+        if cloud.means.size == 0:
+            return RenderOutput(
+                rgb=np.zeros((height, width, 3), dtype=np.float32),
+                depth=np.zeros((height, width), dtype=np.float32),
+                opacity=np.zeros((height, width), dtype=np.float32),
+                backend="gsplat",
+                fallback_reason=None,
+            )
+
+        try:
+            device = torch.device("cuda")
+            means = torch.from_numpy(np.asarray(cloud.means, dtype=np.float32)).to(device=device)
+            colors = torch.from_numpy(np.asarray(cloud.colors, dtype=np.float32).clip(0.0, 1.0)).to(device=device)
+            opacities = torch.from_numpy(np.asarray(cloud.opacities, dtype=np.float32).reshape(-1).clip(0.0, 0.995)).to(
+                device=device
+            )
+            scales = torch.from_numpy(_expand_scales(np.asarray(cloud.scales, dtype=np.float32))).to(device=device)
+            quats = torch.zeros((means.shape[0], 4), device=device, dtype=torch.float32)
+            quats[:, 0] = 1.0
+
+            pose_native = torch.from_numpy(_camera_pose_to_native(np.asarray(camera_pose, dtype=np.float32))).to(device=device)
+            viewmats = torch.linalg.inv(pose_native).unsqueeze(0).contiguous()
+            Ks = _camera_intrinsics_matrix(width, height, fx, fy, device=device).unsqueeze(0).contiguous()
+
+            render_colors, render_alphas, _meta = rasterization(
+                means=means,
+                quats=quats,
+                scales=scales,
+                opacities=opacities,
+                colors=colors,
+                viewmats=viewmats,
+                Ks=Ks,
+                width=int(width),
+                height=int(height),
+                near_plane=max(0.01, float(self.min_depth)),
+                far_plane=100.0,
+                radius_clip=0.0,
+                packed=True,
+                render_mode="RGB+ED",
+                rasterize_mode="antialiased",
+            )
+            render_colors = render_colors[0]
+            render_alphas = render_alphas[0]
+            rgb_np = render_colors[..., :3].detach().contiguous().cpu().numpy().astype(np.float32)
+            depth_np = render_colors[..., 3].detach().contiguous().cpu().numpy().astype(np.float32)
+            opacity_np = render_alphas[..., 0].detach().contiguous().cpu().numpy().astype(np.float32)
+            return RenderOutput(
+                rgb=rgb_np.clip(0.0, 1.0),
+                depth=depth_np.clip(min=0.0),
+                opacity=opacity_np.clip(0.0, 1.0),
+                backend="gsplat",
+                fallback_reason=None,
+            )
+        except Exception as exc:
+            self.last_fallback_reason = f"gsplat render failed: {exc}"
+            return None
+
+    def _render_diff_gaussian(
+        self,
+        cloud: GaussianCloud,
+        camera_pose: np.ndarray,
+        width: int,
+        height: int,
+        fx: float,
+        fy: float,
+    ) -> Optional[RenderOutput]:
+        try:
+            import torch
+
+            module = importlib.import_module("diff_gaussian_rasterization")
+        except Exception as exc:
+            self.last_fallback_reason = f"diff_gaussian import failed: {exc}"
+            return None
+
+        if cloud.means.size == 0:
+            return RenderOutput(
+                rgb=np.zeros((height, width, 3), dtype=np.float32),
+                depth=np.zeros((height, width), dtype=np.float32),
+                opacity=np.zeros((height, width), dtype=np.float32),
+                backend="diff_gaussian",
+                fallback_reason=None,
+            )
+        try:
+            GaussianRasterizationSettings = module.GaussianRasterizationSettings
+            GaussianRasterizer = module.GaussianRasterizer
+            device = torch.device("cuda")
+            means = torch.from_numpy(np.asarray(cloud.means, dtype=np.float32)).to(device=device)
+            colors = torch.from_numpy(np.asarray(cloud.colors, dtype=np.float32).clip(0.0, 1.0)).to(device=device)
+            opacities = torch.from_numpy(np.asarray(cloud.opacities, dtype=np.float32).reshape(-1, 1).clip(0.0, 0.995)).to(
+                device=device
+            )
+            scales = torch.from_numpy(_expand_scales(np.asarray(cloud.scales, dtype=np.float32))).to(device=device)
+            rotations = torch.zeros((means.shape[0], 4), device=device, dtype=torch.float32)
+            rotations[:, 0] = 1.0
+
+            pose_native = torch.from_numpy(_camera_pose_to_native(np.asarray(camera_pose, dtype=np.float32))).to(device=device)
+            visible = _visible_native_indices(
+                means,
+                colors,
+                opacities,
+                scales,
+                rotations,
+                pose_native,
+                width,
+                height,
+                float(fx),
+                float(fy),
+                float(width - 1) / 2.0,
+                float(height - 1) / 2.0,
+                self.min_depth,
+            )
+            if int(visible.numel()) == 0:
+                return RenderOutput(
+                    rgb=np.zeros((height, width, 3), dtype=np.float32),
+                    depth=np.zeros((height, width), dtype=np.float32),
+                    opacity=np.zeros((height, width), dtype=np.float32),
+                    backend="diff_gaussian",
+                    fallback_reason=None,
+                )
+            if visible.numel() > self.max_render_points > 0:
+                cam_pts = _camera_points(means[visible], pose_native)
+                order = torch.argsort(cam_pts[:, 2])[: self.max_render_points]
+                visible = visible[order]
+
+            means = means[visible].contiguous()
+            colors = colors[visible].contiguous()
+            opacities = opacities[visible].contiguous()
+            scales = scales[visible].contiguous()
+            rotations = rotations[visible].contiguous()
+
+            viewmatrix, projmatrix, campos = _native_camera_matrices(
+                pose_native,
+                width,
+                height,
+                float(fx),
+                float(fy),
+                float(width - 1) / 2.0,
+                float(height - 1) / 2.0,
+            )
+            raster_settings = GaussianRasterizationSettings(
+                image_height=int(height),
+                image_width=int(width),
+                tanfovx=float(width) / (2.0 * float(fx)),
+                tanfovy=float(height) / (2.0 * float(fy)),
+                bg=torch.zeros((3,), device=device, dtype=torch.float32),
+                scale_modifier=1.0,
+                viewmatrix=viewmatrix,
+                projmatrix=projmatrix,
+                sh_degree=0,
+                campos=campos,
+                prefiltered=False,
+            )
+            rasterizer = GaussianRasterizer(raster_settings=raster_settings)
+            means2d = torch.zeros_like(means, dtype=torch.float32, device=device)
+            rgb, _radii, depth, opacity = rasterizer(
+                means3D=means,
+                means2D=means2d,
+                opacities=opacities,
+                colors_precomp=colors,
+                scales=scales,
+                rotations=rotations,
+            )
+            rgb_np = rgb.detach().permute(1, 2, 0).contiguous().cpu().numpy().astype(np.float32)
+            depth_np = depth.detach().reshape(height, width).contiguous().cpu().numpy().astype(np.float32)
+            opacity_np = opacity.detach().reshape(height, width).contiguous().cpu().numpy().astype(np.float32)
+            return RenderOutput(
+                rgb=rgb_np.clip(0.0, 1.0),
+                depth=depth_np.clip(min=0.0),
+                opacity=opacity_np.clip(0.0, 1.0),
+                backend="diff_gaussian",
+                fallback_reason=None,
+            )
+        except Exception as exc:
+            self.last_fallback_reason = f"diff_gaussian render failed: {exc}"
+            return None
+
 
 def _module_available(module_name: str) -> bool:
     try:
@@ -160,3 +374,144 @@ def _module_available(module_name: str) -> bool:
     except Exception:
         return False
     return True
+
+
+def _load_gsplat_rasterization():
+    module = importlib.import_module("gsplat")
+    rasterization = getattr(module, "rasterization", None)
+    if rasterization is not None:
+        return rasterization
+    rendering_module = importlib.import_module("gsplat.rendering")
+    rasterization = getattr(rendering_module, "rasterization", None)
+    if rasterization is None:
+        raise AttributeError("gsplat.rasterization is unavailable")
+    return rasterization
+
+
+def _torch_cuda_available() -> bool:
+    try:
+        import torch
+    except Exception:
+        return False
+    try:
+        return bool(torch.cuda.is_available())
+    except Exception:
+        return False
+
+
+def _expand_scales(scales: np.ndarray) -> np.ndarray:
+    scales_np = np.asarray(scales, dtype=np.float32).reshape(-1, 1)
+    return np.repeat(scales_np.clip(1e-4, 0.5), 3, axis=1)
+
+
+def _camera_intrinsics_matrix(width: int, height: int, fx: float, fy: float, device) -> object:
+    import torch
+
+    return torch.tensor(
+        [
+            [float(fx), 0.0, float(width - 1) / 2.0],
+            [0.0, float(fy), float(height - 1) / 2.0],
+            [0.0, 0.0, 1.0],
+        ],
+        device=device,
+        dtype=torch.float32,
+    )
+
+
+def _camera_pose_to_native(camera_pose: np.ndarray) -> np.ndarray:
+    pose = np.asarray(camera_pose, dtype=np.float32).copy()
+    basis = np.asarray(
+        [
+            [0.0, -1.0, 0.0],
+            [0.0, 0.0, -1.0],
+            [1.0, 0.0, 0.0],
+        ],
+        dtype=np.float32,
+    )
+    pose[:3, :3] = pose[:3, :3] @ basis.T
+    return pose
+
+
+def _visible_native_indices(
+    means,
+    colors,
+    opacities,
+    scales,
+    rotations,
+    camera_pose,
+    width: int,
+    height: int,
+    fx: float,
+    fy: float,
+    cx: float,
+    cy: float,
+    min_depth: float,
+):
+    import torch
+
+    valid = (
+        torch.isfinite(means).all(dim=1)
+        & torch.isfinite(colors).all(dim=1)
+        & torch.isfinite(opacities).all(dim=1)
+        & torch.isfinite(scales).all(dim=1)
+        & torch.isfinite(rotations).all(dim=1)
+    )
+    if not bool(valid.any()):
+        return torch.empty((0,), device=means.device, dtype=torch.long)
+    camera_points = _camera_points(means, camera_pose)
+    z = camera_points[:, 2]
+    native_near = max(float(min_depth), 0.2)
+    visible = valid & torch.isfinite(camera_points).all(dim=1) & (z > native_near)
+    if bool(visible.any()):
+        z_safe = z.clamp_min(native_near)
+        u = float(fx) * (camera_points[:, 0] / z_safe) + float(cx)
+        v = float(fy) * (camera_points[:, 1] / z_safe) + float(cy)
+        scale_radius = scales.max(dim=1).values
+        projected_radius = scale_radius * float(max(fx, fy)) / z_safe
+        max_projected_radius = float(max(width, height)) * 0.75
+        margin = torch.clamp(projected_radius, min=1.0) * 3.0
+        visible = (
+            visible
+            & torch.isfinite(u)
+            & torch.isfinite(v)
+            & torch.isfinite(margin)
+            & (projected_radius <= max_projected_radius)
+            & (u >= -margin)
+            & (u < float(width) + margin)
+            & (v >= -margin)
+            & (v < float(height) + margin)
+        )
+    return torch.nonzero(visible, as_tuple=False).flatten()
+
+
+def _camera_points(means, camera_pose):
+    import torch
+
+    means_h = torch.cat(
+        [means, torch.ones((means.shape[0], 1), device=means.device, dtype=means.dtype)],
+        dim=1,
+    )
+    world_to_camera = torch.linalg.inv(camera_pose)
+    return (world_to_camera @ means_h.T).T[:, :3]
+
+
+def _native_camera_matrices(camera_pose, width: int, height: int, fx: float, fy: float, cx: float, cy: float):
+    import torch
+
+    near = 0.01
+    far = 100.0
+    w2c = torch.linalg.inv(camera_pose)
+    campos = camera_pose[:3, 3].contiguous()
+    viewmatrix = w2c.unsqueeze(0).transpose(1, 2).contiguous()
+    projection = torch.tensor(
+        [
+            [2.0 * fx / width, 0.0, -(width - 2.0 * cx) / width, 0.0],
+            [0.0, 2.0 * fy / height, -(height - 2.0 * cy) / height, 0.0],
+            [0.0, 0.0, far / (far - near), -(far * near) / (far - near)],
+            [0.0, 0.0, 1.0, 0.0],
+        ],
+        device=camera_pose.device,
+        dtype=camera_pose.dtype,
+    )
+    projmatrix = viewmatrix.bmm(projection.unsqueeze(0).transpose(1, 2).contiguous()).contiguous()
+    return viewmatrix, projmatrix, campos

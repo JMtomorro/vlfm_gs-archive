@@ -131,7 +131,7 @@ def _json_default(obj: Any) -> Any:
 
 def unify_numpy_array(arr: np.ndarray) -> np.ndarray:
     """Re-materialize arrays for torch/torchvision under mixed conda+pip numpy."""
-    arr = np.ascontiguousarray(np.asarray(arr))
+    arr = _coerce_numpy_numeric_array(arr)
     if arr.dtype.kind == "f":
         if arr.size > 0 and arr.max() <= 1.0:
             arr = (np.clip(arr, 0.0, 1.0) * 255.0).astype(np.uint8)
@@ -144,8 +144,26 @@ def unify_numpy_array(arr: np.ndarray) -> np.ndarray:
 
 def unify_numpy_identity(arr: np.ndarray) -> np.ndarray:
     """Re-materialize arrays preserving dtype for numpy ops like vstack/hstack."""
-    arr = np.ascontiguousarray(np.asarray(arr))
+    arr = _coerce_numpy_numeric_array(arr)
     return np.frombuffer(arr.tobytes(), dtype=arr.dtype).reshape(arr.shape)
+
+
+def _coerce_numpy_numeric_array(arr: Any) -> np.ndarray:
+    out = np.asarray(arr)
+    if out.dtype != np.object_:
+        return np.ascontiguousarray(out)
+
+    try:
+        out = np.array(out.tolist())
+    except Exception:
+        out = np.array(list(out.flat))
+
+    if out.dtype == np.object_:
+        try:
+            out = out.astype(np.float32)
+        except (TypeError, ValueError):
+            out = out.astype(np.uint8)
+    return np.ascontiguousarray(out)
 
 
 def numpy_vstack(arrays: list) -> np.ndarray:

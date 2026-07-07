@@ -26,6 +26,24 @@ python -m vlfm.run --config-name=experiments/vlfm_gs_active_perception \
   gs_active_perception.enabled=true \
   gs_active_perception.backend=proxy \
   habitat_baselines.test_episode_count=1
+
+High-quality GS preview presets:
+
+```bash
+python -m vlfm.run --config-name=experiments/vlfm_gs_active_perception_hq \
+  gs_active_perception.enabled=true \
+  gs_active_perception.backend=rpc \
+  gs_active_perception.remote_backend=gsplat \
+  gs_active_perception.remote_url=http://127.0.0.1:18080 \
+  habitat_baselines.test_episode_count=1
+
+python -m vlfm.run --config-name=experiments/vlfm_gs_active_perception_ultra \
+  gs_active_perception.enabled=true \
+  gs_active_perception.backend=rpc \
+  gs_active_perception.remote_backend=gsplat \
+  gs_active_perception.remote_url=http://127.0.0.1:18080 \
+  habitat_baselines.test_episode_count=1
+```
 ```
 
 ## Paper Evaluation Commands

@@ -38,6 +38,7 @@ class DirectionSelector:
             return None
         yaw = np.asarray(yaw_grid, dtype=np.float32)[low_mask]
         pitch = np.asarray(pitch_grid, dtype=np.float32)[low_mask]
+        opacity = np.asarray(opacity_grid, dtype=np.float32)[low_mask]
         points = np.stack([yaw, pitch], axis=1)
         labels = _dbscan_angular(points, self.dbscan_eps_deg, self.dbscan_min_samples)
         valid_labels = [label for label in sorted(set(labels.tolist())) if label != -1]
@@ -45,18 +46,21 @@ class DirectionSelector:
             return None
 
         best_label = max(valid_labels, key=lambda label: int(np.sum(labels == label)))
-        cluster = points[labels == best_label]
+        cluster_mask = labels == best_label
+        cluster = points[cluster_mask]
+        cluster_opacity = opacity[cluster_mask]
         cluster_size = int(cluster.shape[0])
         if cluster_size < self.min_low_opacity_cluster_area:
             return None
 
-        yaw_rad = np.deg2rad(cluster[:, 0])
-        centroid_yaw = np.rad2deg(np.arctan2(np.mean(np.sin(yaw_rad)), np.mean(np.cos(yaw_rad))))
-        centroid_pitch = float(np.mean(cluster[:, 1]))
+        angular_distance = np.sqrt(np.square(_wrap_deg(cluster[:, 0])) + np.square(cluster[:, 1]))
+        representative_idx = np.lexsort((-angular_distance, cluster_opacity))[0]
+        target_yaw = float(_wrap_deg(cluster[representative_idx, 0]))
+        target_pitch = float(cluster[representative_idx, 1])
         confidence = float(cluster_size / max(1, int(np.asarray(opacity_grid).size)))
         return DirectionSelection(
-            target_yaw_delta_deg=float(_wrap_deg(centroid_yaw)),
-            target_pitch_delta_deg=centroid_pitch,
+            target_yaw_delta_deg=target_yaw,
+            target_pitch_delta_deg=target_pitch,
             confidence=confidence,
             cluster_size=cluster_size,
             label=int(best_label),

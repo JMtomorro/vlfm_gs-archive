@@ -1,0 +1,36 @@
+# Minimal out-of-process gsplat renderer service.
+# It deliberately avoids Habitat/VLFM dependency resolution; the baseline VLFM
+# container talks to this service over localhost.
+#
+# Reuse the official PyTorch CUDA 12.8 devel image directly so we don't need
+# to download torch plus all bundled CUDA wheels during the Docker build.
+FROM pytorch/pytorch:2.8.0-cuda12.8-cudnn9-devel
+
+ENV DEBIAN_FRONTEND=noninteractive
+ENV LANG=C.UTF-8
+ENV PYTHONPATH=/workspace/project/vlfm_gs
+ENV CUDA_HOME=/usr/local/cuda
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        ca-certificates curl git \
+        build-essential ninja-build \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN python -m pip install --no-cache-dir --upgrade pip setuptools wheel
+
+RUN printf '%s\n' \
+        'numpy==1.26.4' \
+        > /tmp/gsplat-service-constraints.txt
+ENV PIP_CONSTRAINT=/tmp/gsplat-service-constraints.txt
+
+RUN python -m pip install --no-cache-dir \
+        numpy==1.26.4 \
+        flask==3.0.3 \
+        ninja \
+    && python -m pip install --no-cache-dir gsplat==1.5.3
+
+WORKDIR /workspace/project/vlfm_gs
+EXPOSE 18080
+
+CMD ["python", "-m", "vlfm.gs_active_perception.gsplat_service", "--host", "0.0.0.0", "--port", "18080"]

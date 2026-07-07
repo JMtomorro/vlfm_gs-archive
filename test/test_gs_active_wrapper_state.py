@@ -1,6 +1,7 @@
 import sys
 import types
 from dataclasses import dataclass
+from types import SimpleNamespace
 
 import numpy as np
 
@@ -57,7 +58,11 @@ def _install_dependency_stubs() -> None:
     cv2_module.applyColorMap = lambda image, color_map: np.repeat(image[..., None], 3, axis=2)
     cv2_module.copyMakeBorder = lambda image, top, bottom, left, right, borderType, value: image
     cv2_module.circle = lambda image, center, radius, color, thickness: image
-    cv2_module.resize = lambda image, dsize, interpolation=0: np.zeros((dsize[1], dsize[0], image.shape[2]), dtype=image.dtype)
+    cv2_module.resize = lambda image, dsize, interpolation=0: np.repeat(
+        np.repeat(image, max(1, dsize[1] // max(1, image.shape[0])), axis=0),
+        max(1, dsize[0] // max(1, image.shape[1])),
+        axis=1,
+    )[: dsize[1], : dsize[0]]
     cv2_module.imwrite = lambda path, image: True
     sys.modules.setdefault("cv2", cv2_module)
 
@@ -148,3 +153,70 @@ def test_restore_look_step_updates_gs_and_skips_parent_policy() -> None:
     assert policy._gs_restore_action is None
     assert action_data.actions.item() == 5
     assert action_data.policy_info[0]["gs_active_reason"] == "restore_level_pitch"
+
+
+def test_policy_info_contains_gs_panorama_and_debug_text() -> None:
+    policy = DummyPolicy(
+        gs_active_config={"enabled": True, "debug": False},
+        gs_active_action_names=["stop", "move_forward", "turn_left", "turn_right", "look_up", "look_down"],
+    )
+    policy._gs_last_status = "no_valid_low_opacity_cluster"
+    policy._gs_last_selection = SimpleNamespace(target_yaw_delta_deg=15.0, target_pitch_delta_deg=0.0, cluster_size=6)
+    policy._gs_last_panorama = SimpleNamespace(
+        opacity_grid=np.asarray([[0.2, 0.6], [0.4, 0.8]], dtype=np.float32),
+        low_opacity_mask=np.asarray([[True, False], [True, False]]),
+        yaw_grid=np.asarray([[-15.0, 15.0], [-15.0, 15.0]], dtype=np.float32),
+        pitch_grid=np.asarray([[-10.0, -10.0], [10.0, 10.0]], dtype=np.float32),
+    )
+    policy._gs_last_render = {
+        "opacity": np.asarray(
+            [[0.1, 0.2, 0.3, 0.4], [0.2, 0.3, 0.4, 0.5], [0.3, 0.4, 0.5, 0.6], [0.4, 0.5, 0.6, 0.7]],
+            dtype=np.float32,
+        ),
+    }
+    policy._gs_last_previews = [
+        {"rgb": np.full((4, 4, 3), 0.2, dtype=np.float32)},
+        {"rgb": np.full((4, 4, 3), 0.5, dtype=np.float32)},
+        {"rgb": np.full((4, 4, 3), 0.8, dtype=np.float32)},
+    ]
+
+    info = policy._active_policy_info(None, {"yaw": 0.0})
+
+    assert "gs_panorama" in info
+    assert "gs_active_debug" in info
+    assert "gs_active_debug" in info["render_below_images"]
+    assert info["gs_active_reason"] == "no_valid_low_opacity_cluster"
+    assert info["gs_panorama"].ndim == 3
+
+
+def test_global_low_opacity_panorama_skips_action_insertion() -> None:
+    policy = DummyPolicy(
+        gs_active_config={"enabled": True, "debug": False, "max_low_opacity_ratio_for_action": 0.7},
+        gs_active_action_names=["stop", "move_forward", "turn_left", "turn_right", "look_up", "look_down"],
+    )
+    policy._gs_decision_count = 10
+    policy._gs_memory = SimpleNamespace(
+        num_gaussians=lambda: 1,
+        render=lambda pose, intrinsics, width, height: {
+            "rgb": np.zeros((height, width, 3), dtype=np.float32),
+            "opacity": np.zeros((height, width), dtype=np.float32),
+        },
+    )
+    policy._gs_panorama = SimpleNamespace(
+        render=lambda memory, pose, intrinsics: SimpleNamespace(
+            opacity_grid=np.zeros((3, 3), dtype=np.float32),
+            low_opacity_mask=np.ones((3, 3), dtype=bool),
+            yaw_grid=np.zeros((3, 3), dtype=np.float32),
+            pitch_grid=np.zeros((3, 3), dtype=np.float32),
+        )
+    )
+    policy._gs_selector = SimpleNamespace(select=lambda *args, **kwargs: None)
+
+    action = policy._maybe_select_active_action(
+        PolicyActionData(actions=TensorStub([[1]]), rnn_hidden_states=None, policy_info=[{}]),
+        {"pose": np.eye(4, dtype=np.float32), "intrinsics": None, "yaw": 0.0},
+        was_initializing=False,
+    )
+
+    assert action is None
+    assert policy._gs_last_status == "skip_global_low_opacity"

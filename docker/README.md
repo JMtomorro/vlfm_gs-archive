@@ -53,13 +53,47 @@ cp docker/.env.example docker/.env
 # 按需修改 HM3D_SCENES / OBJECTNAV_DATA
 ```
 
-## 2. 构建镜像（首次较慢，约 15–40 分钟）
+## 2. VLFM 基线镜像
 
 ```bash
-docker compose -f docker/docker-compose.yml build
+# 已有 vlfm:habitat0.2.4 时不要重建；直接复用原 VLFM Docker 环境。
+docker image ls vlfm:habitat0.2.4
 ```
 
 镜像内容：`habitat-sim 0.2.4`（conda 预编译包）、`habitat-lab/baselines 0.2.4`、`pip install -e vlfm`、`yolov7` clone。
+这套环境继续用 `torch 1.12.1+cu113` 跑 VLFM/Habitat；不要为了 gsplat 升级它。
+
+## 2B. 双容器 gsplat 服务
+
+真实 gsplat 光栅化放到独立服务容器，避免 `torch 2.8.0` 破坏 VLFM 旧依赖链。服务镜像只装 CUDA 12.8、torch 2.8、gsplat 和 Flask，不装 Habitat/LAVIS/GroundingDINO。
+
+```bash
+cd /home/sjm/Habitat/project/vlfm_gs
+docker compose -f docker/docker-compose.gsplat-service.yml build
+bash docker/run_gsplat_service_host.sh
+```
+
+该脚本会后台启动 `gsplat-service` 并等待 `http://127.0.0.1:18080/health` 通过。
+查看服务日志：
+
+```bash
+docker compose -f docker/docker-compose.gsplat-service.yml logs -f gsplat-service
+```
+
+服务启动后检查：
+
+```bash
+curl http://127.0.0.1:18080/health
+```
+
+期望至少看到：
+
+```text
+"cuda_available": true
+"torch_version": "2.8.0+cu128"
+```
+
+VLFM 侧用原 `vlfm:habitat0.2.4` 镜像运行 `vlfm_gs` 代码，并通过 `backend=rpc` 连接该服务。
 
 ## 3. 进入容器
 
@@ -73,6 +107,12 @@ docker compose -f docker/docker-compose.yml -f docker/docker-compose.gpu.yml run
 
 ```bash
 docker compose -f docker/docker-compose.yml run --rm vlfm bash
+```
+
+如果使用双容器 gsplat，不要在 VLFM 容器里检查/安装 gsplat；检查服务：
+
+```bash
+curl http://127.0.0.1:18080/health
 ```
 
 首次进入会自动生成 `data/dummy_policy.pth`（若不存在）。
@@ -95,6 +135,36 @@ bash docker/launch_vlm_servers.sh
 ```bash
 bash docker/check_vlm_servers.sh   # 先确认 12181-12184 可连
 bash docker/run_smoke_test.sh
+```
+
+## 5B. GS RPC 主动感知 smoke
+
+**终端 A** — gsplat 服务：
+
+```bash
+cd /home/sjm/Habitat/project/vlfm_gs
+bash docker/run_gsplat_service_host.sh
+```
+
+**终端 B** — VLM 服务（原 VLFM Docker）：
+
+```bash
+cd /home/sjm/Habitat/project/vlfm_gs
+bash docker/run_vlm_servers_host.sh
+```
+
+**终端 C** — eval，仍用 `vlfm:habitat0.2.4` 跑 VLFM，只把 GS backend 指到 RPC：
+
+```bash
+cd /home/sjm/Habitat/project/vlfm_gs
+docker compose -f docker/docker-compose.yml -f docker/docker-compose.gpu.yml run --rm vlfm bash -lc \
+'python -m vlfm.run --config-name=experiments/vlfm_gs_active_perception \
+  gs_active_perception.enabled=true \
+  gs_active_perception.backend=rpc \
+  gs_active_perception.remote_backend=gsplat \
+  gs_active_perception.remote_url=http://127.0.0.1:18080 \
+  habitat_baselines.test_episode_count=1 \
+  habitat_baselines.eval.video_option="[disk]"'
 ```
 
 ## 6. 论文 val 评估（v1 / 2000 episodes）

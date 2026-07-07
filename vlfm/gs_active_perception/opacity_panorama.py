@@ -11,7 +11,7 @@ from vlfm.utils.geometry_utils import extract_yaw
 
 @dataclass
 class OpacityPanoramaConfig:
-    tau_opacity: float = 0.3
+    tau_opacity: float = 0.5
     yaw_min_deg: float = -180.0
     yaw_max_deg: float = 180.0
     pitch_min_deg: float = -60.0
@@ -20,6 +20,9 @@ class OpacityPanoramaConfig:
     pitch_step_deg: float = 15.0
     render_width: int = 120
     render_height: int = 150
+    occupancy_threshold: float = 0.02
+    visibility_boost: float = 3.0
+    mean_opacity_boost: float = 32.0
 
 
 @dataclass
@@ -54,6 +57,9 @@ class OpacityPanorama:
         opacity_grid = np.zeros((len(pitch_values), len(yaw_values)), dtype=np.float32)
         yaw_grid = np.tile(yaw_values[None, :], (len(pitch_values), 1)).astype(np.float32)
         pitch_grid = np.tile(pitch_values[:, None], (1, len(yaw_values))).astype(np.float32)
+        mean_opacity_grid = np.zeros_like(opacity_grid)
+        low_opacity_fraction_grid = np.zeros_like(opacity_grid)
+        coverage_grid = np.zeros_like(opacity_grid)
         base_yaw = float(extract_yaw(np.asarray(camera_pose, dtype=np.float32)))
 
         for pitch_idx, pitch_delta in enumerate(pitch_values):
@@ -69,7 +75,16 @@ class OpacityPanorama:
                     self.config.render_width,
                     self.config.render_height,
                 )
-                opacity_grid[pitch_idx, yaw_idx] = float(np.mean(rendered["opacity"]))
+                rendered_opacity = np.asarray(rendered["opacity"], dtype=np.float32)
+                mean_opacity = float(np.mean(rendered_opacity))
+                coverage = float(np.mean(rendered_opacity > self.config.occupancy_threshold))
+                low_fraction = float(np.mean(rendered_opacity < self.config.tau_opacity))
+                visibility_score = float(np.clip(coverage * self.config.visibility_boost, 0.0, 1.0))
+                density_score = float(np.clip(mean_opacity * self.config.mean_opacity_boost, 0.0, 1.0))
+                opacity_grid[pitch_idx, yaw_idx] = float(np.clip(0.65 * visibility_score + 0.35 * density_score, 0.0, 1.0))
+                mean_opacity_grid[pitch_idx, yaw_idx] = mean_opacity
+                low_opacity_fraction_grid[pitch_idx, yaw_idx] = low_fraction
+                coverage_grid[pitch_idx, yaw_idx] = coverage
 
         low_opacity_mask = opacity_grid < float(self.config.tau_opacity)
         return OpacityPanoramaResult(
@@ -77,7 +92,13 @@ class OpacityPanorama:
             low_opacity_mask=low_opacity_mask,
             yaw_grid=yaw_grid,
             pitch_grid=pitch_grid,
-            metadata={"yaw_deg": yaw_grid, "pitch_deg": pitch_grid},
+            metadata={
+                "yaw_deg": yaw_grid,
+                "pitch_deg": pitch_grid,
+                "mean_opacity": mean_opacity_grid,
+                "low_opacity_fraction": low_opacity_fraction_grid,
+                "coverage": coverage_grid,
+            },
         )
 
 

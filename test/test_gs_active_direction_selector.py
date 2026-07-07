@@ -33,8 +33,8 @@ def test_selects_largest_valid_cluster() -> None:
 
     assert selection is not None
     assert selection.cluster_size == 12
-    assert -25 <= selection.target_yaw_delta_deg <= -5
-    assert -1 <= selection.target_pitch_delta_deg <= 1
+    assert selection.target_yaw_delta_deg == -30
+    assert abs(selection.target_pitch_delta_deg) == 10
 
 
 def test_filters_noise_and_too_small_clusters() -> None:

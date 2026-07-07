@@ -54,9 +54,13 @@ class HabitatVis:
             depth = unify_numpy_identity(policy_info[0]["annotated_depth"])
             self.using_annotated_depth = True
         else:
+            depth_gray = np.asarray(observations["depth"][0].cpu().numpy(), dtype=np.float32)
+            depth_gray = np.squeeze(depth_gray)
+            depth_gray = np.nan_to_num(depth_gray, nan=0.0, posinf=1.0, neginf=0.0)
+            depth_gray = np.clip(depth_gray * 255.0, 0.0, 255.0).astype(np.uint8)
             depth = unify_numpy_array(
                 cv2.cvtColor(
-                    unify_numpy_identity((observations["depth"][0].cpu().numpy() * 255.0).astype(np.uint8)),
+                    unify_numpy_identity(depth_gray),
                     cv2.COLOR_GRAY2RGB,
                 )
             )
@@ -75,11 +79,14 @@ class HabitatVis:
 
         map = unify_numpy_identity(maps.colorize_draw_agent_and_fit_to_height(infos[0]["top_down_map"], self.depth[0].shape[0]))
         self.maps.append(map)
-        vis_map_imgs = [
-            unify_numpy_identity(self._reorient_rescale_habitat_map(infos, policy_info[0][vkey]))
-            for vkey in ["obstacle_map", "value_map"]
-            if vkey in policy_info[0]
-        ]
+        vis_map_imgs = []
+        for vkey in ["obstacle_map", "value_map", "gs_panorama"]:
+            if vkey not in policy_info[0]:
+                continue
+            vis_img = unify_numpy_identity(policy_info[0][vkey])
+            if vkey != "gs_panorama":
+                vis_img = unify_numpy_identity(self._reorient_rescale_habitat_map(infos, vis_img))
+            vis_map_imgs.append(vis_img)
         if vis_map_imgs:
             self.using_vis_maps = True
             self.vis_maps.append(vis_map_imgs)

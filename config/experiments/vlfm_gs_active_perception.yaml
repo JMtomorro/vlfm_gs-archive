@@ -12,9 +12,9 @@ habitat_baselines:
 gs_active_perception:
   enabled: false
   backend: "gsplat"
-  tau_opacity: 0.3
-  dbscan_eps_deg: 8.0
-  dbscan_min_samples: 10
+  tau_opacity: 0.5
+  dbscan_eps_deg: 16.0
+  dbscan_min_samples: 2
   panorama_yaw_min_deg: -180
   panorama_yaw_max_deg: 180
   panorama_pitch_min_deg: -60
@@ -23,11 +23,29 @@ gs_active_perception:
   panorama_pitch_step_deg: 15
   render_width: 120
   render_height: 150
+  debug_render_width: 320
+  debug_render_height: 240
   max_active_actions_per_decision: 1
-  min_steps_between_active_sensing: 5
-  min_low_opacity_cluster_area: 50
-  max_extra_sensing_ratio: 0.15
+  min_steps_between_active_sensing: 2
+  min_low_opacity_cluster_area: 12
+  max_extra_sensing_ratio: 0.25
+  max_low_opacity_ratio_for_action: 0.7
+  min_panorama_opacity_span_for_action: 0.03
   allow_turn_actions: true
   allow_look_actions: true
+  preview_yaw_offsets_deg: [-60, 0, 60]
+  preview_focal_scale: 0.45
+  memory_max_points: 50000
+  memory_sample_stride: 16
+  memory_initial_opacity: 0.35
+  memory_max_render_points: 12000
+  memory_scale_multiplier: 0.9
+  memory_min_scale: 0.01
+  memory_max_scale: 0.2
+  remote_url: "http://127.0.0.1:18080"
+  remote_timeout_sec: 10.0
+  remote_backend: "gsplat"
+  remote_include_debug_images: true
+  remote_strict: false
   debug: true
   debug_dir: "outputs/gs_active_debug"

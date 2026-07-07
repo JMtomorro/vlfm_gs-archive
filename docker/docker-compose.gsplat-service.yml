@@ -1,0 +1,35 @@
+# Dedicated gsplat renderer service for the dual-container setup.
+#
+# Build:
+#   docker compose -f docker/docker-compose.gsplat-service.yml build
+#
+# Run:
+#   docker compose -f docker/docker-compose.gsplat-service.yml up gsplat-service
+
+services:
+  gsplat-service:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.gsplat_service
+    image: vlfm:gsplat-service
+    network_mode: host
+    gpus: all
+    restart: unless-stopped
+    environment:
+      PYTHONPATH: /workspace/project/vlfm_gs
+      NVIDIA_VISIBLE_DEVICES: ${GSPLAT_VISIBLE_DEVICES:-0}
+      NVIDIA_DRIVER_CAPABILITIES: compute,utility,graphics
+      TORCH_HOME: /root/.cache/torch
+    volumes:
+      - ../..:/workspace/project
+      - ${VLFM_CACHE:-/tmp/vlfm_cache}:/root/.cache
+    working_dir: /workspace/project/vlfm_gs
+    shm_size: "4gb"
+    command:
+      - python3
+      - -m
+      - vlfm.gs_active_perception.gsplat_service
+      - --host
+      - "0.0.0.0"
+      - --port
+      - "${GSPLAT_SERVICE_PORT:-18080}"
