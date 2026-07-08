@@ -23,8 +23,8 @@ gs_active_perception:
   panorama_pitch_step_deg: 15
   render_width: 120
   render_height: 150
-  debug_render_width: 320
-  debug_render_height: 240
+  debug_render_width: 480
+  debug_render_height: 360
   max_active_actions_per_decision: 1
   min_steps_between_active_sensing: 2
   min_low_opacity_cluster_area: 12
@@ -34,13 +34,13 @@ gs_active_perception:
   allow_turn_actions: true
   allow_look_actions: true
   preview_display_mode: "views"
-  preview_yaw_offsets_deg: [120, 0, -120]
+  preview_yaw_offsets_deg: [-120, 0, 120]
   preview_hfov_deg: 120.0
   preview_focal_scale: 0.45
-  memory_max_points: 1000000 # 50000
+  memory_max_points: 500000
   memory_sample_stride: 16
   memory_initial_opacity: 0.35
-  memory_max_render_points: 240000 # 12000
+  memory_max_render_points: 60000
   memory_scale_multiplier: 0.9
   memory_min_scale: 0.01
   memory_max_scale: 0.2
@@ -55,3 +55,6 @@ gs_active_perception:
   remote_strict: false
   debug: true
   debug_dir: "outputs/gs_active_debug"
+  slow_think_enabled: true
+  slow_think_threshold: 0.05
+  slow_think_weight: 0.3

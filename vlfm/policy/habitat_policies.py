@@ -1,7 +1,8 @@
 # Copyright (c) 2023 Boston Dynamics AI Institute LLC. All rights reserved.
 
 from dataclasses import dataclass
-from typing import Any, Dict, Union
+from typing import Any, Dict, Optional, Tuple, Union
+import os
 
 import numpy as np
 import torch
@@ -291,7 +292,129 @@ class HabitatITMPolicyV2(HabitatMixin, ITMPolicyV2):
 
 @baseline_registry.register_policy
 class HabitatITMPolicyV2GSActive(GSActivePerceptionMixin, HabitatMixin, ITMPolicyV2):
-    pass
+
+    def _get_best_frontier(
+        self,
+        observations: Any,
+        frontiers: np.ndarray,
+    ) -> Tuple[np.ndarray, float]:
+        """Override to inject slow-think panoramic ITM reranking when top frontiers are close."""
+        sorted_pts, sorted_values = self._sort_frontiers_by_value(observations, frontiers)
+        robot_xy = self._observations_cache["robot_xy"]
+        best_frontier_idx = None
+        top_two_values = tuple(sorted_values[:2])
+
+        os.environ["DEBUG_INFO"] = ""
+        if not np.array_equal(self._last_frontier, np.zeros(2)):
+            curr_index = None
+            for idx, p in enumerate(sorted_pts):
+                if np.array_equal(p, self._last_frontier):
+                    curr_index = idx
+                    break
+            if curr_index is None:
+                from vlfm.utils.geometry_utils import closest_point_within_threshold
+                closest_index = closest_point_within_threshold(sorted_pts, self._last_frontier, threshold=0.5)
+                if closest_index != -1:
+                    curr_index = closest_index
+            if curr_index is not None:
+                curr_value = sorted_values[curr_index]
+                if curr_value + 0.01 > self._last_value:
+                    print("Sticking to last point.")
+                    os.environ["DEBUG_INFO"] += "Sticking to last point. "
+                    best_frontier_idx = curr_index
+
+        if best_frontier_idx is None:
+            cfg = getattr(self, "_gs_active_cfg", None)
+            slow_enabled = cfg is not None and getattr(cfg, "slow_think_enabled", False) and cfg.enabled
+            if (
+                slow_enabled
+                and len(sorted_values) >= 2
+                and abs(sorted_values[0] - sorted_values[1]) < cfg.slow_think_threshold
+            ):
+                reranked_idx = self._slow_think_rerank(sorted_pts, sorted_values, robot_xy)
+                if reranked_idx is not None:
+                    best_frontier_idx = reranked_idx
+                    print(f"Slow-think reranked: frontier {best_frontier_idx}")
+                    os.environ["DEBUG_INFO"] += "Slow-think reranked. "
+
+        if best_frontier_idx is None:
+            for idx, frontier in enumerate(sorted_pts):
+                cyclic = self._acyclic_enforcer.check_cyclic(robot_xy, frontier, top_two_values)
+                if cyclic:
+                    print("Suppressed cyclic frontier.")
+                    continue
+                best_frontier_idx = idx
+                break
+
+        if best_frontier_idx is None:
+            print("All frontiers are cyclic. Just choosing the closest one.")
+            os.environ["DEBUG_INFO"] += "All frontiers are cyclic. "
+            best_frontier_idx = max(
+                range(len(frontiers)),
+                key=lambda i: np.linalg.norm(frontiers[i] - robot_xy),
+            )
+
+        best_frontier = sorted_pts[best_frontier_idx]
+        best_value = sorted_values[best_frontier_idx]
+        self._acyclic_enforcer.add_state_action(robot_xy, best_frontier, top_two_values)
+        self._last_value = best_value
+        self._last_frontier = best_frontier
+        os.environ["DEBUG_INFO"] += f" Best value: {best_value*100:.2f}%"
+        return best_frontier, best_value
+
+    def _slow_think_rerank(
+        self,
+        sorted_pts: np.ndarray,
+        sorted_values: list,
+        robot_xy: np.ndarray,
+    ) -> "Optional[int]":
+        """Use panoramic context (real RGB center + 3DGS sides) to rerank close frontiers."""
+        panoramic = getattr(self, "_gs_last_panoramic_context", None)
+        if panoramic is None or panoramic.size == 0:
+            return None
+        cfg = self._gs_active_cfg
+        num_candidates = min(5, len(sorted_pts))
+        candidates = sorted_pts[:num_candidates]
+        heading = self._observations_cache.get("robot_heading", 0.0)
+        panorama_width = panoramic.shape[1]
+        panorama_height = panoramic.shape[0]
+        crop_width = max(panorama_width // 6, 80)
+
+        scores = []
+        for frontier in candidates:
+            dx = frontier[0] - robot_xy[0]
+            dy = frontier[1] - robot_xy[1]
+            angle_to_frontier = float(np.arctan2(-dy, dx) - heading)
+            angle_deg = float(np.rad2deg(angle_to_frontier)) % 360.0
+            if angle_deg > 180.0:
+                angle_deg -= 360.0
+            px = int(((angle_deg + 180.0) / 360.0) * panorama_width)
+            px = max(crop_width // 2, min(px, panorama_width - crop_width // 2))
+            x0 = px - crop_width // 2
+            x1 = x0 + crop_width
+            crop = panoramic[:, x0:x1, :]
+            try:
+                prompt = self._text_prompt.replace(
+                    "target_object", self._target_object.replace("|", "/")
+                )
+                score = self._itm.cosine(crop, prompt)
+                scores.append(float(score))
+            except Exception:
+                scores.append(0.0)
+
+        if not scores or max(scores) < 0.01:
+            return None
+        weight = float(cfg.slow_think_weight)
+        combined = []
+        for i in range(num_candidates):
+            original = float(sorted_values[i])
+            slow = scores[i] if i < len(scores) else 0.0
+            combined.append((1.0 - weight) * original + weight * slow)
+        best_idx = int(np.argmax(combined))
+        if best_idx != 0:
+            print(f"Slow-think changed top frontier from 0 to {best_idx} "
+                  f"(original={sorted_values[0]:.3f}, reranked={combined[best_idx]:.3f})")
+        return best_idx
 
 
 @baseline_registry.register_policy

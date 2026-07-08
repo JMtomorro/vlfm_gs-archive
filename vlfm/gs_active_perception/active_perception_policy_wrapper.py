@@ -4,6 +4,7 @@ from dataclasses import dataclass, fields
 from typing import Any, Dict, Iterable, Optional
 
 import numpy as np
+import cv2
 import torch
 from depth_camera_filtering import filter_depth
 from habitat_baselines.rl.ppo.policy import PolicyActionData
@@ -65,6 +66,9 @@ class GSActiveConfig:
     remote_strict: bool = False
     debug: bool = True
     debug_dir: str = "outputs/gs_active_debug"
+    slow_think_enabled: bool = True
+    slow_think_threshold: float = 0.05
+    slow_think_weight: float = 0.3
 
     @classmethod
     def from_config(cls, config: Any) -> "GSActiveConfig":
@@ -121,6 +125,7 @@ class GSActivePerceptionMixin:
         self._gs_last_preview_panorama = None
         self._gs_last_num_gaussians = 0
         self._gs_last_update: Dict[str, Any] = {}
+        self._gs_last_panoramic_context: Optional[np.ndarray] = None
         if self._gs_active_cfg.enabled:
             self._initialize_gs_active_components()
 
@@ -255,6 +260,7 @@ class GSActivePerceptionMixin:
         self._gs_last_preview_panorama = None
         self._gs_last_num_gaussians = 0
         self._gs_last_update = {}
+        self._gs_last_panoramic_context = None
 
     def _using_remote_gs(self) -> bool:
         return self._gs_active_cfg.backend.strip().lower() in {"rpc", "remote", "remote_gsplat"}
@@ -350,6 +356,7 @@ class GSActivePerceptionMixin:
             self._gs_active_cfg.debug_render_height,
         )
         self._gs_last_previews = self._render_gs_previews(frame)
+        self._gs_last_panoramic_context = self.build_panoramic_context(frame)
         self._gs_last_preview_panorama = (
             self._render_preview_panorama(frame)
             if self._gs_active_cfg.preview_display_mode.strip().lower() == "strip"
@@ -399,6 +406,7 @@ class GSActivePerceptionMixin:
         self._gs_last_panorama = result.panorama
         self._gs_last_render = result.front_render
         self._gs_last_previews = result.previews
+        self._gs_last_panoramic_context = self.build_panoramic_context(frame)
         self._gs_last_preview_panorama = result.preview_panorama
         return self._select_action_from_panorama(result.panorama)
 
@@ -714,15 +722,54 @@ class GSActivePerceptionMixin:
         )
         previews: list[Dict[str, np.ndarray]] = []
         for yaw_offset in yaw_offsets:
-            preview_pose = self._pose_with_yaw_offset(frame["pose"], np.deg2rad(yaw_offset))
-            rendered = self._gs_memory.render(
-                preview_pose,
-                intrinsics,
-                self._gs_active_cfg.debug_render_width,
-                self._gs_active_cfg.debug_render_height,
-            )
-            previews.append(rendered)
+            if abs(yaw_offset) < 1e-3:
+                previews.append(self._real_rgb_as_preview(frame))
+            else:
+                preview_pose = self._pose_with_yaw_offset(frame["pose"], np.deg2rad(yaw_offset))
+                rendered = self._gs_memory.render(
+                    preview_pose,
+                    intrinsics,
+                    self._gs_active_cfg.debug_render_width,
+                    self._gs_active_cfg.debug_render_height,
+                )
+                previews.append(rendered)
         return previews
+
+    def _real_rgb_as_preview(self, frame: Dict[str, Any]) -> Dict[str, np.ndarray]:
+        """Use current real RGB observation as the center preview (always sharp)."""
+        rgb = np.asarray(frame["rgb"], dtype=np.float32)
+        if rgb.max() > 1.0:
+            rgb = rgb / 255.0
+        h, w = self._gs_active_cfg.debug_render_height, self._gs_active_cfg.debug_render_width
+        if rgb.shape[0] != h or rgb.shape[1] != w:
+            rgb = cv2.resize(rgb, (w, h), interpolation=cv2.INTER_AREA)
+        opacity = np.ones((h, w), dtype=np.float32)
+        return {"rgb": rgb, "opacity": opacity}
+
+    def build_panoramic_context(self, frame: Dict[str, Any]) -> Optional[np.ndarray]:
+        """Build a 360-degree panoramic context: left(3DGS) + center(real RGB) + right(3DGS).
+
+        Returns an RGB uint8 image of shape (H, W*3, 3) or None if unavailable.
+        """
+        if not self._gs_active_cfg.enabled:
+            return None
+        self._ensure_gs_components()
+        if self._using_remote_gs():
+            previews = getattr(self, "_gs_last_previews", None)
+        else:
+            if self._gs_memory is None:
+                return None
+            previews = self._render_gs_previews(frame)
+        if previews is None or len(previews) < 3:
+            return None
+        tiles = []
+        for p in previews:
+            rgb = np.asarray(p.get("rgb", np.zeros((1, 1, 3))), dtype=np.float32)
+            if rgb.max() > 1.0:
+                rgb = rgb / 255.0
+            tiles.append((rgb * 255.0).clip(0, 255).astype(np.uint8))
+        panorama = np.concatenate(tiles, axis=1)
+        return panorama
 
     def _render_preview_panorama(self, frame: Dict[str, Any]) -> Optional[Dict[str, np.ndarray]]:
         if self._gs_memory is None or frame.get("intrinsics") is None:
