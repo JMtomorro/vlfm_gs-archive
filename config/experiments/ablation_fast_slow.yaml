@@ -2,11 +2,60 @@
 # Ablation condition C: Fast + Slow think (full dual-process)
 
 defaults:
-  - vlfm_gs_active_perception
+  - vlfm_objectnav_hm3d
   - _self_
+
+habitat_baselines:
+  rl:
+    policy:
+      name: "HabitatITMPolicyV2GSActive"
 
 gs_active_perception:
   enabled: true
+  backend: "gsplat"
+  tau_opacity: 0.5
+  dbscan_eps_deg: 16.0
+  dbscan_min_samples: 2
+  panorama_yaw_min_deg: -180
+  panorama_yaw_max_deg: 180
+  panorama_pitch_min_deg: -60
+  panorama_pitch_max_deg: 60
+  panorama_yaw_step_deg: 15
+  panorama_pitch_step_deg: 15
+  render_width: 120
+  render_height: 150
+  debug_render_width: 480
+  debug_render_height: 360
+  max_active_actions_per_decision: 1
+  min_steps_between_active_sensing: 2
+  min_low_opacity_cluster_area: 12
+  max_extra_sensing_ratio: 0.25
+  max_low_opacity_ratio_for_action: 0.7
+  min_panorama_opacity_span_for_action: 0.03
+  allow_turn_actions: true
+  allow_look_actions: true
+  preview_display_mode: "views"
+  preview_yaw_offsets_deg: [-120, 0, 120]
+  preview_hfov_deg: 120.0
+  preview_focal_scale: 0.45
+  memory_max_points: 500000
+  memory_sample_stride: 16
+  memory_initial_opacity: 0.35
+  memory_max_render_points: 60000
+  memory_scale_multiplier: 0.9
+  memory_min_scale: 0.01
+  memory_max_scale: 0.2
+  memory_use_oriented_splats: true
+  memory_normal_scale_ratio: 0.15
+  memory_sh_degree: 0
+  memory_sh_viewdep_strength: 0.12
+  remote_url: "http://127.0.0.1:18080"
+  remote_timeout_sec: 10.0
+  remote_backend: "gsplat"
+  remote_include_debug_images: true
+  remote_strict: false
+  debug: true
+  debug_dir: "outputs/gs_active_debug"
   slow_think_enabled: true
   slow_think_threshold: 0.05
   slow_think_weight: 0.3
