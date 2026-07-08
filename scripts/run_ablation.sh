@@ -32,7 +32,7 @@ echo "[A] Pure VLFM baseline (HabitatITMPolicyV2, no GS)"
 python -m vlfm.run \
   +experiment=vlfm_objectnav_hm3d \
   ${COMMON_ARGS} \
-  habitat_baselines.rl.policy.name=HabitatITMPolicyV2 \
+  ++habitat_baselines.rl.policy.name=HabitatITMPolicyV2 \
   2>&1 | tee "${LOG_DIR}/A_baseline.log"
 echo "[A] Done."
 
@@ -40,10 +40,8 @@ echo "[A] Done."
 echo ""
 echo "[B] Fast-think only (GS active, slow_think_enabled=false)"
 python -m vlfm.run \
-  +experiment=vlfm_gs_active_perception \
+  +experiment=ablation_fast_only \
   ${COMMON_ARGS} \
-  gs_active_perception.enabled=true \
-  gs_active_perception.slow_think_enabled=false \
   2>&1 | tee "${LOG_DIR}/B_fast_only.log"
 echo "[B] Done."
 
@@ -51,12 +49,8 @@ echo "[B] Done."
 echo ""
 echo "[C] Fast + Slow think (GS active, slow_think_enabled=true)"
 python -m vlfm.run \
-  +experiment=vlfm_gs_active_perception \
+  +experiment=ablation_fast_slow \
   ${COMMON_ARGS} \
-  gs_active_perception.enabled=true \
-  gs_active_perception.slow_think_enabled=true \
-  gs_active_perception.slow_think_threshold=0.05 \
-  gs_active_perception.slow_think_weight=0.3 \
   2>&1 | tee "${LOG_DIR}/C_fast_slow.log"
 echo "[C] Done."
 
