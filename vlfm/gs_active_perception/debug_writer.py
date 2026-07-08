@@ -75,7 +75,7 @@ class DebugWriter:
 
 
 def render_gs_panel(
-    preview_renders: list[Mapping[str, np.ndarray]],
+    preview_debug: Any,
     opacity_grid: np.ndarray,
     low_mask: np.ndarray,
     selected_yaw: Optional[float] = None,
@@ -83,21 +83,36 @@ def render_gs_panel(
     yaw_grid: Optional[np.ndarray] = None,
     pitch_grid: Optional[np.ndarray] = None,
 ) -> np.ndarray:
-    if len(preview_renders) == 0:
-        raise ValueError("expected at least one preview RGB render")
-    display_previews = list(preview_renders)[::-1]
+    if isinstance(preview_debug, list):
+        top, middle = _render_preview_tiles(preview_debug)
+    else:
+        rgb = np.asarray(preview_debug["rgb"], dtype=np.float32)
+        opacity = np.asarray(preview_debug.get("opacity"), dtype=np.float32) if "opacity" in preview_debug else None
+        top = _preview_rgb_to_uint8(rgb, opacity)
+        if opacity is None:
+            middle = np.zeros((*top.shape[:2], 3), dtype=np.uint8)
+        else:
+            middle = cv2.resize(
+                _grid_to_heatmap(opacity),
+                (top.shape[1], top.shape[0]),
+                interpolation=cv2.INTER_NEAREST,
+            )
+    return np.concatenate([top, middle], axis=0)
+
+
+def _render_preview_tiles(preview_renders: list[Mapping[str, np.ndarray]]) -> tuple[np.ndarray, np.ndarray]:
     rgb_tiles = [
         _preview_rgb_to_uint8(
             np.asarray(preview["rgb"], dtype=np.float32),
             np.asarray(preview.get("opacity"), dtype=np.float32) if "opacity" in preview else None,
         )
-        for preview in display_previews
+        for preview in preview_renders
     ]
     top = np.concatenate(rgb_tiles, axis=1)
     tile_width = rgb_tiles[0].shape[1]
     tile_height = rgb_tiles[0].shape[0]
     opacity_tiles = []
-    for preview in display_previews:
+    for preview in preview_renders:
         opacity = np.asarray(preview.get("opacity"), dtype=np.float32) if "opacity" in preview else None
         if opacity is None:
             opacity_img = np.zeros((tile_height, tile_width, 3), dtype=np.uint8)
@@ -108,27 +123,7 @@ def render_gs_panel(
                 interpolation=cv2.INTER_NEAREST,
             )
         opacity_tiles.append(opacity_img)
-    middle = np.concatenate(opacity_tiles, axis=1)
-
-    panorama_panel = render_panorama_image(
-        opacity_grid,
-        low_mask,
-        selected_yaw=selected_yaw,
-        selected_pitch=selected_pitch,
-        yaw_grid=yaw_grid,
-        pitch_grid=pitch_grid,
-        upscale=8,
-    )
-    panorama_width = max(tile_width * len(rgb_tiles), tile_width)
-    panorama_panel = cv2.resize(
-        panorama_panel,
-        (
-            panorama_width,
-            tile_height,
-        ),
-        interpolation=cv2.INTER_NEAREST,
-    )
-    return np.concatenate([top, middle, panorama_panel], axis=0)
+    return top, np.concatenate(opacity_tiles, axis=1)
 
 
 def render_panorama_image(
@@ -206,7 +201,7 @@ def _preview_rgb_to_uint8(image: np.ndarray, opacity: Optional[np.ndarray]) -> n
     rgb = np.asarray(image, dtype=np.float32)
     if rgb.size == 0:
         return np.zeros((1, 1, 3), dtype=np.uint8)
-    clipped = np.nan_to_num(rgb.clip(0.0, 1.0), nan=0.0, posinf=1.0, neginf=0.0)
+    clipped = _auto_expose_preview_rgb(rgb, opacity)
 
     if opacity is None:
         return _float_rgb_to_uint8(clipped)
@@ -218,9 +213,42 @@ def _preview_rgb_to_uint8(image: np.ndarray, opacity: Optional[np.ndarray]) -> n
     alpha = np.maximum(alpha, 0.12)[..., None]
 
     bg = np.full_like(clipped, 0.18, dtype=np.float32)
-    boosted = np.power(clipped, 0.75)
-    composed = boosted * alpha + bg * (1.0 - alpha)
+    composed = clipped * alpha + bg * (1.0 - alpha)
     return _float_rgb_to_uint8(composed)
+
+
+def _auto_expose_preview_rgb(image: np.ndarray, opacity: Optional[np.ndarray]) -> np.ndarray:
+    rgb = np.nan_to_num(np.asarray(image, dtype=np.float32), nan=0.0, posinf=1.0, neginf=0.0)
+    rgb = rgb.clip(0.0, 1.0)
+    if rgb.ndim != 3 or rgb.shape[2] != 3:
+        return rgb
+
+    mask = np.isfinite(rgb).all(axis=2)
+    if opacity is not None:
+        alpha = np.asarray(opacity, dtype=np.float32)
+        if alpha.ndim != 2:
+            alpha = np.squeeze(alpha)
+        if alpha.shape == rgb.shape[:2]:
+            mask &= np.nan_to_num(alpha, nan=0.0) > 0.05
+    if not np.any(mask):
+        return rgb
+
+    luminance = 0.2126 * rgb[..., 0] + 0.7152 * rgb[..., 1] + 0.0722 * rgb[..., 2]
+    visible_luma = luminance[mask]
+    if visible_luma.size == 0:
+        return rgb
+    p98 = float(np.percentile(visible_luma, 98.0))
+    if not np.isfinite(p98) or p98 <= 1e-6:
+        return rgb
+
+    exposure = 1.0
+    if p98 > 0.82:
+        exposure = 0.74 / p98
+    elif p98 < 0.24:
+        exposure = min(1.8, 0.36 / p98)
+    if abs(exposure - 1.0) < 1e-3:
+        return rgb
+    return (rgb * float(exposure)).clip(0.0, 1.0)
 
 
 def _jsonable(value: Any) -> Any:

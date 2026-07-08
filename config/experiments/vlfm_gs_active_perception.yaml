@@ -33,15 +33,21 @@ gs_active_perception:
   min_panorama_opacity_span_for_action: 0.03
   allow_turn_actions: true
   allow_look_actions: true
-  preview_yaw_offsets_deg: [-60, 0, 60]
+  preview_display_mode: "views"
+  preview_yaw_offsets_deg: [120, 0, -120]
+  preview_hfov_deg: 120.0
   preview_focal_scale: 0.45
-  memory_max_points: 50000
+  memory_max_points: 1000000 # 50000
   memory_sample_stride: 16
   memory_initial_opacity: 0.35
-  memory_max_render_points: 12000
+  memory_max_render_points: 240000 # 12000
   memory_scale_multiplier: 0.9
   memory_min_scale: 0.01
   memory_max_scale: 0.2
+  memory_use_oriented_splats: true
+  memory_normal_scale_ratio: 0.15
+  memory_sh_degree: 0
+  memory_sh_viewdep_strength: 0.12
   remote_url: "http://127.0.0.1:18080"
   remote_timeout_sec: 10.0
   remote_backend: "gsplat"

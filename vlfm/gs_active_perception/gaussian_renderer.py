@@ -18,6 +18,9 @@ class GaussianCloud:
     colors: np.ndarray
     opacities: np.ndarray
     scales: np.ndarray
+    quats: Optional[np.ndarray] = None
+    sh_coeffs: Optional[np.ndarray] = None
+    normal_scale_ratio: float = 0.15
 
 
 @dataclass
@@ -35,10 +38,12 @@ class GaussianRenderer:
         backend: str = "proxy",
         max_render_points: int = 4096,
         min_depth: float = 1e-3,
+        sh_degree: int = 0,
     ) -> None:
         self.requested_backend = backend
         self.max_render_points = int(max_render_points)
         self.min_depth = float(min_depth)
+        self.sh_degree = max(0, int(sh_degree))
         self.last_backend = "proxy"
         self.last_fallback_reason: Optional[str] = None
 
@@ -204,23 +209,37 @@ class GaussianRenderer:
             device = torch.device("cuda")
             means = torch.from_numpy(np.asarray(cloud.means, dtype=np.float32)).to(device=device)
             colors = torch.from_numpy(np.asarray(cloud.colors, dtype=np.float32).clip(0.0, 1.0)).to(device=device)
+            sh_coeffs_np = _cloud_sh_coeffs(cloud, int(means.shape[0]), self.sh_degree)
             opacities = torch.from_numpy(np.asarray(cloud.opacities, dtype=np.float32).reshape(-1).clip(0.0, 0.995)).to(
                 device=device
             )
-            scales = torch.from_numpy(_expand_scales(np.asarray(cloud.scales, dtype=np.float32))).to(device=device)
-            quats = torch.zeros((means.shape[0], 4), device=device, dtype=torch.float32)
-            quats[:, 0] = 1.0
+            scales_np = np.asarray(cloud.scales, dtype=np.float32).reshape(-1)
+            quats_np = _cloud_quats(cloud, int(means.shape[0]))
+            if quats_np is not None:
+                scales = torch.from_numpy(_anisotropic_scales(scales_np, float(cloud.normal_scale_ratio))).to(device=device)
+                quats = torch.from_numpy(quats_np).to(device=device)
+            else:
+                scales = torch.from_numpy(_expand_scales(scales_np)).to(device=device)
+                quats = torch.zeros((means.shape[0], 4), device=device, dtype=torch.float32)
+                quats[:, 0] = 1.0
 
             pose_native = torch.from_numpy(_camera_pose_to_native(np.asarray(camera_pose, dtype=np.float32))).to(device=device)
             viewmats = torch.linalg.inv(pose_native).unsqueeze(0).contiguous()
             Ks = _camera_intrinsics_matrix(width, height, fx, fy, device=device).unsqueeze(0).contiguous()
+
+            if sh_coeffs_np is not None:
+                colors_arg = torch.from_numpy(sh_coeffs_np).to(device=device)
+                sh_degree = self.sh_degree
+            else:
+                colors_arg = colors
+                sh_degree = 0
 
             render_colors, render_alphas, _meta = rasterization(
                 means=means,
                 quats=quats,
                 scales=scales,
                 opacities=opacities,
-                colors=colors,
+                colors=colors_arg,
                 viewmats=viewmats,
                 Ks=Ks,
                 width=int(width),
@@ -231,6 +250,7 @@ class GaussianRenderer:
                 packed=True,
                 render_mode="RGB+ED",
                 rasterize_mode="antialiased",
+                sh_degree=sh_degree,
             )
             render_colors = render_colors[0]
             render_alphas = render_alphas[0]
@@ -282,9 +302,15 @@ class GaussianRenderer:
             opacities = torch.from_numpy(np.asarray(cloud.opacities, dtype=np.float32).reshape(-1, 1).clip(0.0, 0.995)).to(
                 device=device
             )
-            scales = torch.from_numpy(_expand_scales(np.asarray(cloud.scales, dtype=np.float32))).to(device=device)
-            rotations = torch.zeros((means.shape[0], 4), device=device, dtype=torch.float32)
-            rotations[:, 0] = 1.0
+            scales_np = np.asarray(cloud.scales, dtype=np.float32).reshape(-1)
+            quats_np = _cloud_quats(cloud, int(means.shape[0]))
+            if quats_np is not None:
+                scales = torch.from_numpy(_anisotropic_scales(scales_np, float(cloud.normal_scale_ratio))).to(device=device)
+                rotations = torch.from_numpy(quats_np).to(device=device)
+            else:
+                scales = torch.from_numpy(_expand_scales(scales_np)).to(device=device)
+                rotations = torch.zeros((means.shape[0], 4), device=device, dtype=torch.float32)
+                rotations[:, 0] = 1.0
 
             pose_native = torch.from_numpy(_camera_pose_to_native(np.asarray(camera_pose, dtype=np.float32))).to(device=device)
             visible = _visible_native_indices(
@@ -402,6 +428,36 @@ def _torch_cuda_available() -> bool:
 def _expand_scales(scales: np.ndarray) -> np.ndarray:
     scales_np = np.asarray(scales, dtype=np.float32).reshape(-1, 1)
     return np.repeat(scales_np.clip(1e-4, 0.5), 3, axis=1)
+
+
+def _anisotropic_scales(scales: np.ndarray, normal_scale_ratio: float) -> np.ndarray:
+    tangent = np.clip(np.asarray(scales, dtype=np.float32).reshape(-1), 1e-4, 0.5)
+    ratio = float(np.clip(normal_scale_ratio, 1e-3, 1.0))
+    normal = np.clip(tangent * ratio, 1e-4, 0.5)
+    return np.stack([tangent, tangent, normal], axis=1).astype(np.float32)
+
+
+def _cloud_quats(cloud: GaussianCloud, count: int) -> Optional[np.ndarray]:
+    if cloud.quats is None or int(np.asarray(cloud.quats).shape[0]) != count:
+        return None
+    quats = np.asarray(cloud.quats, dtype=np.float32).reshape(count, 4)
+    if not np.isfinite(quats).all():
+        return None
+    return quats
+
+
+def _cloud_sh_coeffs(cloud: GaussianCloud, count: int, sh_degree: int) -> Optional[np.ndarray]:
+    if sh_degree <= 0:
+        return None
+    if cloud.sh_coeffs is None or int(np.asarray(cloud.sh_coeffs).shape[0]) != count:
+        return None
+    coeffs = np.asarray(cloud.sh_coeffs, dtype=np.float32)
+    if coeffs.ndim != 3 or coeffs.shape[0] != count or coeffs.shape[2] != 3:
+        return None
+    expected_bases = (int(sh_degree) + 1) ** 2
+    if coeffs.shape[1] < expected_bases or not np.isfinite(coeffs).all():
+        return None
+    return coeffs[:, :expected_bases, :]
 
 
 def _camera_intrinsics_matrix(width: int, height: int, fx: float, fy: float, device) -> object:

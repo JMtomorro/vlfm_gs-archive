@@ -21,6 +21,7 @@ class RemoteGSQueryResult:
     panorama: Optional[OpacityPanoramaResult]
     front_render: Optional[Dict[str, np.ndarray]]
     previews: list[Dict[str, np.ndarray]]
+    preview_panorama: Optional[Dict[str, np.ndarray]]
 
 
 class GSRemoteClient:
@@ -79,11 +80,19 @@ class GSRemoteClient:
                     preview["opacity"] = arrays_out[opacity_key].astype(np.float32)
                 previews.append(preview)
 
+        preview_panorama = None
+        if {"preview_panorama_rgb", "preview_panorama_opacity"}.issubset(arrays_out):
+            preview_panorama = {
+                "rgb": arrays_out["preview_panorama_rgb"].astype(np.float32),
+                "opacity": arrays_out["preview_panorama_opacity"].astype(np.float32),
+            }
+
         return RemoteGSQueryResult(
             metadata=metadata,
             panorama=panorama,
             front_render=front_render,
             previews=previews,
+            preview_panorama=preview_panorama,
         )
 
     def _post_json(self, path: str, payload: Dict[str, Any]) -> Dict[str, Any]:

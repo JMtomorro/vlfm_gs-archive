@@ -43,7 +43,9 @@ class GSActiveConfig:
     min_panorama_opacity_span_for_action: float = 0.03
     allow_turn_actions: bool = True
     allow_look_actions: bool = True
-    preview_yaw_offsets_deg: tuple[float, ...] = (-60.0, 0.0, 60.0)
+    preview_display_mode: str = "views"
+    preview_yaw_offsets_deg: tuple[float, ...] = (120.0, 0.0, -120.0)
+    preview_hfov_deg: float = 120.0
     preview_focal_scale: float = 0.45
     memory_max_points: int = 50000
     memory_sample_stride: int = 16
@@ -52,6 +54,10 @@ class GSActiveConfig:
     memory_scale_multiplier: float = 0.9
     memory_min_scale: float = 0.01
     memory_max_scale: float = 0.2
+    memory_use_oriented_splats: bool = True
+    memory_normal_scale_ratio: float = 0.15
+    memory_sh_degree: int = 0
+    memory_sh_viewdep_strength: float = 0.12
     remote_url: str = "http://127.0.0.1:18080"
     remote_timeout_sec: float = 10.0
     remote_backend: str = "gsplat"
@@ -112,6 +118,7 @@ class GSActivePerceptionMixin:
         self._gs_last_panorama = None
         self._gs_last_render = None
         self._gs_last_previews = None
+        self._gs_last_preview_panorama = None
         self._gs_last_num_gaussians = 0
         self._gs_last_update: Dict[str, Any] = {}
         if self._gs_active_cfg.enabled:
@@ -202,6 +209,10 @@ class GSActivePerceptionMixin:
             scale_multiplier=self._gs_active_cfg.memory_scale_multiplier,
             min_scale=self._gs_active_cfg.memory_min_scale,
             max_scale=self._gs_active_cfg.memory_max_scale,
+            use_oriented_splats=self._gs_active_cfg.memory_use_oriented_splats,
+            normal_scale_ratio=self._gs_active_cfg.memory_normal_scale_ratio,
+            sh_degree=self._gs_active_cfg.memory_sh_degree,
+            sh_viewdep_strength=self._gs_active_cfg.memory_sh_viewdep_strength,
         )
         self._gs_panorama = OpacityPanorama(
             OpacityPanoramaConfig(
@@ -241,6 +252,7 @@ class GSActivePerceptionMixin:
         self._gs_last_panorama = None
         self._gs_last_render = None
         self._gs_last_previews = None
+        self._gs_last_preview_panorama = None
         self._gs_last_num_gaussians = 0
         self._gs_last_update = {}
 
@@ -283,7 +295,9 @@ class GSActivePerceptionMixin:
             "render_height": self._gs_active_cfg.render_height,
             "debug_render_width": self._gs_active_cfg.debug_render_width,
             "debug_render_height": self._gs_active_cfg.debug_render_height,
+            "preview_display_mode": self._gs_active_cfg.preview_display_mode,
             "preview_yaw_offsets_deg": list(self._gs_active_cfg.preview_yaw_offsets_deg),
+            "preview_hfov_deg": self._gs_active_cfg.preview_hfov_deg,
             "preview_focal_scale": self._gs_active_cfg.preview_focal_scale,
             "max_points": self._gs_active_cfg.memory_max_points,
             "sample_stride": self._gs_active_cfg.memory_sample_stride,
@@ -292,6 +306,10 @@ class GSActivePerceptionMixin:
             "scale_multiplier": self._gs_active_cfg.memory_scale_multiplier,
             "min_scale": self._gs_active_cfg.memory_min_scale,
             "max_scale": self._gs_active_cfg.memory_max_scale,
+            "use_oriented_splats": self._gs_active_cfg.memory_use_oriented_splats,
+            "normal_scale_ratio": self._gs_active_cfg.memory_normal_scale_ratio,
+            "sh_degree": self._gs_active_cfg.memory_sh_degree,
+            "sh_viewdep_strength": self._gs_active_cfg.memory_sh_viewdep_strength,
         }
 
     def _maybe_select_active_action(
@@ -332,6 +350,11 @@ class GSActivePerceptionMixin:
             self._gs_active_cfg.debug_render_height,
         )
         self._gs_last_previews = self._render_gs_previews(frame)
+        self._gs_last_preview_panorama = (
+            self._render_preview_panorama(frame)
+            if self._gs_active_cfg.preview_display_mode.strip().lower() == "strip"
+            else None
+        )
         return self._select_action_from_panorama(panorama)
 
     def _maybe_select_remote_action(self, frame: Dict[str, Any]) -> Optional[SelectedAction]:
@@ -359,7 +382,16 @@ class GSActivePerceptionMixin:
                 raise
             return None
 
-        self._gs_last_update = dict(result.metadata)
+        remote_last_update = dict(result.metadata.get("last_update", {}) or {})
+        merged_update = dict(remote_last_update)
+        merged_update.update(
+            {
+                key: value
+                for key, value in result.metadata.items()
+                if key != "last_update"
+            }
+        )
+        self._gs_last_update = merged_update
         self._gs_last_num_gaussians = int(result.metadata.get("num_gaussians", self._gs_last_num_gaussians) or 0)
         if result.panorama is None:
             self._gs_last_status = str(result.metadata.get("status", "remote_no_panorama"))
@@ -367,6 +399,7 @@ class GSActivePerceptionMixin:
         self._gs_last_panorama = result.panorama
         self._gs_last_render = result.front_render
         self._gs_last_previews = result.previews
+        self._gs_last_preview_panorama = result.preview_panorama
         return self._select_action_from_panorama(result.panorama)
 
     def _select_action_from_panorama(self, panorama: Any) -> Optional[SelectedAction]:
@@ -480,7 +513,10 @@ class GSActivePerceptionMixin:
                 return
             try:
                 update = self._gs_remote.update(frame, int(self._gs_decision_count))
-                self._gs_last_update = dict(update.get("last_update", update))
+                remote_last_update = dict(update.get("last_update", {}) or {})
+                merged_update = dict(remote_last_update)
+                merged_update.update({key: value for key, value in update.items() if key != "last_update"})
+                self._gs_last_update = merged_update
                 self._gs_last_num_gaussians = int(update.get("num_gaussians", self._gs_last_num_gaussians) or 0)
                 self._gs_debug_writer.log_gaussian_count(update, episode_id=None)
             except Exception as exc:
@@ -623,6 +659,7 @@ class GSActivePerceptionMixin:
         panorama = getattr(self, "_gs_last_panorama", None)
         render = getattr(self, "_gs_last_render", None)
         previews = getattr(self, "_gs_last_previews", None)
+        preview_panorama = getattr(self, "_gs_last_preview_panorama", None)
         render_below = list(self._merge_render_below_images(getattr(self, "_policy_info", {}).get("render_below_images", [])))
         render_below.append("gs_active_debug")
         info = {
@@ -638,11 +675,15 @@ class GSActivePerceptionMixin:
             if (
                 render is not None
                 and "opacity" in render
-                and previews is not None
-                and len(previews) > 0
+                and ((previews is not None and len(previews) > 0) or preview_panorama is not None)
             ):
+                preview_debug = (
+                    preview_panorama
+                    if self._gs_active_cfg.preview_display_mode.strip().lower() == "strip" and preview_panorama is not None
+                    else previews
+                )
                 info["gs_panorama"] = render_gs_panel(
-                    previews,
+                    preview_debug,
                     panorama.opacity_grid,
                     panorama.low_opacity_mask,
                     selected_yaw=getattr(selection, "target_yaw_delta_deg", None),
@@ -666,7 +707,11 @@ class GSActivePerceptionMixin:
         if self._gs_memory is None or frame.get("intrinsics") is None:
             return []
         yaw_offsets = tuple(float(v) for v in self._gs_active_cfg.preview_yaw_offsets_deg)
-        intrinsics = self._scaled_intrinsics(frame["intrinsics"], float(self._gs_active_cfg.preview_focal_scale))
+        intrinsics = self._preview_intrinsics(
+            frame["intrinsics"],
+            self._gs_active_cfg.debug_render_width,
+            self._gs_active_cfg.debug_render_height,
+        )
         previews: list[Dict[str, np.ndarray]] = []
         for yaw_offset in yaw_offsets:
             preview_pose = self._pose_with_yaw_offset(frame["pose"], np.deg2rad(yaw_offset))
@@ -679,6 +724,52 @@ class GSActivePerceptionMixin:
             previews.append(rendered)
         return previews
 
+    def _render_preview_panorama(self, frame: Dict[str, Any]) -> Optional[Dict[str, np.ndarray]]:
+        if self._gs_memory is None or frame.get("intrinsics") is None:
+            return None
+        segment_count = 36
+        width = self._gs_active_cfg.debug_render_width * 3
+        height = self._gs_active_cfg.debug_render_height
+        step_width = max(8, int(np.ceil(float(width) / float(segment_count))))
+        crop_width = max(step_width, 12)
+        render_width = max(crop_width * 6, 192)
+        render_height = max(int(height), 120)
+        intrinsics = self._preview_intrinsics_for_hfov(frame["intrinsics"], render_width, render_height, 20.0)
+        panorama_rgb = np.zeros((render_height, width, 3), dtype=np.float32)
+        panorama_opacity = np.zeros((render_height, width), dtype=np.float32)
+        yaws = np.linspace(180.0, -180.0, num=segment_count, endpoint=False, dtype=np.float32)
+        for idx, yaw_deg in enumerate(yaws):
+            preview_pose = self._pose_with_yaw_offset(frame["pose"], np.deg2rad(float(yaw_deg)))
+            rendered = self._gs_memory.render(
+                preview_pose,
+                intrinsics,
+                render_width,
+                render_height,
+            )
+            rgb = np.asarray(rendered["rgb"], dtype=np.float32)
+            opacity = np.asarray(rendered["opacity"], dtype=np.float32)
+            center = render_width // 2
+            half = crop_width // 2
+            x0 = max(0, center - half)
+            x1 = min(render_width, x0 + crop_width)
+            x0 = max(0, x1 - crop_width)
+            rgb_crop = rgb[:, x0:x1, :]
+            opacity_crop = opacity[:, x0:x1]
+            local_width = rgb_crop.shape[1]
+            start = idx * step_width
+            end = min(start + local_width, width)
+            take = max(0, end - start)
+            if take <= 0:
+                continue
+            panorama_rgb[:, start:end, :] = rgb_crop[:, :take, :]
+            panorama_opacity[:, start:end] = opacity_crop[:, :take]
+        if not np.any(panorama_opacity > 0):
+            return None
+        return {
+            "rgb": panorama_rgb,
+            "opacity": panorama_opacity,
+        }
+
     @staticmethod
     def _scaled_intrinsics(intrinsics: CameraIntrinsics, focal_scale: float) -> CameraIntrinsics:
         scale = max(1e-3, float(focal_scale))
@@ -688,6 +779,28 @@ class GSActivePerceptionMixin:
             min_depth=float(intrinsics.min_depth),
             max_depth=float(intrinsics.max_depth),
         )
+
+    def _preview_intrinsics(self, intrinsics: CameraIntrinsics, width: int, height: int) -> CameraIntrinsics:
+        hfov_deg = float(getattr(self._gs_active_cfg, "preview_hfov_deg", 0.0) or 0.0)
+        return self._preview_intrinsics_for_hfov(intrinsics, width, height, hfov_deg)
+
+    def _preview_intrinsics_for_hfov(
+        self,
+        intrinsics: CameraIntrinsics,
+        width: int,
+        height: int,
+        hfov_deg: float,
+    ) -> CameraIntrinsics:
+        if hfov_deg > 1e-3:
+            hfov_rad = np.deg2rad(hfov_deg)
+            focal = (float(width) * 0.5) / max(np.tan(hfov_rad * 0.5), 1e-3)
+            return CameraIntrinsics(
+                fx=float(focal),
+                fy=float(focal),
+                min_depth=float(intrinsics.min_depth),
+                max_depth=float(intrinsics.max_depth),
+            )
+        return self._scaled_intrinsics(intrinsics, float(self._gs_active_cfg.preview_focal_scale))
 
     @staticmethod
     def _pose_with_yaw_offset(pose: np.ndarray, yaw_offset_rad: float) -> np.ndarray:
@@ -738,6 +851,14 @@ class GSActivePerceptionMixin:
             render_backend = str(last_update.get("backend", "")).strip()
         if render_backend:
             parts.append(f"backend={render_backend}")
+        parts.append(f"quat={'on' if self._gs_active_cfg.memory_use_oriented_splats else 'off'}")
+        parts.append(f"sh={int(self._gs_active_cfg.memory_sh_degree)}")
+        parts.append(f"shs={float(self._gs_active_cfg.memory_sh_viewdep_strength):.2f}")
+        parts.append(f"nsr={float(self._gs_active_cfg.memory_normal_scale_ratio):.2f}")
+        if "quat_valid_ratio" in last_update:
+            parts.append(f"qvalid={float(last_update['quat_valid_ratio']):.2f}")
+        if "memory_bytes_estimate" in last_update:
+            parts.append(f"mem={int(last_update['memory_bytes_estimate']) // (1024 * 1024)}MB")
         fallback_reason = str(last_update.get("fallback_reason", "")).strip()
         if fallback_reason:
             parts.append(f"fallback={fallback_reason[:48]}")

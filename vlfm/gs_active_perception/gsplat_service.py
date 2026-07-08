@@ -24,7 +24,9 @@ class GSServiceState:
         self.config: Dict[str, Any] = {}
         self.memory = GaussianMemory(backend="gsplat")
         self.panorama = OpacityPanorama(OpacityPanoramaConfig())
-        self.preview_yaw_offsets_deg = (-60.0, 0.0, 60.0)
+        self.preview_yaw_offsets_deg = (120.0, 0.0, -120.0)
+        self.preview_display_mode = "views"
+        self.preview_hfov_deg = 120.0
         self.preview_focal_scale = 0.45
         self.render_width = 120
         self.render_height = 150
@@ -43,14 +45,20 @@ class GSServiceState:
             scale_multiplier=float(self.config.get("scale_multiplier", 0.9)),
             min_scale=float(self.config.get("min_scale", 0.01)),
             max_scale=float(self.config.get("max_scale", 0.2)),
+            use_oriented_splats=bool(self.config.get("use_oriented_splats", True)),
+            normal_scale_ratio=float(self.config.get("normal_scale_ratio", 0.15)),
+            sh_degree=int(self.config.get("sh_degree", 0)),
+            sh_viewdep_strength=float(self.config.get("sh_viewdep_strength", 0.12)),
         )
         self.render_width = int(self.config.get("render_width", 120))
         self.render_height = int(self.config.get("render_height", 150))
         self.debug_render_width = int(self.config.get("debug_render_width", 320))
         self.debug_render_height = int(self.config.get("debug_render_height", 240))
         self.preview_yaw_offsets_deg = tuple(
-            float(v) for v in self.config.get("preview_yaw_offsets_deg", [-60.0, 0.0, 60.0])
+            float(v) for v in self.config.get("preview_yaw_offsets_deg", [120.0, 0.0, -120.0])
         )
+        self.preview_display_mode = str(self.config.get("preview_display_mode", "views")).strip().lower()
+        self.preview_hfov_deg = float(self.config.get("preview_hfov_deg", 120.0))
         self.preview_focal_scale = float(self.config.get("preview_focal_scale", 0.45))
         self.panorama = OpacityPanorama(
             OpacityPanoramaConfig(
@@ -84,11 +92,13 @@ class GSServiceState:
             pose=np.asarray(arrays["pose"], dtype=np.float32),
             step_id=step_id,
         )
+        flattened = _flatten_last_update(update)
         return {
             "ok": True,
             "step_id": step_id,
             "num_gaussians": self.memory.num_gaussians(),
             "last_update": _jsonable(update),
+            **flattened,
         }
 
     def query(self, arrays: Dict[str, np.ndarray]) -> tuple[Dict[str, Any], Dict[str, np.ndarray]]:
@@ -103,6 +113,7 @@ class GSServiceState:
             "num_gaussians": self.memory.num_gaussians(),
             "last_update": _jsonable(self.memory.last_update),
         }
+        metadata.update(_flatten_last_update(self.memory.last_update))
         out_arrays: Dict[str, np.ndarray] = {}
         if self.memory.num_gaussians() == 0:
             metadata["status"] = "empty_memory"
@@ -133,7 +144,13 @@ class GSServiceState:
             out_arrays["front_depth"] = np.asarray(front["depth"], dtype=np.float32)
             out_arrays["front_opacity"] = np.asarray(front["opacity"], dtype=np.float32)
 
-            preview_intrinsics = _scaled_intrinsics(intrinsics, self.preview_focal_scale)
+            preview_intrinsics = _preview_intrinsics(
+                intrinsics,
+                self.debug_render_width,
+                self.debug_render_height,
+                self.preview_hfov_deg,
+                self.preview_focal_scale,
+            )
             preview_count = 0
             for idx, yaw_offset in enumerate(self.preview_yaw_offsets_deg):
                 preview_pose = _pose_with_yaw_offset(pose, np.deg2rad(float(yaw_offset)))
@@ -147,6 +164,16 @@ class GSServiceState:
                 out_arrays[f"preview_opacity_{idx}"] = np.asarray(preview["opacity"], dtype=np.float32)
                 preview_count += 1
             metadata["preview_count"] = preview_count
+            if self.preview_display_mode == "strip":
+                preview_panorama = _render_preview_panorama(
+                    self.memory,
+                    pose,
+                    intrinsics,
+                    width=self.debug_render_width * 3,
+                    height=self.debug_render_height,
+                )
+                out_arrays["preview_panorama_rgb"] = np.asarray(preview_panorama["rgb"], dtype=np.float32)
+                out_arrays["preview_panorama_opacity"] = np.asarray(preview_panorama["opacity"], dtype=np.float32)
         else:
             metadata["preview_count"] = 0
 
@@ -235,6 +262,75 @@ def _scaled_intrinsics(intrinsics: CameraIntrinsics, focal_scale: float) -> Came
     )
 
 
+def _preview_intrinsics(
+    intrinsics: CameraIntrinsics,
+    width: int,
+    height: int,
+    hfov_deg: float,
+    focal_scale: float,
+) -> CameraIntrinsics:
+    if float(hfov_deg) > 1e-3:
+        hfov_rad = np.deg2rad(float(hfov_deg))
+        focal = (float(width) * 0.5) / max(np.tan(hfov_rad * 0.5), 1e-3)
+        return CameraIntrinsics(
+            fx=float(focal),
+            fy=float(focal),
+            min_depth=float(intrinsics.min_depth),
+            max_depth=float(intrinsics.max_depth),
+        )
+    return _scaled_intrinsics(intrinsics, focal_scale)
+
+
+def _render_preview_panorama(
+    memory: GaussianMemory,
+    pose: np.ndarray,
+    intrinsics: CameraIntrinsics,
+    width: int,
+    height: int,
+    segment_count: int = 36,
+    segment_hfov_deg: float = 20.0,
+) -> Dict[str, np.ndarray]:
+    segment_count = max(3, int(segment_count))
+    step_width = max(8, int(np.ceil(float(width) / float(segment_count))))
+    crop_width = max(step_width, 12)
+    render_width = max(crop_width * 6, 192)
+    render_height = max(int(height), 120)
+    segment_intrinsics = _preview_intrinsics(
+        intrinsics,
+        render_width,
+        render_height,
+        segment_hfov_deg,
+        focal_scale=1.0,
+    )
+    panorama_rgb = np.zeros((render_height, width, 3), dtype=np.float32)
+    panorama_opacity = np.zeros((render_height, width), dtype=np.float32)
+    yaws = np.linspace(180.0, -180.0, num=segment_count, endpoint=False, dtype=np.float32)
+    for idx, yaw_deg in enumerate(yaws):
+        preview_pose = _pose_with_yaw_offset(pose, np.deg2rad(float(yaw_deg)))
+        rendered = memory.render(preview_pose, segment_intrinsics, render_width, render_height)
+        rgb = np.asarray(rendered["rgb"], dtype=np.float32)
+        opacity = np.asarray(rendered["opacity"], dtype=np.float32)
+        center = render_width // 2
+        half = crop_width // 2
+        x0 = max(0, center - half)
+        x1 = min(render_width, x0 + crop_width)
+        x0 = max(0, x1 - crop_width)
+        rgb_crop = rgb[:, x0:x1, :]
+        opacity_crop = opacity[:, x0:x1]
+        local_width = rgb_crop.shape[1]
+        start = idx * step_width
+        end = min(start + local_width, width)
+        take = max(0, end - start)
+        if take <= 0:
+            continue
+        panorama_rgb[:, start:end, :] = rgb_crop[:, :take, :]
+        panorama_opacity[:, start:end] = opacity_crop[:, :take]
+    return {
+        "rgb": panorama_rgb,
+        "opacity": panorama_opacity,
+    }
+
+
 def _pose_with_yaw_offset(pose: np.ndarray, yaw_offset_rad: float) -> np.ndarray:
     out = np.asarray(pose, dtype=np.float32).copy()
     c = float(np.cos(yaw_offset_rad))
@@ -261,6 +357,26 @@ def _jsonable(value: Any) -> Any:
     if isinstance(value, (np.integer, np.floating)):
         return value.item()
     return value
+
+
+def _flatten_last_update(last_update: Dict[str, Any]) -> Dict[str, Any]:
+    if not isinstance(last_update, dict):
+        return {}
+    keys = (
+        "backend",
+        "render_backend",
+        "fallback_reason",
+        "sh_degree",
+        "use_oriented_splats",
+        "normal_scale_ratio",
+        "quat_valid_ratio",
+        "sh_coeff_dim",
+        "memory_bytes_estimate",
+        "added_points",
+        "dropped_points",
+        "total_points",
+    )
+    return {key: _jsonable(last_update[key]) for key in keys if key in last_update}
 
 
 def main() -> None:

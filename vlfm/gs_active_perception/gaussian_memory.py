@@ -7,6 +7,10 @@ from typing import Any, Dict, Optional
 
 import numpy as np
 
+from vlfm.gs_active_perception.gaussian_geometry import (
+    estimate_world_normals_from_depth,
+    quats_from_normals,
+)
 from vlfm.gs_active_perception.gaussian_renderer import GaussianCloud, GaussianRenderer
 
 
@@ -29,6 +33,10 @@ class GaussianMemory:
         scale_multiplier: float = 0.9,
         min_scale: float = 0.01,
         max_scale: float = 0.2,
+        use_oriented_splats: bool = True,
+        normal_scale_ratio: float = 0.15,
+        sh_degree: int = 0,
+        sh_viewdep_strength: float = 0.12,
     ) -> None:
         self.backend = backend
         self.max_points = int(max_points)
@@ -37,7 +45,15 @@ class GaussianMemory:
         self.scale_multiplier = float(scale_multiplier)
         self.min_scale = float(min_scale)
         self.max_scale = float(max_scale)
-        self.renderer = GaussianRenderer(backend=backend, max_render_points=max_render_points)
+        self.use_oriented_splats = bool(use_oriented_splats)
+        self.normal_scale_ratio = float(normal_scale_ratio)
+        self.sh_degree = max(0, int(sh_degree))
+        self.sh_viewdep_strength = float(sh_viewdep_strength)
+        self.renderer = GaussianRenderer(
+            backend=backend,
+            max_render_points=max_render_points,
+            sh_degree=self.sh_degree,
+        )
         self.reset()
 
     def reset(self) -> None:
@@ -45,6 +61,8 @@ class GaussianMemory:
         self.colors = np.empty((0, 3), dtype=np.float32)
         self.opacities = np.empty((0,), dtype=np.float32)
         self.scales = np.empty((0,), dtype=np.float32)
+        self.quats = np.empty((0, 4), dtype=np.float32)
+        self.sh_coeffs = np.empty((0, max(1, (self.sh_degree + 1) ** 2), 3), dtype=np.float32)
         self.last_update: Dict[str, Any] = {
             "step_id": None,
             "added_points": 0,
@@ -52,6 +70,8 @@ class GaussianMemory:
             "backend": self.backend,
             "render_backend": "proxy",
             "fallback_reason": None,
+            "sh_degree": self.sh_degree,
+            "use_oriented_splats": self.use_oriented_splats,
         }
 
     def update(
@@ -111,12 +131,32 @@ class GaussianMemory:
             self.max_scale,
         )
         opacities = np.full((points_world.shape[0],), self.initial_opacity, dtype=np.float32)
+        if self.use_oriented_splats:
+            normals_world = estimate_world_normals_from_depth(
+                depth_m,
+                px,
+                py,
+                np.asarray(pose, dtype=np.float32),
+                float(intrinsics.fx),
+                float(intrinsics.fy),
+                cx,
+                cy,
+                neighbor_delta=max(1, stride // 2),
+            )
+            quats = quats_from_normals(normals_world)
+        else:
+            normals_world = np.full((points_world.shape[0], 3), np.nan, dtype=np.float32)
+            quats = np.tile(np.array([1.0, 0.0, 0.0, 0.0], dtype=np.float32), (points_world.shape[0], 1))
+        sh_coeffs = _build_sh_coeffs(colors, normals_world, self.sh_degree, self.sh_viewdep_strength)
 
         self.means = np.concatenate([self.means, points_world.astype(np.float32)], axis=0)
         self.colors = np.concatenate([self.colors, colors.astype(np.float32)], axis=0)
         self.opacities = np.concatenate([self.opacities, opacities], axis=0)
         self.scales = np.concatenate([self.scales, scales.astype(np.float32)], axis=0)
+        self.quats = np.concatenate([self.quats, quats.astype(np.float32)], axis=0)
+        self.sh_coeffs = np.concatenate([self.sh_coeffs, sh_coeffs.astype(np.float32)], axis=0)
         dropped = self._enforce_capacity()
+        quat_valid_ratio = float(np.isfinite(quats).all(axis=1).mean()) if quats.size else 0.0
         self.last_update = {
             "step_id": step_id,
             "added_points": int(points_world.shape[0]),
@@ -125,6 +165,12 @@ class GaussianMemory:
             "backend": self.backend,
             "render_backend": self.renderer.last_backend,
             "fallback_reason": self.renderer.last_fallback_reason,
+            "sh_degree": self.sh_degree,
+            "use_oriented_splats": self.use_oriented_splats,
+            "normal_scale_ratio": self.normal_scale_ratio,
+            "quat_valid_ratio": quat_valid_ratio,
+            "sh_coeff_dim": int(sh_coeffs.shape[1]) if sh_coeffs.ndim == 3 else 0,
+            "memory_bytes_estimate": self._memory_bytes_estimate(),
         }
         return self.last_update
 
@@ -148,11 +194,16 @@ class GaussianMemory:
         return {"rgb": out.rgb, "depth": out.depth, "opacity": out.opacity}
 
     def cloud(self) -> GaussianCloud:
+        quats = self.quats if self.use_oriented_splats and self.quats.size else None
+        sh_coeffs = self.sh_coeffs if self.sh_degree > 0 and self.sh_coeffs.size else None
         return GaussianCloud(
             means=self.means,
             colors=self.colors,
             opacities=self.opacities,
             scales=self.scales,
+            quats=quats,
+            sh_coeffs=sh_coeffs,
+            normal_scale_ratio=self.normal_scale_ratio,
         )
 
     def num_gaussians(self) -> int:
@@ -168,6 +219,8 @@ class GaussianMemory:
                 colors=self.colors,
                 opacities=self.opacities,
                 scales=self.scales,
+                quats=self.quats,
+                sh_coeffs=self.sh_coeffs,
             )
             return
         with debug_path.open("w", encoding="utf-8") as f:
@@ -193,7 +246,51 @@ class GaussianMemory:
         self.colors = self.colors[keep_start:]
         self.opacities = self.opacities[keep_start:]
         self.scales = self.scales[keep_start:]
+        self.quats = self.quats[keep_start:]
+        self.sh_coeffs = self.sh_coeffs[keep_start:]
         return int(keep_start)
+
+    def _memory_bytes_estimate(self) -> int:
+        return int(
+            self.means.nbytes
+            + self.colors.nbytes
+            + self.opacities.nbytes
+            + self.scales.nbytes
+            + self.quats.nbytes
+            + self.sh_coeffs.nbytes
+        )
+
+
+_SH_C0 = 0.28209479177387814
+_SH_C1 = 0.4886025119029199
+_SH_RGB_OFFSET = 0.5
+
+
+def _build_sh_coeffs(
+    colors: np.ndarray,
+    normals_world: np.ndarray,
+    sh_degree: int,
+    viewdep_strength: float,
+) -> np.ndarray:
+    rgb = np.asarray(colors, dtype=np.float32).reshape(-1, 3).clip(0.0, 1.0)
+    coeff_dim = max(1, (max(0, int(sh_degree)) + 1) ** 2)
+    coeffs = np.zeros((rgb.shape[0], coeff_dim, 3), dtype=np.float32)
+    coeffs[:, 0, :] = (rgb - float(_SH_RGB_OFFSET)) / float(_SH_C0)
+    if sh_degree <= 0 or coeff_dim < 4:
+        return coeffs
+
+    normals = np.asarray(normals_world, dtype=np.float32).reshape(-1, 3)
+    valid = np.isfinite(normals).all(axis=1)
+    if not np.any(valid):
+        return coeffs
+    norms = np.linalg.norm(normals[valid], axis=1, keepdims=True)
+    safe_normals = normals[valid] / np.maximum(norms, 1e-6)
+    headroom = np.minimum(rgb[valid], 1.0 - rgb[valid]).clip(0.0, 0.5)
+    amp = headroom * float(viewdep_strength) / float(_SH_C1)
+    coeffs[valid, 1, :] = -safe_normals[:, 1:2] * amp
+    coeffs[valid, 2, :] = safe_normals[:, 2:3] * amp
+    coeffs[valid, 3, :] = -safe_normals[:, 0:1] * amp
+    return coeffs
 
 
 def _depth_to_meters(depth: np.ndarray, min_depth: float, max_depth: float) -> np.ndarray:
