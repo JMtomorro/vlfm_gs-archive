@@ -52,6 +52,7 @@ class GSActiveConfig:
     memory_sample_stride: int = 16
     memory_initial_opacity: float = 0.35
     memory_max_render_points: int = 12000
+    panorama_max_render_points: int = 12000
     memory_scale_multiplier: float = 0.9
     memory_min_scale: float = 0.01
     memory_max_scale: float = 0.2
@@ -347,16 +348,22 @@ class GSActivePerceptionMixin:
             self._gs_last_status = "skip_empty_memory"
             return None
 
+        import time as _time
+        _t1 = _time.perf_counter()
         panorama = self._gs_panorama.render(self._gs_memory, frame["pose"], frame["intrinsics"])
+        _t2 = _time.perf_counter()
         self._gs_last_panorama = panorama
-        self._gs_last_render = self._gs_memory.render(
-            frame["pose"],
-            frame["intrinsics"],
-            self._gs_active_cfg.debug_render_width,
-            self._gs_active_cfg.debug_render_height,
-        )
         self._gs_last_previews = self._render_gs_previews(frame)
+        _t3 = _time.perf_counter()
         self._gs_last_panoramic_context = self.build_panoramic_context(frame)
+        # Use center preview (real RGB) as debug render to avoid extra gsplat call
+        if self._gs_last_previews and len(self._gs_last_previews) > 1:
+            center = self._gs_last_previews[1]  # index 1 = yaw_offset=0 (real RGB)
+            self._gs_last_render = center
+        else:
+            self._gs_last_render = None
+        print(f"[GS-PERF] panorama={(_t2-_t1)*1000:.0f}ms previews={(_t3-_t2)*1000:.0f}ms pts={self._gs_memory.num_gaussians()}", flush=True)
+        self._gs_last_active_step = self._gs_decision_count
         self._gs_last_preview_panorama = (
             self._render_preview_panorama(frame)
             if self._gs_active_cfg.preview_display_mode.strip().lower() == "strip"
@@ -515,6 +522,8 @@ class GSActivePerceptionMixin:
         return selected_action
 
     def _update_gs_memory(self, frame: Dict[str, Any]) -> None:
+        import time as _time
+        _t0 = _time.perf_counter()
         self._ensure_gs_components()
         if self._using_remote_gs():
             if self._gs_remote is None:
@@ -557,6 +566,9 @@ class GSActivePerceptionMixin:
         )
         self._gs_last_num_gaussians = self._gs_memory.num_gaussians()
         self._gs_last_update = dict(update)
+        _elapsed = _time.perf_counter() - _t0
+        if self._gs_decision_count % 10 == 0:
+            print(f"[GS-PERF] step={self._gs_decision_count} update={_elapsed*1000:.0f}ms pts={self._gs_last_num_gaussians}", flush=True)
         self._gs_debug_writer.log_gaussian_count(update, episode_id=None)
         if not self._gs_config_written:
             config_to_write = self._gs_active_full_config if self._gs_active_full_config is not None else self._gs_active_cfg
@@ -753,13 +765,7 @@ class GSActivePerceptionMixin:
         """
         if not self._gs_active_cfg.enabled:
             return None
-        self._ensure_gs_components()
-        if self._using_remote_gs():
-            previews = getattr(self, "_gs_last_previews", None)
-        else:
-            if self._gs_memory is None:
-                return None
-            previews = self._render_gs_previews(frame)
+        previews = getattr(self, "_gs_last_previews", None)
         if previews is None or len(previews) < 3:
             return None
         tiles = []

@@ -12,7 +12,7 @@ habitat_baselines:
 
 gs_active_perception:
   enabled: true
-  backend: "gsplat"
+  backend: "proxy"
   tau_opacity: 0.5
   dbscan_eps_deg: 16.0
   dbscan_min_samples: 2
@@ -20,14 +20,14 @@ gs_active_perception:
   panorama_yaw_max_deg: 180
   panorama_pitch_min_deg: -60
   panorama_pitch_max_deg: 60
-  panorama_yaw_step_deg: 15
-  panorama_pitch_step_deg: 15
-  render_width: 120
-  render_height: 150
-  debug_render_width: 480
-  debug_render_height: 360
+  panorama_yaw_step_deg: 45
+  panorama_pitch_step_deg: 60
+  render_width: 60
+  render_height: 60
+  debug_render_width: 240
+  debug_render_height: 180
   max_active_actions_per_decision: 1
-  min_steps_between_active_sensing: 2
+  min_steps_between_active_sensing: 15
   min_low_opacity_cluster_area: 12
   max_extra_sensing_ratio: 0.25
   max_low_opacity_ratio_for_action: 0.7
@@ -35,13 +35,14 @@ gs_active_perception:
   allow_turn_actions: true
   allow_look_actions: true
   preview_display_mode: "views"
-  preview_yaw_offsets_deg: [-120, 0, 120]
+  preview_yaw_offsets_deg: [120, 0, -120]
   preview_hfov_deg: 120.0
   preview_focal_scale: 0.45
-  memory_max_points: 500000
+  memory_max_points: 50000
   memory_sample_stride: 16
   memory_initial_opacity: 0.35
-  memory_max_render_points: 60000
+  memory_max_render_points: 20000
+  panorama_max_render_points: 6000
   memory_scale_multiplier: 0.9
   memory_min_scale: 0.01
   memory_max_scale: 0.2

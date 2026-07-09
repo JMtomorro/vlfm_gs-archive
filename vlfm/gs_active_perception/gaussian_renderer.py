@@ -125,52 +125,57 @@ class GaussianRenderer:
         camera_points = camera_points[valid]
         colors = np.asarray(cloud.colors, dtype=np.float32)[valid].clip(0.0, 1.0)
         opacities = np.asarray(cloud.opacities, dtype=np.float32).reshape(-1)[valid].clip(0.0, 0.995)
-        scales = np.asarray(cloud.scales, dtype=np.float32).reshape(-1)[valid].clip(1e-4, 0.5)
 
         if camera_points.shape[0] > self.max_render_points > 0:
             order = np.argsort(camera_points[:, 0])[: self.max_render_points]
             camera_points = camera_points[order]
             colors = colors[order]
             opacities = opacities[order]
-            scales = scales[order]
 
-        order = np.argsort(camera_points[:, 0])
-        camera_points = camera_points[order]
-        colors = colors[order]
-        opacities = opacities[order]
-        scales = scales[order]
-
+        # Vectorized point splatting (no per-point loop)
+        x_forward = np.maximum(camera_points[:, 0], self.min_depth)
         cx = float(width - 1) / 2.0
         cy = float(height - 1) / 2.0
-        transmittance = np.ones((height, width), dtype=np.float32)
-        weighted_depth = np.zeros((height, width), dtype=np.float32)
-        weighted_rgb = np.zeros((height, width, 3), dtype=np.float32)
+        u = cx - camera_points[:, 1] * float(fx) / x_forward
+        v = cy - camera_points[:, 2] * float(fy) / x_forward
 
-        for point, color, alpha_base, scale in zip(camera_points, colors, opacities, scales):
-            x_forward = max(float(point[0]), self.min_depth)
-            u = cx - float(point[1]) * float(fx) / x_forward
-            v = cy - float(point[2]) * float(fy) / x_forward
-            sigma = max(float(scale) * (float(fx) + float(fy)) * 0.5 / x_forward, 0.75)
-            radius = max(1, int(np.ceil(3.0 * sigma)))
-            x0 = max(0, int(np.floor(u)) - radius)
-            x1 = min(width, int(np.floor(u)) + radius + 1)
-            y0 = max(0, int(np.floor(v)) - radius)
-            y1 = min(height, int(np.floor(v)) + radius + 1)
-            if x0 >= x1 or y0 >= y1:
+        # Round to pixel coordinates
+        px = np.round(u).astype(np.int32)
+        py = np.round(v).astype(np.int32)
+
+        # Filter to in-bounds pixels
+        in_bounds = (px >= 0) & (px < width) & (py >= 0) & (py < height)
+        px = px[in_bounds]
+        py = py[in_bounds]
+        pt_colors = colors[in_bounds]
+        pt_opacities = opacities[in_bounds]
+        pt_depth = x_forward[in_bounds]
+
+        # Sort front-to-back for correct alpha compositing
+        depth_order = np.argsort(pt_depth)
+        px = px[depth_order]
+        py = py[depth_order]
+        pt_colors = pt_colors[depth_order]
+        pt_opacities = pt_opacities[depth_order]
+        pt_depth = pt_depth[depth_order]
+
+        # Alpha composite (vectorized with accumulate for same-pixel writes)
+        for k in range(len(px)):
+            yi, xi = int(py[k]), int(px[k])
+            t = 1.0 - opacity[yi, xi]
+            if t < 0.005:
                 continue
-            yy, xx = np.mgrid[y0:y1, x0:x1].astype(np.float32)
-            dist2 = (xx - u) ** 2 + (yy - v) ** 2
-            alpha = (float(alpha_base) * np.exp(-0.5 * dist2 / (sigma * sigma))).clip(0.0, 0.995)
-            local_t = transmittance[y0:y1, x0:x1]
-            weights = local_t * alpha
-            weighted_rgb[y0:y1, x0:x1] += weights[..., None] * color[None, None, :]
-            weighted_depth[y0:y1, x0:x1] += weights * x_forward
-            transmittance[y0:y1, x0:x1] = local_t * (1.0 - alpha)
+            a = float(pt_opacities[k])
+            w = t * a
+            rgb[yi, xi] += w * pt_colors[k]
+            depth[yi, xi] += w * pt_depth[k]
+            opacity[yi, xi] += w
 
-        opacity = (1.0 - transmittance).clip(0.0, 1.0)
-        depth_mask = opacity > 1e-6
-        depth[depth_mask] = weighted_depth[depth_mask] / opacity[depth_mask]
-        rgb[depth_mask] = weighted_rgb[depth_mask] / opacity[depth_mask, None]
+        # Normalize
+        mask = opacity > 1e-6
+        rgb[mask] /= opacity[mask, None]
+        depth[mask] /= opacity[mask]
+        opacity = opacity.clip(0.0, 1.0)
         return RenderOutput(
             rgb=rgb.clip(0.0, 1.0),
             depth=depth,

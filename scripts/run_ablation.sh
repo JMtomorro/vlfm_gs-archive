@@ -18,7 +18,8 @@ COMMON_ARGS="habitat_baselines.evaluate=True \
   habitat_baselines.num_environments=1 \
   habitat_baselines.load_resume_state_config=False \
   habitat_baselines.torch_gpu_id=${GPU} \
-  habitat.simulator.habitat_sim_v0.gpu_device_id=${GPU}"
+  habitat.simulator.habitat_sim_v0.gpu_device_id=${GPU} \
+  habitat_baselines.eval.video_option=[disk] "
 
 echo "============================================"
 echo " Ablation Study: ${EPISODES} episodes"
@@ -30,9 +31,8 @@ echo "============================================"
 echo ""
 echo "[A] Pure VLFM baseline (HabitatITMPolicyV2, no GS)"
 python -m vlfm.run \
-  +experiment=vlfm_objectnav_hm3d \
+  --config-name=experiments/vlfm_objectnav_hm3d \
   ${COMMON_ARGS} \
-  ++habitat_baselines.rl.policy.name=HabitatITMPolicyV2 \
   2>&1 | tee "${LOG_DIR}/A_baseline.log"
 echo "[A] Done."
 
@@ -40,7 +40,7 @@ echo "[A] Done."
 echo ""
 echo "[B] Fast-think only (GS active, slow_think_enabled=false)"
 python -m vlfm.run \
-  +experiment=ablation_fast_only \
+  --config-name=experiments/ablation_fast_only \
   ${COMMON_ARGS} \
   2>&1 | tee "${LOG_DIR}/B_fast_only.log"
 echo "[B] Done."
@@ -49,7 +49,7 @@ echo "[B] Done."
 echo ""
 echo "[C] Fast + Slow think (GS active, slow_think_enabled=true)"
 python -m vlfm.run \
-  +experiment=ablation_fast_slow \
+  --config-name=experiments/ablation_fast_slow \
   ${COMMON_ARGS} \
   2>&1 | tee "${LOG_DIR}/C_fast_slow.log"
 echo "[C] Done."

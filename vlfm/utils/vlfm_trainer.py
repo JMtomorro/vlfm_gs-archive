@@ -3,6 +3,8 @@
 import os
 from pathlib import Path
 import sys
+
+_VIDEO_EVERY_N = int(os.environ.get("VIDEO_EVERY_N", "1"))
 from datetime import datetime
 from collections import defaultdict
 from typing import Any, Dict, List
@@ -285,7 +287,9 @@ class VLFMTrainer(PPOTrainer):
                     envs_to_pause.append(i)
 
                 if len(self.config.habitat_baselines.eval.video_option) > 0:
-                    hab_vis.collect_data(batch, infos, action_data.policy_info)
+                    _record_this_ep = (num_total % _VIDEO_EVERY_N == 0)
+                    if _record_this_ep:
+                        hab_vis.collect_data(batch, infos, action_data.policy_info)
 
                 # episode ended
                 if not not_done_masks[i].item():
@@ -326,18 +330,21 @@ class VLFMTrainer(PPOTrainer):
                         failure_cause = "Unknown"
 
                     if len(self.config.habitat_baselines.eval.video_option) > 0:
-                        rgb_frames[i] = hab_vis.flush_frames(failure_cause)
-                        _generate_video_with_stable_name(
-                            video_option=self.config.habitat_baselines.eval.video_option,
-                            video_dir=self.config.habitat_baselines.video_dir,
-                            images=rgb_frames[i],
-                            episode_id=current_episodes_info[i].episode_id,
-                            checkpoint_idx=checkpoint_index,
-                            metrics=extract_scalars_from_info(infos[i]),
-                            fps=self.config.habitat_baselines.video_fps,
-                            tb_writer=writer,
-                            keys_to_include_in_name=self.config.habitat_baselines.eval_keys_to_include_in_name,
-                        )
+                        if _record_this_ep:
+                            rgb_frames[i] = hab_vis.flush_frames(failure_cause)
+                            _generate_video_with_stable_name(
+                                video_option=self.config.habitat_baselines.eval.video_option,
+                                video_dir=self.config.habitat_baselines.video_dir,
+                                images=rgb_frames[i],
+                                episode_id=current_episodes_info[i].episode_id,
+                                checkpoint_idx=checkpoint_index,
+                                metrics=extract_scalars_from_info(infos[i]),
+                                fps=self.config.habitat_baselines.video_fps,
+                                tb_writer=writer,
+                                keys_to_include_in_name=self.config.habitat_baselines.eval_keys_to_include_in_name,
+                            )
+                        else:
+                            hab_vis.flush_frames(failure_cause)
 
                         rgb_frames[i] = []
 

@@ -48,6 +48,16 @@ def main(cfg: DictConfig) -> None:
         print("python -m vlfm.utils.generate_dummy_policy")
         exit(1)
 
+    from omegaconf import OmegaConf
+    import sys
+    print(f"[VLFM-DEBUG] policy.name = {cfg.habitat_baselines.rl.policy.name}", file=sys.stderr, flush=True)
+    gs_cfg = cfg.get("gs_active_perception", None)
+    if gs_cfg:
+        print(f"[VLFM-DEBUG] gs_active_perception.enabled = {gs_cfg.get('enabled', 'MISSING')}", file=sys.stderr, flush=True)
+        print(f"[VLFM-DEBUG] gs_active_perception.backend = {gs_cfg.get('backend', 'MISSING')}", file=sys.stderr, flush=True)
+    else:
+        print("[VLFM-DEBUG] gs_active_perception NOT in config!", file=sys.stderr, flush=True)
+
     cfg = patch_config(cfg)
     with read_write(cfg):
         try:

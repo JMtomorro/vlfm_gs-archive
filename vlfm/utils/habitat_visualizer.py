@@ -99,6 +99,10 @@ class HabitatVis:
 
     def flush_frames(self, failure_cause: str) -> List[np.ndarray]:
         """Flush all frames and return them"""
+        # If no data was collected (e.g. video recording skipped), return empty
+        if not self.rgb and not self.depth:
+            self.reset()
+            return []
         # Because the annotated frames are actually one step delayed, pop the first one
         # and add a placeholder frame to the end (gets removed anyway)
         if self.using_annotated_rgb is not None:
@@ -260,6 +264,9 @@ def color_point_cloud_on_map(infos: List[Dict[str, Any]], policy_info: List[Dict
     )
 
     new_map = infos[0]["top_down_map"]["map"].copy()
+    h, w = new_map.shape[:2]
+    valid = (grid_xy[:, 0] >= 0) & (grid_xy[:, 0] < h) & (grid_xy[:, 1] >= 0) & (grid_xy[:, 1] < w)
+    grid_xy = grid_xy[valid]
     new_map[grid_xy[:, 0], grid_xy[:, 1]] = MAP_TARGET_POINT_INDICATOR
 
     infos[0]["top_down_map"]["map"] = new_map
