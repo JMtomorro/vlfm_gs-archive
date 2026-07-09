@@ -44,8 +44,32 @@ from vlfm.utils.torch_io import torch_load
 from omegaconf import OmegaConf
 
 
+def _sanitize_info_for_scalars(obj: Any) -> Any:
+    """Drop lists / non-numeric leaves so habitat scalar extraction cannot crash."""
+    if isinstance(obj, dict):
+        cleaned: Dict[str, Any] = {}
+        for key, value in obj.items():
+            if isinstance(value, (list, tuple, set)):
+                continue
+            if isinstance(value, dict):
+                nested = _sanitize_info_for_scalars(value)
+                if nested:
+                    cleaned[key] = nested
+            elif isinstance(value, (bool, int, float, np.integer, np.floating)):
+                cleaned[key] = value
+            elif value is None:
+                continue
+            else:
+                # strings / other objects are skipped for metric aggregation
+                continue
+        return cleaned
+    return obj
+
+
 def extract_scalars_from_info(info: Dict[str, Any]) -> Dict[str, float]:
-    info_filtered = {k: v for k, v in info.items() if not isinstance(v, list)}
+    info_filtered = _sanitize_info_for_scalars(info)
+    if not isinstance(info_filtered, dict):
+        return {}
     return extract_scalars_from_info_habitat(info_filtered)
 
 
@@ -326,8 +350,13 @@ class VLFMTrainer(PPOTrainer):
                             current_episodes_info[i].scene_id,
                             infos[i],
                         )
-                    except Exception:
-                        failure_cause = "Unknown"
+                    except Exception as exc:
+                        # Keep a useful overlay label; do not hide the real cause.
+                        if infos[i].get("success") == 1:
+                            failure_cause = "did_not_fail"
+                        else:
+                            failure_cause = f"log_error:{type(exc).__name__}"
+                        print(f"[vlfm_trainer] log_episode_stats failed: {exc}")
 
                     if len(self.config.habitat_baselines.eval.video_option) > 0:
                         if _record_this_ep:

@@ -22,6 +22,7 @@ from torch import Tensor
 from vlfm.utils.geometry_utils import xyz_yaw_to_tf_matrix
 from vlfm.vlm.grounding_dino import ObjectDetections
 
+from ..aware.aware_policy_mixin import AwarePolicyMixin
 from ..gs_active_perception.active_perception_policy_wrapper import GSActivePerceptionMixin
 from ..mapping.obstacle_map import ObstacleMap
 from .base_objectnav_policy import BaseObjectNavPolicy, VLFMConfig
@@ -129,6 +130,9 @@ class HabitatMixin:
         kwargs["gs_active_turn_angle_deg"] = _get_turn_angle_deg(config)
         kwargs["gs_active_look_angle_deg"] = _get_look_angle_deg(config)
         kwargs["gs_active_full_config"] = config
+        kwargs["phase0_config"] = config.get("phase0_diagnosis", None)
+        kwargs["aware_config"] = config.get("aware", None)
+        kwargs["target_hypothesis_config"] = config.get("target_hypothesis", None)
 
         return cls(**kwargs)
 
@@ -287,6 +291,11 @@ class HabitatITMPolicy(HabitatMixin, ITMPolicy):
 
 @baseline_registry.register_policy
 class HabitatITMPolicyV2(HabitatMixin, ITMPolicyV2):
+    pass
+
+
+@baseline_registry.register_policy
+class HabitatITMPolicyV2Aware(AwarePolicyMixin, HabitatMixin, ITMPolicyV2):
     pass
 
 

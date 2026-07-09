@@ -108,6 +108,7 @@ class BaseObjectNavPolicy(BasePolicy):
         self._num_steps = 0
         self._done_initializing = False
         self._called_stop = False
+        self._phase0_last_nav_mode = "unknown"
         if self._compute_frontiers:
             self._obstacle_map.reset()
         self._did_reset = True
@@ -149,8 +150,11 @@ class BaseObjectNavPolicy(BasePolicy):
         action_numpy = pointnav_action.detach().cpu().numpy()[0]
         if len(action_numpy) == 1:
             action_numpy = action_numpy[0]
+        self._phase0_last_nav_mode = mode
         print(f"Step: {self._num_steps} | Mode: {mode} | Action: {action_numpy}")
         self._policy_info.update(self._get_policy_info(detections[0]))
+        self._policy_info["nav_mode"] = mode
+        self._policy_info["step_id"] = self._num_steps
         self._num_steps += 1
 
         self._observations_cache = {}
