@@ -232,12 +232,20 @@ class AwarePolicyMixin(Phase0DiagnosisMixin):
         z = float(legacy_goal[2]) if legacy_goal is not None and len(legacy_goal) > 2 else 0.0
         return np.array([graded[0], graded[1], z], dtype=np.float64)
 
+    def _is_stop_action(self, action: Tensor) -> bool:
+        try:
+            val = int(action.detach().cpu().view(-1)[0].item())
+            return val == 0
+        except Exception:
+            return False
+
     def _pointnav(self, goal: np.ndarray, stop: bool = False) -> Tensor:
         """Gate STOP through Route A allow_stop (stricter than navigate)."""
         if not (self._aware_cfg.route_a_enabled and stop and self._target_hypothesis_memory.cfg.enabled):
             return super()._pointnav(goal, stop=stop)  # type: ignore[misc]
 
         from vlfm.obs_transformers.utils import image_resize
+        from vlfm.policy.habitat_policies import TorchActionIDs
 
         masks = torch.tensor([self._num_steps != 0], dtype=torch.bool, device=self._device)
         if not np.array_equal(goal, self._last_goal):
@@ -260,7 +268,8 @@ class AwarePolicyMixin(Phase0DiagnosisMixin):
         }
         self._policy_info["rho_theta"] = np.array([rho, theta])
 
-        if rho < self._pointnav_stop_radius:
+        near_stop_zone = rho < self._pointnav_stop_radius
+        if near_stop_zone:
             if self._target_commitment.allow_stop(self._target_object, rho, self._pointnav_stop_radius):
                 self._called_stop = True
                 self._route_a_info["stop_allowed"] = True
@@ -270,7 +279,13 @@ class AwarePolicyMixin(Phase0DiagnosisMixin):
             self._route_a_info["stop_allowed"] = False
             if self._aware_cfg.log_tcp_decisions:
                 print(f"[RouteA] STOP blocked rho={rho:.2f} (need verified/high conf)")
+
         action = self._pointnav_policy.act(obs_pointnav, masks, deterministic=True)
+        if near_stop_zone and self._is_stop_action(action):
+            self._route_a_info["suppressed_pointnav_stop"] = True
+            if self._aware_cfg.log_tcp_decisions:
+                print(f"[RouteA] suppressed_pointnav_stop rho={rho:.2f}")
+            return TorchActionIDs.TURN_LEFT.to(self._device)
         return action
 
     def _get_policy_info(self, detections: Any) -> dict:

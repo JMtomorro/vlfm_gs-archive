@@ -166,7 +166,7 @@ class TargetVerificationWorker:
             and geom.score >= 0.5
             and temporal.score >= 0.55
             and hyp.detection_count >= max(self._cfg.min_detections_for_soft_commit + 1, 3)
-            and (not has_semantic or sem >= 0.20)
+            and (not has_semantic or sem >= 0.18)
         ):
             transition = TCPTransition.VERIFY
             reasons.append("verified_by_multi_evidence")

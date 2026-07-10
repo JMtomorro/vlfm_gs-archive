@@ -1,9 +1,7 @@
 #!/usr/bin/env python3
 """Standalone Route A checks (no pytest dependency)."""
 
-from __future__ import annotations
-
-import traceback
+from typing import Optional
 
 import numpy as np
 
@@ -20,6 +18,7 @@ from vlfm.aware.slow_queue import SlowEvidenceQueue
 from vlfm.aware.target_commitment_policy import TargetCommitmentPolicy
 from vlfm.aware.target_hypothesis_memory import (
     HypothesisState,
+    TargetHypothesis,
     TargetHypothesisConfig,
     TargetHypothesisMemory,
 )
@@ -426,6 +425,89 @@ def t_delayed_tcp() -> None:
     assert policy._queue.summary()["delivered"] >= 1
 
 
+def _soft_commit_hyp(
+    mem: TargetHypothesisMemory,
+    *,
+    target: str = "bed",
+    confidence: float = 0.80,
+    semantic: Optional[float] = 0.35,
+) -> TargetHypothesis:
+    mem.observe_detection(
+        target_class=target,
+        centroid_xy=np.array([1.0, 0.0]),
+        step_id=1,
+        detector_confidence=0.9,
+        geometry_confidence=0.85,
+    )
+    hyp = mem.get_active(target)
+    assert hyp is not None
+    hyp.state = HypothesisState.SOFT_COMMIT
+    hyp.confidence = confidence
+    hyp.verification_score = 0.65
+    if semantic is not None:
+        hyp.metadata["semantic_score"] = semantic
+    return hyp
+
+
+def t_soft_stop_near() -> None:
+    """soft_commit at rho=0.25 with good conf should allow formal STOP."""
+    cfg = TargetHypothesisConfig(
+        enabled=True,
+        min_confidence_for_navigate=0.55,
+        min_confidence_for_stop=0.75,
+        soft_commit_force_stop_rho=0.30,
+    )
+    mem = TargetHypothesisMemory(cfg)
+    _soft_commit_hyp(mem, confidence=0.80, semantic=0.35)
+    assert mem.allow_stop("bed", rho=0.25, stop_radius=0.9) is True
+
+
+def t_soft_stop_far() -> None:
+    cfg = TargetHypothesisConfig(enabled=True, min_confidence_for_stop=0.75)
+    mem = TargetHypothesisMemory(cfg)
+    _soft_commit_hyp(mem, confidence=0.80)
+    assert mem.allow_stop("bed", rho=0.80, stop_radius=0.9) is False
+
+
+def t_soft_stop_pending() -> None:
+    cfg = TargetHypothesisConfig(enabled=True)
+    mem = TargetHypothesisMemory(cfg)
+    mem.observe_detection(
+        target_class="bed",
+        centroid_xy=np.array([1.0, 0.0]),
+        step_id=1,
+        detector_confidence=0.9,
+        geometry_confidence=0.85,
+    )
+    hyp = mem.get_active("bed")
+    assert hyp is not None
+    hyp.state = HypothesisState.PENDING
+    hyp.confidence = 0.9
+    assert mem.allow_stop("bed", rho=0.20, stop_radius=0.9) is False
+
+
+def t_soft_stop_semantic_block() -> None:
+    """Low semantic score blocks soft_commit STOP even when very close."""
+    cfg = TargetHypothesisConfig(enabled=True, soft_commit_force_stop_rho=0.30)
+    mem = TargetHypothesisMemory(cfg)
+    _soft_commit_hyp(mem, confidence=0.80, semantic=0.10)
+    assert mem.allow_stop("bed", rho=0.20, stop_radius=0.9) is False
+
+
+def t_soft_stop_force_rho() -> None:
+    """Force-stop branch: rho < 0.30 and conf >= navigate threshold."""
+    cfg = TargetHypothesisConfig(
+        enabled=True,
+        min_confidence_for_navigate=0.55,
+        min_confidence_for_stop=0.90,
+        soft_commit_force_stop_rho=0.30,
+    )
+    mem = TargetHypothesisMemory(cfg)
+    _soft_commit_hyp(mem, confidence=0.60, semantic=0.25)
+    # conf below stop bar but above navigate; rho in force zone.
+    assert mem.allow_stop("bed", rho=0.25, stop_radius=0.9) is True
+
+
 def t_slow_queue_unit() -> None:
     q = SlowEvidenceQueue(delay_steps=2)
     patch = TargetCommitmentPatch(
@@ -457,6 +539,11 @@ def main() -> None:
         ("rgb_semantic_worker", t_rgb_semantic_worker),
         ("delayed_tcp", t_delayed_tcp),
         ("delayed_semantic_reject", t_delayed_semantic_reject),
+        ("soft_stop_near", t_soft_stop_near),
+        ("soft_stop_far", t_soft_stop_far),
+        ("soft_stop_pending", t_soft_stop_pending),
+        ("soft_stop_semantic_block", t_soft_stop_semantic_block),
+        ("soft_stop_force_rho", t_soft_stop_force_rho),
         ("slow_queue_unit", t_slow_queue_unit),
     ]
     failures = []

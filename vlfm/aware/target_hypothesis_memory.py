@@ -61,9 +61,11 @@ class TargetHypothesisConfig:
     enabled: bool = False
     min_detections_for_soft_commit: int = 2
     min_confidence_for_navigate: float = 0.55
-    min_confidence_for_verify: float = 0.70
+    min_confidence_for_verify: float = 0.62
     min_confidence_for_stop: float = 0.75
     soft_commit_stop_radius_scale: float = 0.65
+    soft_commit_force_stop_rho: float = 0.30
+    soft_commit_min_semantic_for_stop: float = 0.16
     reject_after_frames: int = 3
     match_distance_m: float = 1.0
     max_pending_steps: int = 40
@@ -212,14 +214,29 @@ class TargetHypothesisMemory:
                 and hyp.negative_score < 0.55
             )
         if hyp.state == HypothesisState.SOFT_COMMIT:
-            # Soft commit may approach, but STOP requires closer distance + higher bar.
-            return (
+            if hyp.negative_score >= 0.4:
+                return False
+            if not self._semantic_ok_for_soft_stop(hyp):
+                return False
+            # Near-distance branch: closer than navigate, high conf, no second verify bar.
+            near_stop = (
                 rho < stop_radius * self._cfg.soft_commit_stop_radius_scale
                 and hyp.confidence >= self._cfg.min_confidence_for_stop
-                and hyp.verification_score >= self._cfg.min_confidence_for_verify
-                and hyp.negative_score < 0.4
             )
+            # Very-close fallback: avoid doorstep wandering when verified is unreachable.
+            force_stop = (
+                rho < self._cfg.soft_commit_force_stop_rho
+                and hyp.confidence >= self._cfg.min_confidence_for_navigate
+            )
+            return near_stop or force_stop
         return False
+
+    def _semantic_ok_for_soft_stop(self, hyp: TargetHypothesis) -> bool:
+        """If semantic score exists, it must not be in reject range."""
+        sem = hyp.metadata.get("semantic_score")
+        if sem is None:
+            return True
+        return float(sem) >= self._cfg.soft_commit_min_semantic_for_stop
 
     def get_nav_goal(self, target_class: str, robot_xy: np.ndarray) -> Optional[np.ndarray]:
         hyp = self.get_active(target_class)
