@@ -10,6 +10,11 @@ import os
 # used to suppress the unused import and unsorted import warnings by ruff.
 import vlfm.utils.frontier_numba_patch  # noqa: F401
 import vlfm.utils.habitat_env_factory_patch  # noqa: F401
+import vlfm.utils.vector_env_eval_patch  # noqa: F401
+import vlfm.oracle.oracle_candidate_point_sensor  # noqa: F401
+import vlfm.oracle.oracle_last_meter_sensor  # noqa: F401
+import vlfm.oracle.oracle_stop_sensor  # noqa: F401
+import vlfm.oracle.oracle_target_mask_sensor  # noqa: F401
 import frontier_exploration  # noqa
 import hydra  # noqa
 from habitat import get_config  # noqa
@@ -36,6 +41,14 @@ class HabitatConfigPlugin(SearchPathPlugin):
 register_hydra_plugin(HabitatConfigPlugin)
 
 
+def _should_keep_semantic_sensor(cfg: DictConfig) -> bool:
+    oracle_cfg = cfg.get("oracle", None)
+    if oracle_cfg and bool(oracle_cfg.get("keep_semantic_sensor", False)):
+        return True
+    lab_sensors = cfg.habitat.task.get("lab_sensors", {})
+    return "oracle_target_mask" in lab_sensors
+
+
 @hydra.main(
     version_base=None,
     config_path="../config",
@@ -60,10 +73,11 @@ def main(cfg: DictConfig) -> None:
 
     cfg = patch_config(cfg)
     with read_write(cfg):
-        try:
-            cfg.habitat.simulator.agents.main_agent.sim_sensors.pop("semantic_sensor")
-        except KeyError:
-            pass
+        if not _should_keep_semantic_sensor(cfg):
+            try:
+                cfg.habitat.simulator.agents.main_agent.sim_sensors.pop("semantic_sensor")
+            except KeyError:
+                pass
     from vlfm.utils.habitat_env_factory_patch import rebind_construct_envs
 
     rebind_construct_envs()

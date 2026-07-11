@@ -73,6 +73,15 @@ class BaseITMPolicy(BaseObjectNavPolicy):
 
         return pointnav_action
 
+    @staticmethod
+    def _frontier_id_for_point(frontier: np.ndarray) -> str:
+        pt = np.asarray(frontier, dtype=np.float64).reshape(-1)
+        if pt.size < 2:
+            return "frontier_invalid"
+        x = int(round(float(pt[0]) * 100))
+        y = int(round(float(pt[1]) * 100))
+        return f"fx{x}_fy{y}"
+
     def _get_best_frontier(
         self,
         observations: Union[Dict[str, Tensor], "TensorDict"],

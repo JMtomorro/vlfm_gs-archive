@@ -419,8 +419,19 @@ class VLFMTrainer(PPOTrainer):
         ), f"Expected {number_of_eval_episodes} episodes, got {len(ep_eval_count)}."
 
         aggregated_stats = {}
-        for stat_key in next(iter(stats_episodes.values())).keys():
-            aggregated_stats[stat_key] = np.mean([v[stat_key] for v in stats_episodes.values()])
+        all_stat_keys = sorted({key for episode in stats_episodes.values() for key in episode.keys()})
+        for stat_key in all_stat_keys:
+            values = [episode[stat_key] for episode in stats_episodes.values() if stat_key in episode]
+            if not values:
+                continue
+            aggregated_stats[stat_key] = np.mean(values)
+            if len(values) != len(stats_episodes):
+                logger.info(
+                    "Average episode %s computed from %d/%d episodes",
+                    stat_key,
+                    len(values),
+                    len(stats_episodes),
+                )
 
         for k, v in aggregated_stats.items():
             logger.info(f"Average episode {k}: {v:.4f}")

@@ -1,0 +1,35 @@
+# @package _global_
+
+defaults:
+  - diagnosis_common
+  - /habitat/task/lab_sensors@habitat.task.lab_sensors.oracle_last_meter_probe: oracle_last_meter_sensor
+  - _self_
+
+habitat_baselines:
+  rl:
+    policy:
+      name: "HabitatITMPolicyV2Aware"
+
+aware:
+  route_a_enabled: false
+
+target_hypothesis:
+  enabled: false
+
+phase0_diagnosis:
+  enabled: true
+  log_dir: "eval_logs/diagnosis_20260710/raw_json"
+  record_step_snapshots: false
+  oracle_mode: "oracle_last_meter"
+
+oracle:
+  enabled: true
+  type: "last_meter"
+  keep_semantic_sensor: true
+  last_meter_trigger_distance: 1.0
+
+habitat:
+  task:
+    lab_sensors:
+      oracle_last_meter_probe:
+        trigger_distance: 1.0

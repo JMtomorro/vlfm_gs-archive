@@ -16,7 +16,7 @@ from habitat_baselines.config.default_structured_configs import (
 )
 from habitat_baselines.rl.ppo.policy import PolicyActionData
 from hydra.core.config_store import ConfigStore
-from omegaconf import DictConfig
+from omegaconf import DictConfig, OmegaConf
 from torch import Tensor
 
 from vlfm.utils.geometry_utils import xyz_yaw_to_tf_matrix
@@ -133,6 +133,16 @@ class HabitatMixin:
         kwargs["phase0_config"] = config.get("phase0_diagnosis", None)
         kwargs["aware_config"] = config.get("aware", None)
         kwargs["target_hypothesis_config"] = config.get("target_hypothesis", None)
+        oracle_cfg = config.get("oracle", None)
+        oracle_cfg_dict: Dict[str, Any]
+        if oracle_cfg is None:
+            oracle_cfg_dict = {}
+        else:
+            oracle_cfg_dict = OmegaConf.to_container(oracle_cfg, resolve=True)  # type: ignore[assignment]
+            if not isinstance(oracle_cfg_dict, dict):
+                oracle_cfg_dict = {}
+        oracle_cfg_dict["episode_step_budget"] = int(config.habitat.environment.max_episode_steps)
+        kwargs["oracle_config"] = oracle_cfg_dict
 
         return cls(**kwargs)
 
@@ -258,6 +268,16 @@ class HabitatMixin:
             ],
             "habitat_start_yaw": observations["heading"][0].item(),
         }
+        if "semantic" in observations:
+            self._observations_cache["semantic"] = observations["semantic"][0].cpu().numpy()
+        if "oracle_stop_probe" in observations:
+            self._observations_cache["oracle_stop_probe"] = observations["oracle_stop_probe"][0].cpu().numpy()
+        if "oracle_target_mask" in observations:
+            self._observations_cache["oracle_target_mask"] = observations["oracle_target_mask"][0].cpu().numpy()
+        if "oracle_candidate_point" in observations:
+            self._observations_cache["oracle_candidate_point"] = observations["oracle_candidate_point"][0].cpu().numpy()
+        if "oracle_last_meter_probe" in observations:
+            self._observations_cache["oracle_last_meter_probe"] = observations["oracle_last_meter_probe"][0].cpu().numpy()
 
 
 @baseline_registry.register_policy
@@ -291,7 +311,60 @@ class HabitatITMPolicy(HabitatMixin, ITMPolicy):
 
 @baseline_registry.register_policy
 class HabitatITMPolicyV2(HabitatMixin, ITMPolicyV2):
-    pass
+    def _get_best_frontier(
+        self,
+        observations: Any,
+        frontiers: np.ndarray,
+    ) -> Tuple[np.ndarray, float]:
+        if not (self._oracle_cfg.enabled and self._oracle_cfg.type == "frontier_progress"):
+            return super()._get_best_frontier(observations, frontiers)
+
+        oracle_point = self._oracle_candidate_point()
+        if oracle_point is None:
+            return super()._get_best_frontier(observations, frontiers)
+
+        sorted_pts, sorted_values = self._sort_frontiers_by_value(observations, frontiers)
+        if len(sorted_pts) == 0:
+            return super()._get_best_frontier(observations, frontiers)
+
+        robot_xy = np.asarray(self._observations_cache["robot_xy"], dtype=np.float64)
+        goal_xy = np.asarray(oracle_point[:2], dtype=np.float64)
+        d_agent_goal = float(np.linalg.norm(robot_xy - goal_xy))
+        lambda_cost = float(self._oracle_cfg.frontier_lambda_cost)
+        oracle_scores = []
+        for frontier in np.asarray(sorted_pts):
+            frontier_xy = np.asarray(frontier[:2], dtype=np.float64)
+            d_frontier_goal = float(np.linalg.norm(frontier_xy - goal_xy))
+            d_agent_frontier = float(np.linalg.norm(frontier_xy - robot_xy))
+            score = (d_agent_goal - d_frontier_goal) - lambda_cost * d_agent_frontier
+            oracle_scores.append(score)
+
+        best_idx = int(np.argmax(np.asarray(oracle_scores, dtype=np.float64)))
+        best_frontier = np.asarray(sorted_pts[best_idx])
+        best_value = float(sorted_values[best_idx])
+        self._acyclic_enforcer.add_state_action(robot_xy, best_frontier, tuple(sorted_values[:2]))
+        self._last_value = best_value
+        self._last_frontier = best_frontier
+
+        if getattr(self, "_phase0_collector", None) is not None:
+            self._phase0_collector.record_oracle_event(
+                step_id=max(self._num_steps, 0),
+                oracle_type="frontier_progress",
+                event_type="select_frontier_progress",
+                details={
+                    "oracle_frontier_id": str(self._frontier_id_for_point(best_frontier)),
+                    "oracle_frontier_score": float(oracle_scores[best_idx]),
+                    "oracle_changed_selection": bool(best_idx != 0),
+                    "original_frontier_id": str(self._frontier_id_for_point(np.asarray(sorted_pts[0]))),
+                    "original_frontier_rank": 0,
+                    "oracle_frontier_rank": best_idx,
+                    "frontier_candidate_count": int(len(sorted_pts)),
+                    "oracle_positive_progress": bool(oracle_scores[best_idx] > 0.0),
+                    "oracle_goal_xy": goal_xy.astype(float).tolist(),
+                },
+            )
+
+        return best_frontier, best_value
 
 
 @baseline_registry.register_policy

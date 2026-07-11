@@ -120,6 +120,39 @@ class AwarePolicyMixin(Phase0DiagnosisMixin):
                     boxes_np = np.asarray(boxes)
                 if boxes_np.ndim == 2 and boxes_np.shape[0] > best_idx:
                     self._last_detection_boxes = boxes_np[best_idx]
+                if self._phase0_collector is not None:
+                    bbox_xyxy = None
+                    gt_semantic_match = None
+                    gt_semantic_overlap = None
+                    if self._last_detection_boxes is not None:
+                        box = np.asarray(self._last_detection_boxes, dtype=np.float64).reshape(-1)
+                        bbox_xyxy = [float(v) for v in box.tolist()]
+                        target_mask = self._observations_cache.get("oracle_target_mask")
+                        if target_mask is not None:
+                            mask = np.asarray(target_mask)
+                            if mask.ndim == 3 and mask.shape[-1] == 1:
+                                mask = mask[..., 0]
+                            h, w = mask.shape[:2]
+                            if float(np.max(box)) <= 1.5:
+                                box = box * np.array([w, h, w, h], dtype=np.float64)
+                            x1, y1, x2, y2 = box.tolist()
+                            x1_i = max(0, min(w, int(np.floor(x1))))
+                            y1_i = max(0, min(h, int(np.floor(y1))))
+                            x2_i = max(0, min(w, int(np.ceil(x2))))
+                            y2_i = max(0, min(h, int(np.ceil(y2))))
+                            if x2_i > x1_i and y2_i > y1_i:
+                                roi = mask[y1_i:y2_i, x1_i:x2_i]
+                                if roi.size > 0:
+                                    gt_semantic_overlap = float(np.mean(roi > 0))
+                                    gt_semantic_match = bool(gt_semantic_overlap > 0.0)
+                    self._phase0_collector.record_target_candidate(
+                        step_id=max(getattr(self, "_num_steps", 0), 0),
+                        target_category=str(getattr(self, "_target_object", "")).split("|")[0],
+                        detector_confidence=conf,
+                        bbox_xyxy=bbox_xyxy,
+                        gt_semantic_match=gt_semantic_match,
+                        gt_semantic_overlap=gt_semantic_overlap,
+                    )
         except Exception:
             pass
         return detections

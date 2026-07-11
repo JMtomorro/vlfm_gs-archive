@@ -1,0 +1,34 @@
+# @package _global_
+
+defaults:
+  - diagnosis_common
+  - _self_
+
+habitat:
+  task:
+    lab_sensors:
+      oracle_stop_probe:
+        type: OracleStopProbeSensor
+
+habitat_baselines:
+  rl:
+    policy:
+      name: "HabitatITMPolicyV2Aware"
+
+aware:
+  route_a_enabled: false
+
+target_hypothesis:
+  enabled: false
+
+phase0_diagnosis:
+  enabled: true
+  log_dir: "eval_logs/diagnosis_20260710/raw_json"
+  record_step_snapshots: false
+  oracle_mode: "oracle_stop"
+
+oracle:
+  enabled: true
+  type: "stop"
+  deterministic_resume_action: "turn_left"
+  max_consecutive_blocked_stop: 3

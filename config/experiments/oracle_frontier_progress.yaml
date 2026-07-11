@@ -1,0 +1,28 @@
+# @package _global_
+
+defaults:
+  - diagnosis_common
+  - /habitat/task/lab_sensors@habitat.task.lab_sensors.oracle_candidate_point: oracle_candidate_point_sensor
+  - _self_
+
+habitat_baselines:
+  rl:
+    policy:
+      name: "HabitatITMPolicyV2Aware"
+
+aware:
+  route_a_enabled: false
+
+target_hypothesis:
+  enabled: false
+
+phase0_diagnosis:
+  enabled: true
+  log_dir: "eval_logs/diagnosis_20260710/raw_json"
+  record_step_snapshots: false
+  oracle_mode: "oracle_frontier_progress"
+
+oracle:
+  enabled: true
+  type: "frontier_progress"
+  frontier_lambda_cost: 0.25

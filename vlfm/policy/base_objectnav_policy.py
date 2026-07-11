@@ -1,5 +1,7 @@
 # Copyright (c) 2023 Boston Dynamics AI Institute LLC. All rights reserved.
 
+from __future__ import annotations
+
 import os
 from dataclasses import dataclass, fields
 from typing import Any, Dict, List, Tuple, Union
@@ -13,6 +15,7 @@ from torch import Tensor
 from vlfm.mapping.object_point_cloud_map import ObjectPointCloudMap
 from vlfm.mapping.obstacle_map import ObstacleMap
 from vlfm.obs_transformers.utils import image_resize
+from vlfm.oracle.oracle_config import OracleConfig
 from vlfm.policy.utils.pointnav_policy import WrappedPointNavResNetPolicy
 from vlfm.utils.geometry_utils import get_fov, rho_theta
 from vlfm.vlm.blip2 import BLIP2Client
@@ -91,6 +94,12 @@ class BaseObjectNavPolicy(BasePolicy):
         self._done_initializing = False
         self._called_stop = False
         self._compute_frontiers = compute_frontiers
+        self._oracle_cfg = OracleConfig.from_config(kwargs.get("oracle_config"))
+        self._oracle_stats: Dict[str, Union[int, float, bool]] = {}
+        self._consecutive_blocked_stop = 0
+        self._prev_robot_xy: np.ndarray | None = None
+        self._oracle_cumulative_path_length = 0.0
+        self._oracle_path_length_at_first_block: float | None = None
         if compute_frontiers:
             self._obstacle_map = ObstacleMap(
                 min_height=min_obstacle_height,
@@ -108,6 +117,28 @@ class BaseObjectNavPolicy(BasePolicy):
         self._num_steps = 0
         self._done_initializing = False
         self._called_stop = False
+        self._oracle_stats = {
+            "stop_attempt_count": 0,
+            "wrong_stop_attempt_count": 0,
+            "blocked_wrong_stop_count": 0,
+            "episodes_with_wrong_stop": 0,
+            "repeated_stop_loop_count": 0,
+            "first_block_step": None,
+            "steps_after_first_block": 0,
+            "path_length_after_first_block": 0.0,
+            "remaining_budget_at_first_block": None,
+            "candidate_count": 0,
+            "true_candidate_passed_count": 0,
+            "false_candidate_blocked_count": 0,
+            "candidate_gt_unavailable_count": 0,
+            "last_meter_triggered": 0,
+            "trigger_step": None,
+            "distance_at_trigger": None,
+        }
+        self._consecutive_blocked_stop = 0
+        self._prev_robot_xy = None
+        self._oracle_cumulative_path_length = 0.0
+        self._oracle_path_length_at_first_block = None
         self._phase0_last_nav_mode = "unknown"
         if self._compute_frontiers:
             self._obstacle_map.reset()
@@ -169,11 +200,37 @@ class BaseObjectNavPolicy(BasePolicy):
             self._target_object = observations["objectgoal"]
         try:
             self._cache_observations(observations)
+            self._update_oracle_path_tracking()
         except IndexError as e:
             print(e)
             print("Reached edge of map, stopping.")
             raise StopIteration
         self._policy_info = {}
+
+    def _update_oracle_path_tracking(self) -> None:
+        robot_xy = self._observations_cache.get("robot_xy")
+        if robot_xy is None:
+            return
+        curr_xy = np.asarray(robot_xy, dtype=np.float64).reshape(-1)
+        if curr_xy.size < 2:
+            return
+        curr_xy = curr_xy[:2]
+        if self._prev_robot_xy is not None:
+            self._oracle_cumulative_path_length += float(np.linalg.norm(curr_xy - self._prev_robot_xy))
+        self._prev_robot_xy = curr_xy.copy()
+        self._refresh_oracle_progress_stats()
+
+    def _refresh_oracle_progress_stats(self) -> None:
+        first_block_step = self._oracle_stats.get("first_block_step")
+        if first_block_step is None:
+            return
+        step_idx = int(self._num_steps)
+        self._oracle_stats["steps_after_first_block"] = max(step_idx - int(first_block_step), 0)
+        if self._oracle_path_length_at_first_block is not None:
+            self._oracle_stats["path_length_after_first_block"] = max(
+                self._oracle_cumulative_path_length - self._oracle_path_length_at_first_block,
+                0.0,
+            )
 
     def _initialize(self) -> Tensor:
         raise NotImplementedError
@@ -182,7 +239,22 @@ class BaseObjectNavPolicy(BasePolicy):
         raise NotImplementedError
 
     def _get_target_object_location(self, position: np.ndarray) -> Union[None, np.ndarray]:
+        if self._oracle_cfg.enabled and self._oracle_cfg.type == "last_meter":
+            oracle_point = self._oracle_last_meter_point()
+            if oracle_point is not None:
+                return oracle_point
         if self._object_map.has_object(self._target_object):
+            if self._oracle_cfg.enabled and self._oracle_cfg.type == "candidate_position":
+                oracle_point = self._oracle_candidate_point()
+                if oracle_point is not None:
+                    if getattr(self, "_phase0_collector", None) is not None:
+                        self._phase0_collector.record_oracle_event(
+                            step_id=max(self._num_steps, 0),
+                            oracle_type="candidate_position",
+                            event_type="replace_target_point",
+                            details={"oracle_target_point": oracle_point.astype(float).tolist()},
+                        )
+                    return oracle_point
             return self._object_map.get_best_object(self._target_object, position)
         else:
             return None
@@ -205,6 +277,10 @@ class BaseObjectNavPolicy(BasePolicy):
                 "target_object",
             ],
         }
+        if self._oracle_cfg.enabled:
+            self._refresh_oracle_progress_stats()
+            policy_info["oracle"] = dict(self._oracle_stats)
+            policy_info["oracle_type"] = self._oracle_cfg.type
 
         if not self._visualize:
             return policy_info
@@ -253,6 +329,213 @@ class BaseObjectNavPolicy(BasePolicy):
 
         return detections
 
+    def _is_stop_action(self, action: Tensor) -> bool:
+        try:
+            val = int(action.detach().cpu().view(-1)[0].item())
+            return val == 0
+        except Exception:
+            return False
+
+    def _oracle_stop_probe(self) -> tuple[bool, float | None]:
+        probe = self._observations_cache.get("oracle_stop_probe")
+        if probe is None:
+            return False, None
+        try:
+            arr = np.asarray(probe, dtype=np.float32).reshape(-1)
+            return bool(arr[0] >= 0.5), float(arr[1])
+        except Exception:
+            return False, None
+
+    def _oracle_target_mask(self) -> np.ndarray | None:
+        mask = self._observations_cache.get("oracle_target_mask")
+        if mask is None:
+            return None
+        arr = np.asarray(mask)
+        if arr.ndim == 3 and arr.shape[-1] == 1:
+            arr = arr[..., 0]
+        if arr.ndim != 2:
+            return None
+        return arr
+
+    def _oracle_candidate_mask_overlap(self, object_mask: np.ndarray) -> float | None:
+        target_mask = self._oracle_target_mask()
+        if target_mask is None:
+            return None
+        candidate_pixels = np.asarray(object_mask) > 0
+        if candidate_pixels.shape != target_mask.shape or not np.any(candidate_pixels):
+            return None
+        return float(np.mean(target_mask[candidate_pixels] > 0))
+
+    def _oracle_candidate_point(self) -> np.ndarray | None:
+        point = self._observations_cache.get("oracle_candidate_point")
+        if point is None:
+            return None
+        arr = np.asarray(point, dtype=np.float32).reshape(-1)
+        if arr.size < 4 or arr[0] < 0.5:
+            return None
+        return np.asarray(arr[1:4], dtype=np.float64)
+
+    def _oracle_last_meter_point(self) -> np.ndarray | None:
+        probe = self._observations_cache.get("oracle_last_meter_probe")
+        if probe is None:
+            return None
+        arr = np.asarray(probe, dtype=np.float32).reshape(-1)
+        if arr.size < 6 or arr[0] < 0.5:
+            return None
+        distance = float(arr[1])
+        point = np.asarray(arr[2:5], dtype=np.float64)
+        if int(self._oracle_stats.get("last_meter_triggered", 0)) == 0:
+            self._oracle_stats["last_meter_triggered"] = 1
+            self._oracle_stats["trigger_step"] = max(int(self._num_steps), 0)
+            self._oracle_stats["distance_at_trigger"] = distance
+        if getattr(self, "_phase0_collector", None) is not None:
+            self._phase0_collector.record_oracle_event(
+                step_id=max(self._num_steps, 0),
+                oracle_type="last_meter",
+                event_type="handoff_last_meter",
+                details={
+                    "distance_at_trigger": distance,
+                    "oracle_target_point": point.astype(float).tolist(),
+                    "semantic_visible": bool(arr[5] >= 0.5),
+                },
+            )
+        return point
+
+    def _maybe_apply_oracle_candidate_validation(
+        self,
+        *,
+        step_id: int,
+        object_mask: np.ndarray,
+        detector_confidence: float | None,
+        detector_phrase: str | None,
+    ) -> bool:
+        if not (
+            self._oracle_cfg.enabled
+            and self._oracle_cfg.type in {"candidate_validate", "candidate_position"}
+        ):
+            return True
+
+        self._oracle_stats["candidate_count"] = int(self._oracle_stats.get("candidate_count", 0)) + 1
+        overlap = self._oracle_candidate_mask_overlap(object_mask)
+        if overlap is None:
+            self._oracle_stats["candidate_gt_unavailable_count"] = int(
+                self._oracle_stats.get("candidate_gt_unavailable_count", 0)
+            ) + 1
+            if getattr(self, "_phase0_collector", None) is not None:
+                self._phase0_collector.record_oracle_event(
+                    step_id=step_id,
+                    oracle_type=str(self._oracle_cfg.type),
+                    event_type="candidate_gt_unavailable",
+                    details={
+                        "detector_confidence": detector_confidence,
+                        "detector_phrase": detector_phrase,
+                    },
+                )
+            return True
+
+        if overlap >= float(self._oracle_cfg.candidate_mask_overlap_threshold):
+            self._oracle_stats["true_candidate_passed_count"] = int(
+                self._oracle_stats.get("true_candidate_passed_count", 0)
+            ) + 1
+            if getattr(self, "_phase0_collector", None) is not None:
+                self._phase0_collector.record_oracle_event(
+                    step_id=step_id,
+                    oracle_type=str(self._oracle_cfg.type),
+                    event_type="pass_true_candidate",
+                    details={
+                        "detector_confidence": detector_confidence,
+                        "detector_phrase": detector_phrase,
+                        "gt_mask_overlap": overlap,
+                    },
+                )
+            return True
+
+        self._oracle_stats["false_candidate_blocked_count"] = int(
+            self._oracle_stats.get("false_candidate_blocked_count", 0)
+        ) + 1
+        if getattr(self, "_phase0_collector", None) is not None:
+            self._phase0_collector.record_oracle_event(
+                step_id=step_id,
+                oracle_type=str(self._oracle_cfg.type),
+                event_type="block_false_candidate",
+                details={
+                    "detector_confidence": detector_confidence,
+                    "detector_phrase": detector_phrase,
+                    "gt_mask_overlap": overlap,
+                },
+            )
+        return False
+
+    def _resume_action_after_blocked_stop(self) -> Tensor:
+        from vlfm.policy.habitat_policies import TorchActionIDs
+
+        action_name = str(self._oracle_cfg.deterministic_resume_action).lower()
+        if action_name == "turn_right":
+            return TorchActionIDs.TURN_RIGHT.to(self._device)
+        if action_name == "move_forward":
+            return TorchActionIDs.MOVE_FORWARD.to(self._device)
+        return TorchActionIDs.TURN_LEFT.to(self._device)
+
+    def _maybe_apply_oracle_stop(self, action: Tensor, *, action_source: str) -> Tensor:
+        if not (self._oracle_cfg.enabled and self._oracle_cfg.type == "stop" and self._is_stop_action(action)):
+            return action
+
+        success_if_stop_now, distance_to_goal = self._oracle_stop_probe()
+        self._oracle_stats["stop_attempt_count"] = int(self._oracle_stats.get("stop_attempt_count", 0)) + 1
+        if getattr(self, "_phase0_collector", None) is not None:
+            self._phase0_collector.record_stop_attempt_details(
+                step_id=max(self._num_steps, 0),
+                action_source=action_source,
+                success_if_stop_now=success_if_stop_now,
+                distance_to_goal=distance_to_goal,
+                geodesic_to_goal=distance_to_goal,
+                target_visible=bool(self._policy_info.get("target_detected", False)),
+                candidate_semantic_correct=None,
+                candidate_location_correct=None,
+                commit_state="none",
+            )
+
+        if success_if_stop_now:
+            self._consecutive_blocked_stop = 0
+            return action
+
+        self._oracle_stats["wrong_stop_attempt_count"] = int(self._oracle_stats.get("wrong_stop_attempt_count", 0)) + 1
+        self._oracle_stats["blocked_wrong_stop_count"] = int(self._oracle_stats.get("blocked_wrong_stop_count", 0)) + 1
+        self._oracle_stats["episodes_with_wrong_stop"] = 1
+        if self._oracle_stats.get("first_block_step") is None:
+            current_step = max(int(self._num_steps), 0)
+            self._oracle_stats["first_block_step"] = current_step
+            if self._oracle_cfg.episode_step_budget > 0:
+                self._oracle_stats["remaining_budget_at_first_block"] = max(
+                    int(self._oracle_cfg.episode_step_budget) - current_step,
+                    0,
+                )
+            self._oracle_path_length_at_first_block = float(self._oracle_cumulative_path_length)
+        self._refresh_oracle_progress_stats()
+        self._consecutive_blocked_stop += 1
+        if self._consecutive_blocked_stop > 1:
+            self._oracle_stats["repeated_stop_loop_count"] = int(
+                self._oracle_stats.get("repeated_stop_loop_count", 0)
+            ) + 1
+
+        replacement = self._resume_action_after_blocked_stop()
+        if getattr(self, "_phase0_collector", None) is not None:
+            self._phase0_collector.record_oracle_event(
+                step_id=max(self._num_steps, 0),
+                oracle_type="stop",
+                event_type="block_wrong_stop",
+                details={
+                    "success_if_stop_now": success_if_stop_now,
+                    "distance_to_goal": distance_to_goal,
+                    "replacement_action": int(replacement.detach().cpu().view(-1)[0].item()),
+                    "consecutive_blocked_stop": self._consecutive_blocked_stop,
+                    "remaining_budget_at_first_block": self._oracle_stats.get("remaining_budget_at_first_block"),
+                    "steps_after_first_block": self._oracle_stats.get("steps_after_first_block"),
+                    "path_length_after_first_block": self._oracle_stats.get("path_length_after_first_block"),
+                },
+            )
+        return replacement
+
     def _pointnav(self, goal: np.ndarray, stop: bool = False) -> Tensor:
         """
         Calculates rho and theta from the robot's current position to the goal using the
@@ -286,9 +569,14 @@ class BaseObjectNavPolicy(BasePolicy):
         }
         self._policy_info["rho_theta"] = np.array([rho, theta])
         if rho < self._pointnav_stop_radius and stop:
-            self._called_stop = True
-            return self._stop_action
+            action = self._maybe_apply_oracle_stop(self._stop_action, action_source="policy_or_pointnav")
+            if self._is_stop_action(action):
+                self._called_stop = True
+            return action
         action = self._pointnav_policy.act(obs_pointnav, masks, deterministic=True)
+        action = self._maybe_apply_oracle_stop(action, action_source="policy_or_pointnav")
+        if not self._is_stop_action(action):
+            self._consecutive_blocked_stop = 0
         return action
 
     def _update_object_map(
@@ -334,6 +622,17 @@ class BaseObjectNavPolicy(BasePolicy):
             bbox_denorm = (detections.boxes[idx] * scale).tolist()
             object_mask = self._mobile_sam.segment_bbox(rgb, bbox_denorm)
 
+            detector_confidence = None
+            detector_phrase = None
+            try:
+                detector_confidence = float(detections.logits[idx].item())
+            except Exception:
+                pass
+            try:
+                detector_phrase = str(detections.phrases[idx])
+            except Exception:
+                pass
+
             # If we are using vqa, then use the BLIP2 model to visually confirm whether
             # the contours are actually correct.
 
@@ -347,6 +646,14 @@ class BaseObjectNavPolicy(BasePolicy):
                 answer = self._vqa.ask(annotated_rgb, question)
                 if not answer.lower().startswith("yes"):
                     continue
+
+            if not self._maybe_apply_oracle_candidate_validation(
+                step_id=max(self._num_steps, 0),
+                object_mask=object_mask,
+                detector_confidence=detector_confidence,
+                detector_phrase=detector_phrase,
+            ):
+                continue
 
             self._object_masks[object_mask > 0] = 1
             self._object_map.update_map(

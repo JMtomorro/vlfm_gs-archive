@@ -13,6 +13,7 @@ class Phase0Config:
     enabled: bool = False
     log_dir: str = "eval_logs/phase0_json"
     record_step_snapshots: bool = False
+    oracle_mode: str = "off"
 
     @classmethod
     def from_config(cls, config: Any) -> "Phase0Config":
@@ -34,8 +35,9 @@ class Phase0Config:
 class Phase0EpisodeCollector:
     """Accumulates episode-level signals for failure-mode diagnosis."""
 
-    def __init__(self, record_step_snapshots: bool = False) -> None:
+    def __init__(self, record_step_snapshots: bool = False, oracle_mode: str = "off") -> None:
         self._record_step_snapshots = record_step_snapshots
+        self._oracle_mode = oracle_mode
         self.reset()
 
     def reset(self) -> None:
@@ -50,7 +52,56 @@ class Phase0EpisodeCollector:
         self.top_margins: List[float] = []
         self.top_values: List[float] = []
         self._last_frontier_xy: Optional[np.ndarray] = None
+        self._last_nav_mode = "unknown"
+        self._stop_event_steps: set[int] = set()
         self._step_snapshots: List[Dict[str, Any]] = []
+        self._events: List[Dict[str, Any]] = []
+        self._next_event_id = 0
+        if self._oracle_mode != "off":
+            self._append_event(
+                {
+                    "step": 0,
+                    "event": "oracle_event",
+                    "oracle_mode": self._oracle_mode,
+                    "effect": "noop",
+                }
+            )
+
+    def _append_event(self, payload: Dict[str, Any]) -> None:
+        event = dict(payload)
+        event.setdefault("schema_version", 1)
+        event.setdefault("event_id", self._next_event_id)
+        self._next_event_id += 1
+        self._events.append(event)
+
+    def record_target_candidate(
+        self,
+        *,
+        step_id: int,
+        target_category: str,
+        detector_confidence: float,
+        bbox_xyxy: Optional[List[float]],
+        gt_semantic_match: bool | None = None,
+        gt_semantic_overlap: float | None = None,
+    ) -> None:
+        self._append_event(
+            {
+                "step": step_id,
+                "event": "target_candidate",
+                "target_category": target_category,
+                "detector_confidence": detector_confidence,
+                "bbox_xyxy": bbox_xyxy,
+                "mask_area": None,
+                "depth_valid_ratio": None,
+                "estimated_centroid": None,
+                "gt_semantic_match": gt_semantic_match,
+                "gt_semantic_overlap": gt_semantic_overlap,
+                "gt_instance_id": None,
+                "candidate_to_gt_distance": None,
+                "candidate_navigable": None,
+                "agent_to_candidate_geodesic": None,
+            }
+        )
 
     def record_step(
         self,
@@ -59,14 +110,50 @@ class Phase0EpisodeCollector:
         nav_mode: str,
         target_detected: bool,
         stop_called: bool,
+        target_category: str = "",
     ) -> None:
         self.step_count = step_id + 1
         if nav_mode in self.mode_counts:
             self.mode_counts[nav_mode] += 1
+        if nav_mode == "navigate" and self._last_nav_mode != "navigate":
+            self._append_event(
+                {
+                    "step": step_id,
+                    "event": "target_navigation_enter",
+                    "target_category": target_category,
+                    "target_detected": target_detected,
+                }
+            )
+        elif nav_mode != "navigate" and self._last_nav_mode == "navigate":
+            self._append_event(
+                {
+                    "step": step_id,
+                    "event": "target_navigation_exit",
+                    "target_category": target_category,
+                    "target_detected": target_detected,
+                }
+            )
         if nav_mode == "navigate" and self.navigate_enter_step is None:
             self.navigate_enter_step = step_id
         if stop_called and self.stop_called_step is None:
             self.stop_called_step = step_id
+        if stop_called and step_id not in self._stop_event_steps:
+            self._append_event(
+                {
+                    "step": step_id,
+                    "event": "stop_attempt",
+                    "action_source": "policy_or_pointnav",
+                    "commit_state": "none",
+                    "success_if_stop_now": None,
+                    "distance_to_goal": None,
+                    "geodesic_to_goal": None,
+                    "target_visible": target_detected,
+                    "candidate_semantic_correct": None,
+                    "candidate_location_correct": None,
+                }
+            )
+            self._stop_event_steps.add(step_id)
+        self._last_nav_mode = nav_mode
 
         if self._record_step_snapshots:
             self._step_snapshots.append(
@@ -83,6 +170,9 @@ class Phase0EpisodeCollector:
         *,
         sorted_values: List[float],
         selected_xy: np.ndarray,
+        frontier_candidate_count: int | None = None,
+        selected_frontier_id: str | None = None,
+        selected_frontier_rank: int | None = None,
         stuck_to_last: bool = False,
         cyclic_suppressed: bool = False,
         slow_think_reranked: bool = False,
@@ -104,6 +194,21 @@ class Phase0EpisodeCollector:
             if not np.allclose(selected_xy, self._last_frontier_xy, atol=0.5):
                 self.frontier_switch_count += 1
         self._last_frontier_xy = selected_xy.copy()
+        self._append_event(
+            {
+                "step": max(self.step_count - 1, 0),
+                "event": "frontier_selected",
+                "selected_xy": selected_xy.astype(float).tolist(),
+                "frontier_candidate_count": frontier_candidate_count,
+                "selected_frontier_id": selected_frontier_id,
+                "selected_frontier_rank": selected_frontier_rank,
+                "top_value": float(sorted_values[0]) if sorted_values else None,
+                "top_margin": self.top_margins[-1] if self.top_margins else None,
+                "stuck_to_last": stuck_to_last,
+                "cyclic_suppressed": cyclic_suppressed,
+                "slow_think_reranked": slow_think_reranked,
+            }
+        )
 
     def summarize(self) -> Dict[str, Any]:
         margins = self.top_margins
@@ -128,3 +233,45 @@ class Phase0EpisodeCollector:
 
     def current_snapshot(self) -> Dict[str, Any]:
         return self.summarize()
+
+    def current_events(self) -> List[Dict[str, Any]]:
+        return [dict(event) for event in self._events]
+
+    def record_stop_attempt_details(
+        self,
+        *,
+        step_id: int,
+        action_source: str,
+        success_if_stop_now: bool,
+        distance_to_goal: float | None,
+        geodesic_to_goal: float | None,
+        target_visible: bool,
+        candidate_semantic_correct: bool | None,
+        candidate_location_correct: bool | None,
+        commit_state: str = "none",
+    ) -> None:
+        self._append_event(
+            {
+                "step": step_id,
+                "event": "stop_attempt",
+                "action_source": action_source,
+                "commit_state": commit_state,
+                "success_if_stop_now": bool(success_if_stop_now),
+                "distance_to_goal": distance_to_goal,
+                "geodesic_to_goal": geodesic_to_goal,
+                "target_visible": target_visible,
+                "candidate_semantic_correct": candidate_semantic_correct,
+                "candidate_location_correct": candidate_location_correct,
+            }
+        )
+        self._stop_event_steps.add(step_id)
+
+    def record_oracle_event(self, *, step_id: int, oracle_type: str, event_type: str, details: Dict[str, Any]) -> None:
+        payload = {
+            "step": step_id,
+            "event": "oracle_event",
+            "oracle_type": oracle_type,
+            "oracle_event_type": event_type,
+        }
+        payload.update(details)
+        self._append_event(payload)

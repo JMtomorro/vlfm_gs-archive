@@ -53,6 +53,7 @@ def log_episode_stats(episode_id: int, scene_id: str, infos: Dict) -> str:
         print(f"Episode {episode_id} in scene {scene} failed due to '{failure_cause}'.")
 
     phase0_summary = extract_phase0_summary(infos)
+    diagnosis_events = extract_diagnosis_events(infos)
     aware_route = suggest_aware_route(failure_cause, phase0_summary)
 
     if phase0_summary:
@@ -72,6 +73,8 @@ def log_episode_stats(episode_id: int, scene_id: str, infos: Dict) -> str:
             }
             if phase0_summary:
                 data["phase0_diagnosis"] = phase0_summary
+            if diagnosis_events:
+                data["diagnosis_events"] = diagnosis_events
             log_episode(episode_id, scene, data)
 
         phase0_log_dir = os.environ.get("PHASE0_LOG_DIR") or (
@@ -89,6 +92,13 @@ def extract_phase0_summary(infos: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     summary = infos.get("phase0_diagnosis")
     if isinstance(summary, dict) and summary:
         return summary
+    return None
+
+
+def extract_diagnosis_events(infos: Dict[str, Any]) -> Optional[List[Dict[str, Any]]]:
+    events = infos.get("diagnosis_events")
+    if isinstance(events, list) and events:
+        return remove_numpy_arrays(events)
     return None
 
 
