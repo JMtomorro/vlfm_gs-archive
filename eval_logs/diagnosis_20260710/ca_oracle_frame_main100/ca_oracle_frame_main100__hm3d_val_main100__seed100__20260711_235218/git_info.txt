@@ -1,0 +1,36 @@
+commit: ea8457cce54a4555c1d32ea634948659f4609f54
+describe: ea8457c
+status:
+ M scripts/postprocess_diagnosis_run.py
+ M vlfm/aware/phase0_collector.py
+ M vlfm/mapping/object_point_cloud_map.py
+ M vlfm/policy/base_objectnav_policy.py
+ M vlfm/policy/habitat_policies.py
+ M vlfm/utils/episode_stats_logger.py
+?? config/experiments/candidate_admission_common.yaml
+?? config/experiments/candidate_admission_disabled.yaml
+?? config/experiments/candidate_admission_learned.yaml
+?? config/experiments/candidate_admission_learned_revoke.yaml
+?? config/experiments/candidate_admission_oracle_frame.yaml
+?? config/experiments/candidate_admission_oracle_track.yaml
+?? config/experiments/candidate_admission_passthrough.yaml
+?? config/experiments/candidate_admission_rule.yaml
+?? "log/2026-07-11_ObjectNav_RCAM-VLFM\344\273\243\347\240\201\347\272\247\345\256\214\346\225\264\345\256\236\346\226\275\350\257\264\346\230\216.md"
+?? scripts/compare_action_traces.py
+?? scripts/run_candidate_admission_eval.sh
+?? test/test_candidate_admission_config.py
+?? test/test_candidate_admission_controller.py
+?? test/test_candidate_oracle_verifier.py
+?? test/test_candidate_track_manager.py
+?? test/test_object_point_cloud_track_map.py
+?? vlfm/candidate_admission/
+?? vlfm/policy/candidate_admission_policy_mixin.py
+
+diffstat:
+ scripts/postprocess_diagnosis_run.py   |  29 +++++
+ vlfm/aware/phase0_collector.py         |  58 +++++++++-
+ vlfm/mapping/object_point_cloud_map.py | 189 ++++++++++++++++++++++++++++-----
+ vlfm/policy/base_objectnav_policy.py   |  48 ++++++++-
+ vlfm/policy/habitat_policies.py        |  11 ++
+ vlfm/utils/episode_stats_logger.py     |  10 ++
+ 6 files changed, 315 insertions(+), 30 deletions(-)

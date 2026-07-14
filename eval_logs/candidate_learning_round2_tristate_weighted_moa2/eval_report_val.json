@@ -1,0 +1,33 @@
+{
+  "dataset_jsonl": "/workspace/project/vlfm_gs/eval_logs/candidate_learning_round2_tristate_weighted_moa2/candidate_dataset.jsonl",
+  "dataset_sha256": "f5fa315366b49a5eb75c953f5df5dffa7de4c9ee4aeec1d6cfc835dc246cae78",
+  "checkpoint": "/workspace/project/vlfm_gs/eval_logs/candidate_learning_round2_tristate_weighted_moa2/candidate_mlp.pt",
+  "task_type": "tristate",
+  "split": "val",
+  "num_rows": 710,
+  "num_scenes": 2,
+  "thresholds": {
+    "accept_threshold": 0.5,
+    "reject_threshold": 0.5,
+    "revoke_threshold": 0.5,
+    "min_observations_for_accept": 2
+  },
+  "selected_metrics": {
+    "num_tracks": 237,
+    "num_positive_tracks": 89,
+    "num_negative_tracks": 148,
+    "accepted_tracks": 29,
+    "rejected_tracks": 54,
+    "deferred_tracks": 154,
+    "recall": 0.24719101123595505,
+    "false_admission_rate": 0.0472972972972973,
+    "false_reject_rate": 0.4157303370786517,
+    "accept_precision": 0.7586206896551724,
+    "defer_rate": 0.6497890295358649,
+    "mean_observations_before_decision": 2.072289156626506,
+    "true_candidate_reject_count": 37,
+    "decision_mode": "tristate"
+  },
+  "recall_at_97": null,
+  "recall_at_99": null
+}

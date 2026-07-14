@@ -1,0 +1,1564 @@
+{
+    "episode_id": "4",
+    "scene_id": "QaLdnwvtxbs",
+    "failure_cause": "did_not_fail",
+    "aware_suggested_route": "route_b_frontier_priority",
+    "distance_to_goal": 0.03001285158097744,
+    "success": 1.0,
+    "spl": 0.8683780260314641,
+    "soft_spl": 0.8608748153443991,
+    "distance_to_goal_reward": -0.0,
+    "traveled_stairs": 0,
+    "target_object": "bed",
+    "gps": "[     2.2655      -2.924]",
+    "yaw": 29.9999905895423,
+    "target_detected": true,
+    "stop_called": true,
+    "phase0_diagnosis": {
+        "step_count": 36,
+        "mode_counts": {
+            "initialize": 12,
+            "explore": 4,
+            "navigate": 20
+        },
+        "frontier_switch_count": 0,
+        "sticking_to_last_count": 0,
+        "cyclic_suppressed_count": 0,
+        "slow_think_rerank_count": 0,
+        "navigate_enter_step": 16,
+        "stop_called_step": 35,
+        "mean_top_margin": 0.014699311101475841,
+        "min_top_margin": 0.008911601535864691,
+        "mean_top_value": 0.13477779723052122,
+        "low_margin_step_ratio": 1.0
+    },
+    "diagnosis_events": [
+        {
+            "step": 0,
+            "event": "oracle_event",
+            "oracle_mode": "candidate_admission_oracle_track",
+            "effect": "noop",
+            "schema_version": 1,
+            "event_id": 0
+        },
+        {
+            "step": 11,
+            "event": "frontier_selected",
+            "selected_xy": [
+                0.4,
+                1.225
+            ],
+            "frontier_candidate_count": 3,
+            "selected_frontier_id": "fx40_fy123",
+            "selected_frontier_rank": 0,
+            "top_value": 0.13361701365496348,
+            "top_margin": 0.013538527525918095,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 1
+        },
+        {
+            "step": 12,
+            "event": "frontier_selected",
+            "selected_xy": [
+                0.4,
+                1.225
+            ],
+            "frontier_candidate_count": 3,
+            "selected_frontier_id": "fx40_fy123",
+            "selected_frontier_rank": 0,
+            "top_value": 0.13361701365496348,
+            "top_margin": 0.013538527525918095,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 2
+        },
+        {
+            "step": 13,
+            "event": "frontier_selected",
+            "selected_xy": [
+                0.4,
+                1.225
+            ],
+            "frontier_candidate_count": 3,
+            "selected_frontier_id": "fx40_fy123",
+            "selected_frontier_rank": 0,
+            "top_value": 0.14288707394724787,
+            "top_margin": 0.022808587818202483,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 3
+        },
+        {
+            "step": 14,
+            "event": "frontier_selected",
+            "selected_xy": [
+                0.4,
+                1.225
+            ],
+            "frontier_candidate_count": 3,
+            "selected_frontier_id": "fx40_fy123",
+            "selected_frontier_rank": 0,
+            "top_value": 0.12899008766491007,
+            "top_margin": 0.008911601535864691,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 4
+        },
+        {
+            "step": 16,
+            "event": "target_candidate",
+            "target_category": "bed",
+            "detector_confidence": 0.85400390625,
+            "bbox_xyxy": [
+                526.0,
+                242.00003051757812,
+                624.0,
+                344.0
+            ],
+            "track_id": "track_00001",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "mask_area": 0.018486328125,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                2.704579798840086,
+                4.735452031485203,
+                0.46510323571821965
+            ],
+            "extent_xyz": [
+                1.0870017304877857,
+                1.47792910666286,
+                0.6694470373072946
+            ],
+            "point_count": 3957,
+            "camera_distance": 4.381978601545218,
+            "observation_count": 1,
+            "centroid_drift": 0.0,
+            "detector_mean": 0.85400390625,
+            "detector_std": 0.0,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.34724423313963726,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 5
+        },
+        {
+            "step": 16,
+            "event": "candidate_accepted",
+            "track_id": "track_00001",
+            "target_category": "bed",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "observation_count": 1,
+            "schema_version": 1,
+            "event_id": 6
+        },
+        {
+            "step": 16,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00001",
+            "target_category": "bed",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 7
+        },
+        {
+            "step": 16,
+            "event": "target_navigation_enter",
+            "target_category": "bed",
+            "target_detected": true,
+            "schema_version": 1,
+            "event_id": 8
+        },
+        {
+            "step": 17,
+            "event": "target_candidate",
+            "target_category": "bed",
+            "detector_confidence": 0.91015625,
+            "bbox_xyxy": [
+                555.0,
+                239.00001525878906,
+                640.0,
+                361.0
+            ],
+            "track_id": "track_00001",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "mask_area": 0.026725260416666667,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                2.672134284609731,
+                4.380061072605418,
+                0.45719230750248663
+            ],
+            "extent_xyz": [
+                1.525559981187457,
+                1.8391670360586732,
+                0.8320348236377101
+            ],
+            "point_count": 4953,
+            "camera_distance": 4.180086162098749,
+            "observation_count": 2,
+            "centroid_drift": 0.3568689465996801,
+            "detector_mean": 0.882080078125,
+            "detector_std": 0.028076171875,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.8215590742996346,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 9
+        },
+        {
+            "step": 17,
+            "event": "candidate_accepted",
+            "track_id": "track_00001",
+            "target_category": "bed",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "observation_count": 2,
+            "schema_version": 1,
+            "event_id": 10
+        },
+        {
+            "step": 17,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00001",
+            "target_category": "bed",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 11
+        },
+        {
+            "step": 18,
+            "event": "target_candidate",
+            "target_category": "bed",
+            "detector_confidence": 0.81982421875,
+            "bbox_xyxy": [
+                617.0,
+                239.00001525878906,
+                640.0,
+                350.0
+            ],
+            "track_id": "track_00002",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "mask_area": 0.002916666666666667,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                3.773103342062923,
+                5.369450943598245,
+                0.7613208082872865
+            ],
+            "extent_xyz": [
+                0.08965730445450859,
+                0.2255535088614291,
+                0.202604705415953
+            ],
+            "point_count": 107,
+            "camera_distance": 5.922295767468924,
+            "observation_count": 1,
+            "centroid_drift": 0.0,
+            "detector_mean": 0.81982421875,
+            "detector_std": 0.0,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.5613839285714286,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 12
+        },
+        {
+            "step": 18,
+            "event": "candidate_accepted",
+            "track_id": "track_00002",
+            "target_category": "bed",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "observation_count": 1,
+            "schema_version": 1,
+            "event_id": 13
+        },
+        {
+            "step": 18,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00002",
+            "target_category": "bed",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 14
+        },
+        {
+            "step": 19,
+            "event": "target_candidate",
+            "target_category": "bed",
+            "detector_confidence": 0.8779296875,
+            "bbox_xyxy": [
+                360.0,
+                218.0,
+                559.0,
+                345.0000305175781
+            ],
+            "track_id": "track_00003",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "mask_area": 0.029309895833333332,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                2.7574305135729618,
+                3.7427028872275594,
+                0.4413585482923078
+            ],
+            "extent_xyz": [
+                1.8312504866194752,
+                0.9480810966684774,
+                0.624044963333944
+            ],
+            "point_count": 4002,
+            "camera_distance": 3.987859896808873,
+            "observation_count": 1,
+            "centroid_drift": 0.0,
+            "detector_mean": 0.8779296875,
+            "detector_std": 0.0,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.5117725455353176,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 15
+        },
+        {
+            "step": 19,
+            "event": "candidate_accepted",
+            "track_id": "track_00003",
+            "target_category": "bed",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "observation_count": 1,
+            "schema_version": 1,
+            "event_id": 16
+        },
+        {
+            "step": 19,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00003",
+            "target_category": "bed",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 17
+        },
+        {
+            "step": 20,
+            "event": "target_candidate",
+            "target_category": "bed",
+            "detector_confidence": 0.88427734375,
+            "bbox_xyxy": [
+                372.0,
+                217.0,
+                576.0,
+                353.0000305175781
+            ],
+            "track_id": "track_00003",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "mask_area": 0.04918619791666667,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                3.0538328252206908,
+                3.585143504785191,
+                0.2708593368757786
+            ],
+            "extent_xyz": [
+                1.8536679211407363,
+                1.2216249479634271,
+                0.65213935541225
+            ],
+            "point_count": 4490,
+            "camera_distance": 3.6103792387514395,
+            "observation_count": 2,
+            "centroid_drift": 0.3356773590007792,
+            "detector_mean": 0.881103515625,
+            "detector_std": 0.003173828125,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.3741892786234282,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 18
+        },
+        {
+            "step": 20,
+            "event": "candidate_accepted",
+            "track_id": "track_00003",
+            "target_category": "bed",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "observation_count": 2,
+            "schema_version": 1,
+            "event_id": 19
+        },
+        {
+            "step": 20,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00003",
+            "target_category": "bed",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 20
+        },
+        {
+            "step": 21,
+            "event": "target_candidate",
+            "target_category": "bed",
+            "detector_confidence": 0.9072265625,
+            "bbox_xyxy": [
+                145.0,
+                216.00001525878906,
+                332.0,
+                349.0000305175781
+            ],
+            "track_id": "track_00003",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "mask_area": 0.02759765625,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                2.739075215885303,
+                3.747921866486041,
+                0.4370364171822413
+            ],
+            "extent_xyz": [
+                1.782421886143024,
+                0.9372715718819431,
+                0.6350148411901189
+            ],
+            "point_count": 4013,
+            "camera_distance": 3.7516089655954,
+            "observation_count": 3,
+            "centroid_drift": 0.019082837779089035,
+            "detector_mean": 0.8898111979166666,
+            "detector_std": 0.012584232929738091,
+            "distinct_yaw_bins": 2,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.5425807973578675,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 21
+        },
+        {
+            "step": 21,
+            "event": "candidate_accepted",
+            "track_id": "track_00003",
+            "target_category": "bed",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "observation_count": 3,
+            "schema_version": 1,
+            "event_id": 22
+        },
+        {
+            "step": 21,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00003",
+            "target_category": "bed",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 23
+        },
+        {
+            "step": 22,
+            "event": "target_candidate",
+            "target_category": "bed",
+            "detector_confidence": 0.89892578125,
+            "bbox_xyxy": [
+                72.0,
+                213.00001525878906,
+                329.0,
+                359.0
+            ],
+            "track_id": "track_00003",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "mask_area": 0.045071614583333336,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                2.7829916270400776,
+                4.058606958648446,
+                0.4777660037809041
+            ],
+            "extent_xyz": [
+                1.772591924575631,
+                1.8451122008526415,
+                0.8358451929959037
+            ],
+            "point_count": 4832,
+            "camera_distance": 3.5194921665065184,
+            "observation_count": 4,
+            "centroid_drift": 0.3169365123521925,
+            "detector_mean": 0.89208984375,
+            "detector_std": 0.011590895967255098,
+            "distinct_yaw_bins": 2,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.6885020944677163,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 24
+        },
+        {
+            "step": 22,
+            "event": "candidate_accepted",
+            "track_id": "track_00003",
+            "target_category": "bed",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "observation_count": 4,
+            "schema_version": 1,
+            "event_id": 25
+        },
+        {
+            "step": 22,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00003",
+            "target_category": "bed",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 26
+        },
+        {
+            "step": 23,
+            "event": "target_candidate",
+            "target_category": "bed",
+            "detector_confidence": 0.89111328125,
+            "bbox_xyxy": [
+                29.0,
+                209.00001525878906,
+                332.0,
+                366.0000305175781
+            ],
+            "track_id": "track_00003",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "mask_area": 0.06705729166666667,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                2.795248707773159,
+                4.186686711309601,
+                0.4756367195048838
+            ],
+            "extent_xyz": [
+                1.7347991398395672,
+                2.1919378404892584,
+                1.1591265354647957
+            ],
+            "point_count": 4633,
+            "camera_distance": 3.2901284740534256,
+            "observation_count": 5,
+            "centroid_drift": 0.44559157516618,
+            "detector_mean": 0.89189453125,
+            "detector_std": 0.010374569068140101,
+            "distinct_yaw_bins": 2,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.6151941747572816,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 27
+        },
+        {
+            "step": 23,
+            "event": "candidate_accepted",
+            "track_id": "track_00003",
+            "target_category": "bed",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "observation_count": 5,
+            "schema_version": 1,
+            "event_id": 28
+        },
+        {
+            "step": 23,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00003",
+            "target_category": "bed",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 29
+        },
+        {
+            "step": 24,
+            "event": "target_candidate",
+            "target_category": "bed",
+            "detector_confidence": 0.9189453125,
+            "bbox_xyxy": [
+                12.0,
+                207.00001525878906,
+                324.0,
+                378.0
+            ],
+            "track_id": "track_00003",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "mask_area": 0.07704427083333333,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                2.7869101934437577,
+                3.986119805066265,
+                0.4712073098417853
+            ],
+            "extent_xyz": [
+                1.8919738693792758,
+                2.1657101516295625,
+                1.0307010887445767
+            ],
+            "point_count": 4029,
+            "camera_distance": 3.063199252430714,
+            "observation_count": 6,
+            "centroid_drift": 0.2451955289465529,
+            "detector_mean": 0.8964029947916666,
+            "detector_std": 0.01383200227699141,
+            "distinct_yaw_bins": 2,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.6146695960790941,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 30
+        },
+        {
+            "step": 24,
+            "event": "candidate_accepted",
+            "track_id": "track_00003",
+            "target_category": "bed",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "observation_count": 6,
+            "schema_version": 1,
+            "event_id": 31
+        },
+        {
+            "step": 24,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00003",
+            "target_category": "bed",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 32
+        },
+        {
+            "step": 25,
+            "event": "target_candidate",
+            "target_category": "bed",
+            "detector_confidence": 0.89697265625,
+            "bbox_xyxy": [
+                0.0,
+                205.0,
+                322.0,
+                391.0
+            ],
+            "track_id": "track_00003",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "mask_area": 0.068232421875,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                2.7757507596792834,
+                3.8546904471779353,
+                0.4674771743019571
+            ],
+            "extent_xyz": [
+                1.7940253116832938,
+                2.0098759759932916,
+                0.8206137217587325
+            ],
+            "point_count": 4840,
+            "camera_distance": 2.8392208980789655,
+            "observation_count": 7,
+            "centroid_drift": 0.11347618693380224,
+            "detector_mean": 0.896484375,
+            "detector_std": 0.012807497117777344,
+            "distinct_yaw_bins": 2,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.7658031582462669,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 33
+        },
+        {
+            "step": 25,
+            "event": "candidate_accepted",
+            "track_id": "track_00003",
+            "target_category": "bed",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "observation_count": 7,
+            "schema_version": 1,
+            "event_id": 34
+        },
+        {
+            "step": 25,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00003",
+            "target_category": "bed",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 35
+        },
+        {
+            "step": 26,
+            "event": "target_candidate",
+            "target_category": "bed",
+            "detector_confidence": 0.9052734375,
+            "bbox_xyxy": [
+                258.0,
+                211.00001525878906,
+                563.0,
+                383.0000305175781
+            ],
+            "track_id": "track_00003",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "mask_area": 0.0566015625,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                2.8213847052745447,
+                3.783727119846467,
+                0.4655173566055829
+            ],
+            "extent_xyz": [
+                1.8543197550856059,
+                2.0219369009996213,
+                0.7899320568199553
+            ],
+            "point_count": 4836,
+            "camera_distance": 2.8376903933529847,
+            "observation_count": 8,
+            "centroid_drift": 0.07598109171480126,
+            "detector_mean": 0.8975830078125,
+            "detector_std": 0.012327892886298625,
+            "distinct_yaw_bins": 3,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.7088221762134805,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 36
+        },
+        {
+            "step": 26,
+            "event": "candidate_accepted",
+            "track_id": "track_00003",
+            "target_category": "bed",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "observation_count": 8,
+            "schema_version": 1,
+            "event_id": 37
+        },
+        {
+            "step": 26,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00003",
+            "target_category": "bed",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 38
+        },
+        {
+            "step": 27,
+            "event": "target_candidate",
+            "target_category": "bed",
+            "detector_confidence": 0.90185546875,
+            "bbox_xyxy": [
+                255.0,
+                210.00001525878906,
+                582.0,
+                396.0000305175781
+            ],
+            "track_id": "track_00003",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "mask_area": 0.06450846354166667,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                2.7740078406393405,
+                3.758729906025659,
+                0.44188063377005193
+            ],
+            "extent_xyz": [
+                1.8506157693544676,
+                2.005807951881594,
+                0.7334871264623085
+            ],
+            "point_count": 4759,
+            "camera_distance": 2.5988623018280785,
+            "observation_count": 9,
+            "centroid_drift": 0.023058037735686338,
+            "detector_mean": 0.8980577256944444,
+            "detector_std": 0.011700148398792694,
+            "distinct_yaw_bins": 3,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.6715446333955695,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 39
+        },
+        {
+            "step": 27,
+            "event": "candidate_accepted",
+            "track_id": "track_00003",
+            "target_category": "bed",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "observation_count": 9,
+            "schema_version": 1,
+            "event_id": 40
+        },
+        {
+            "step": 27,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00003",
+            "target_category": "bed",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 41
+        },
+        {
+            "step": 28,
+            "event": "target_candidate",
+            "target_category": "bed",
+            "detector_confidence": 0.91015625,
+            "bbox_xyxy": [
+                250.0,
+                208.00001525878906,
+                599.0,
+                413.0000305175781
+            ],
+            "track_id": "track_00003",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "mask_area": 0.07179036458333334,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                2.755338734867934,
+                3.753684171048704,
+                0.4331335494758518
+            ],
+            "extent_xyz": [
+                1.8612242153642171,
+                1.5936749607849396,
+                0.6499531011698809
+            ],
+            "point_count": 4706,
+            "camera_distance": 2.3600046726662756,
+            "observation_count": 10,
+            "centroid_drift": 0.011178735729559802,
+            "detector_mean": 0.899267578125,
+            "detector_std": 0.011678091086812295,
+            "distinct_yaw_bins": 3,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.7163326380701913,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 42
+        },
+        {
+            "step": 28,
+            "event": "candidate_accepted",
+            "track_id": "track_00003",
+            "target_category": "bed",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "observation_count": 10,
+            "schema_version": 1,
+            "event_id": 43
+        },
+        {
+            "step": 28,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00003",
+            "target_category": "bed",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 44
+        },
+        {
+            "step": 29,
+            "event": "target_candidate",
+            "target_category": "bed",
+            "detector_confidence": 0.91943359375,
+            "bbox_xyxy": [
+                246.0,
+                207.00001525878906,
+                626.0,
+                431.0000305175781
+            ],
+            "track_id": "track_00003",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "mask_area": 0.053170572916666665,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                3.4058209307974994,
+                3.525133798333715,
+                0.32993828460292907
+            ],
+            "extent_xyz": [
+                1.5979857172818703,
+                0.9673905396063613,
+                0.39055864472219315
+            ],
+            "point_count": 3165,
+            "camera_distance": 1.9686786481007006,
+            "observation_count": 11,
+            "centroid_drift": 0.6839199087544591,
+            "detector_mean": 0.9011008522727273,
+            "detector_std": 0.012553436564610198,
+            "distinct_yaw_bins": 3,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.21109342475817314,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 45
+        },
+        {
+            "step": 29,
+            "event": "candidate_accepted",
+            "track_id": "track_00003",
+            "target_category": "bed",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "observation_count": 11,
+            "schema_version": 1,
+            "event_id": 46
+        },
+        {
+            "step": 29,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00003",
+            "target_category": "bed",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 47
+        },
+        {
+            "step": 30,
+            "event": "target_candidate",
+            "target_category": "bed",
+            "detector_confidence": 0.9326171875,
+            "bbox_xyxy": [
+                241.0,
+                205.0,
+                640.0,
+                459.0000305175781
+            ],
+            "track_id": "track_00003",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "mask_area": 0.13785807291666666,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                2.7453786503848274,
+                3.761085079234255,
+                0.4354112723962149
+            ],
+            "extent_xyz": [
+                1.855128715266006,
+                1.507608663466545,
+                0.6473818706509977
+            ],
+            "point_count": 3783,
+            "camera_distance": 1.887919040808231,
+            "observation_count": 12,
+            "centroid_drift": 0.021980727678503675,
+            "detector_mean": 0.9037272135416666,
+            "detector_std": 0.01484358045693106,
+            "distinct_yaw_bins": 3,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.6571428571428571,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 48
+        },
+        {
+            "step": 30,
+            "event": "candidate_accepted",
+            "track_id": "track_00003",
+            "target_category": "bed",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "observation_count": 12,
+            "schema_version": 1,
+            "event_id": 49
+        },
+        {
+            "step": 30,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00003",
+            "target_category": "bed",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 50
+        },
+        {
+            "step": 31,
+            "event": "target_candidate",
+            "target_category": "bed",
+            "detector_confidence": 0.9404296875,
+            "bbox_xyxy": [
+                236.0,
+                202.0,
+                640.0,
+                479.0
+            ],
+            "track_id": "track_00003",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "mask_area": 0.17355143229166667,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                2.740733263037927,
+                3.7611219595837206,
+                0.432354476219027
+            ],
+            "extent_xyz": [
+                1.8264674782929866,
+                1.4210852988089933,
+                0.6120405340925382
+            ],
+            "point_count": 3522,
+            "camera_distance": 1.6559795813084146,
+            "observation_count": 13,
+            "centroid_drift": 0.02486082061982708,
+            "detector_mean": 0.9065504807692307,
+            "detector_std": 0.017292580161048347,
+            "distinct_yaw_bins": 3,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.6710869361342962,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 51
+        },
+        {
+            "step": 31,
+            "event": "candidate_accepted",
+            "track_id": "track_00003",
+            "target_category": "bed",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "observation_count": 13,
+            "schema_version": 1,
+            "event_id": 52
+        },
+        {
+            "step": 31,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00003",
+            "target_category": "bed",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 53
+        },
+        {
+            "step": 32,
+            "event": "target_candidate",
+            "target_category": "bed",
+            "detector_confidence": 0.8994140625,
+            "bbox_xyxy": [
+                0.0,
+                195.00001525878906,
+                409.0,
+                480.0
+            ],
+            "track_id": "track_00003",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "mask_area": 0.171201171875,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                2.745953337784224,
+                3.905525986020099,
+                0.44514645468720726
+            ],
+            "extent_xyz": [
+                1.6910113776771123,
+                2.152410657681652,
+                0.7870201061895268
+            ],
+            "point_count": 4547,
+            "camera_distance": 1.6570442067993523,
+            "observation_count": 14,
+            "centroid_drift": 0.16322710272650998,
+            "detector_mean": 0.9060407366071429,
+            "detector_std": 0.016764597030443414,
+            "distinct_yaw_bins": 3,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.8185309832106934,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 54
+        },
+        {
+            "step": 32,
+            "event": "candidate_accepted",
+            "track_id": "track_00003",
+            "target_category": "bed",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "observation_count": 14,
+            "schema_version": 1,
+            "event_id": 55
+        },
+        {
+            "step": 32,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00003",
+            "target_category": "bed",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 56
+        },
+        {
+            "step": 33,
+            "event": "target_candidate",
+            "target_category": "bed",
+            "detector_confidence": 0.8935546875,
+            "bbox_xyxy": [
+                0.0,
+                198.00001525878906,
+                419.0,
+                480.0
+            ],
+            "track_id": "track_00003",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "mask_area": 0.19416666666666665,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                2.7633577717083417,
+                3.853416343844514,
+                0.4657619365977054
+            ],
+            "extent_xyz": [
+                1.7421786680559581,
+                1.839811706120071,
+                0.7156750812092182
+            ],
+            "point_count": 4487,
+            "camera_distance": 1.4351126702032753,
+            "observation_count": 15,
+            "centroid_drift": 0.11087200667922315,
+            "detector_mean": 0.9052083333333333,
+            "detector_std": 0.01649289136659868,
+            "distinct_yaw_bins": 3,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.8766597371244635,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 57
+        },
+        {
+            "step": 33,
+            "event": "candidate_accepted",
+            "track_id": "track_00003",
+            "target_category": "bed",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "observation_count": 15,
+            "schema_version": 1,
+            "event_id": 58
+        },
+        {
+            "step": 33,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00003",
+            "target_category": "bed",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 59
+        },
+        {
+            "step": 34,
+            "event": "target_candidate",
+            "target_category": "bed",
+            "detector_confidence": 0.9189453125,
+            "bbox_xyxy": [
+                0.0,
+                185.00001525878906,
+                429.0,
+                479.0
+            ],
+            "track_id": "track_00003",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "mask_area": 0.2103125,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                2.8178720203624494,
+                3.810697215791642,
+                0.48084409306494896
+            ],
+            "extent_xyz": [
+                1.725044440130199,
+                1.382090305518111,
+                0.40948739663621725
+            ],
+            "point_count": 4299,
+            "camera_distance": 1.2248819786258278,
+            "observation_count": 16,
+            "centroid_drift": 0.09097474627534896,
+            "detector_mean": 0.90606689453125,
+            "detector_std": 0.01631169546635313,
+            "distinct_yaw_bins": 3,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.9008636701337296,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 60
+        },
+        {
+            "step": 34,
+            "event": "candidate_accepted",
+            "track_id": "track_00003",
+            "target_category": "bed",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "observation_count": 16,
+            "schema_version": 1,
+            "event_id": 61
+        },
+        {
+            "step": 34,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00003",
+            "target_category": "bed",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 62
+        },
+        {
+            "step": 35,
+            "event": "target_candidate",
+            "target_category": "bed",
+            "detector_confidence": 0.8896484375,
+            "bbox_xyxy": [
+                0.0,
+                183.00001525878906,
+                445.0,
+                479.0
+            ],
+            "track_id": "track_00003",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "mask_area": 0.22182291666666668,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                2.975369504395961,
+                3.794542667278887,
+                0.525945172143619
+            ],
+            "extent_xyz": [
+                1.6919851873216336,
+                1.3037801220131175,
+                0.28864797802916875
+            ],
+            "point_count": 4475,
+            "camera_distance": 1.032459997732183,
+            "observation_count": 17,
+            "centroid_drift": 0.22401956726303499,
+            "detector_mean": 0.9051011029411765,
+            "detector_std": 0.016289389305992236,
+            "distinct_yaw_bins": 3,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.8950457853956327,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 63
+        },
+        {
+            "step": 35,
+            "event": "candidate_accepted",
+            "track_id": "track_00003",
+            "target_category": "bed",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "observation_count": 17,
+            "schema_version": 1,
+            "event_id": 64
+        },
+        {
+            "step": 35,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00003",
+            "target_category": "bed",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 65
+        },
+        {
+            "step": 35,
+            "event": "stop_attempt",
+            "action_source": "policy_or_pointnav",
+            "commit_state": "none",
+            "success_if_stop_now": null,
+            "distance_to_goal": null,
+            "geodesic_to_goal": null,
+            "target_visible": true,
+            "candidate_semantic_correct": null,
+            "candidate_location_correct": null,
+            "schema_version": 1,
+            "event_id": 66
+        }
+    ],
+    "candidate_admission": {
+        "enabled": true,
+        "mode": "oracle_track",
+        "track_id": "track_00003",
+        "verdict": "accept",
+        "probability_true": 1.0,
+        "reason_codes": [
+            "oracle_track_accept"
+        ]
+    },
+    "active_candidate_track": "track_00003",
+    "candidate_admission_summary": {
+        "candidate_track_count": 3,
+        "accepted_track_count": 3,
+        "rejected_track_count": 0,
+        "revoked_track_count": 0,
+        "deferred_observation_count": 0,
+        "timeout_fallback_accept_count": 0,
+        "first_candidate_step": 16,
+        "first_accept_step": 16,
+        "first_revoke_step": null,
+        "candidate_navigation_hijack_count": 20
+    },
+    "nav_mode": "navigate",
+    "step_id": 35
+}

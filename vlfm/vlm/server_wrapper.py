@@ -242,7 +242,7 @@ def send_request(url: str, **kwargs: Any) -> dict:
 
 
 def _send_request(url: str, **kwargs: Any) -> dict:
-    lockfiles_dir = "lockfiles"
+    lockfiles_dir = os.environ.get("VLFM_LOCKFILES_DIR", "lockfiles")
     if not os.path.exists(lockfiles_dir):
         os.makedirs(lockfiles_dir)
     filename = url.replace("/", "_").replace(":", "_") + ".lock"

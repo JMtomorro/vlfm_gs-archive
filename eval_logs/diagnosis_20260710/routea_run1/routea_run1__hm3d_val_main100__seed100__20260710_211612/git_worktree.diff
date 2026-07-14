@@ -1,0 +1,274 @@
+diff --git a/vlfm/aware/aware_policy_mixin.py b/vlfm/aware/aware_policy_mixin.py
+index 8ebd3d3..4fde7af 100644
+--- a/vlfm/aware/aware_policy_mixin.py
++++ b/vlfm/aware/aware_policy_mixin.py
+@@ -120,6 +120,16 @@ class AwarePolicyMixin(Phase0DiagnosisMixin):
+                     boxes_np = np.asarray(boxes)
+                 if boxes_np.ndim == 2 and boxes_np.shape[0] > best_idx:
+                     self._last_detection_boxes = boxes_np[best_idx]
++                if self._phase0_collector is not None:
++                    bbox_xyxy = None
++                    if self._last_detection_boxes is not None:
++                        bbox_xyxy = [float(v) for v in np.asarray(self._last_detection_boxes).reshape(-1).tolist()]
++                    self._phase0_collector.record_target_candidate(
++                        step_id=max(getattr(self, "_num_steps", 0), 0),
++                        target_category=str(getattr(self, "_target_object", "")).split("|")[0],
++                        detector_confidence=conf,
++                        bbox_xyxy=bbox_xyxy,
++                    )
+         except Exception:
+             pass
+         return detections
+diff --git a/vlfm/aware/diagnosis_mixin.py b/vlfm/aware/diagnosis_mixin.py
+index d022906..2c1f93c 100644
+--- a/vlfm/aware/diagnosis_mixin.py
++++ b/vlfm/aware/diagnosis_mixin.py
+@@ -22,6 +22,7 @@ class Phase0DiagnosisMixin:
+         if self._phase0_cfg.enabled:
+             self._phase0_collector = Phase0EpisodeCollector(
+                 record_step_snapshots=self._phase0_cfg.record_step_snapshots,
++                oracle_mode=self._phase0_cfg.oracle_mode,
+             )
+         super().__init__(*args, **kwargs)
+ 
+@@ -45,8 +46,10 @@ class Phase0DiagnosisMixin:
+                 nav_mode=nav_mode,
+                 target_detected=target_detected,
+                 stop_called=stop_called,
++                target_category=str(getattr(self, "_target_object", "")).split("|")[0],
+             )
+             self._policy_info["phase0_diagnosis"] = self._phase0_collector.current_snapshot()
++            self._policy_info["diagnosis_events"] = self._phase0_collector.current_events()
+         return result
+ 
+     def _get_best_frontier(self, observations: Any, frontiers: np.ndarray) -> Tuple[np.ndarray, float]:
+@@ -73,4 +76,5 @@ class Phase0DiagnosisMixin:
+         info = super()._get_policy_info(detections)  # type: ignore[misc]
+         if self._phase0_collector is not None:
+             info["phase0_diagnosis"] = self._phase0_collector.current_snapshot()
++            info["diagnosis_events"] = self._phase0_collector.current_events()
+         return info
+diff --git a/vlfm/aware/phase0_collector.py b/vlfm/aware/phase0_collector.py
+index 90ad620..7358aed 100644
+--- a/vlfm/aware/phase0_collector.py
++++ b/vlfm/aware/phase0_collector.py
+@@ -13,6 +13,7 @@ class Phase0Config:
+     enabled: bool = False
+     log_dir: str = "eval_logs/phase0_json"
+     record_step_snapshots: bool = False
++    oracle_mode: str = "off"
+ 
+     @classmethod
+     def from_config(cls, config: Any) -> "Phase0Config":
+@@ -34,8 +35,9 @@ class Phase0Config:
+ class Phase0EpisodeCollector:
+     """Accumulates episode-level signals for failure-mode diagnosis."""
+ 
+-    def __init__(self, record_step_snapshots: bool = False) -> None:
++    def __init__(self, record_step_snapshots: bool = False, oracle_mode: str = "off") -> None:
+         self._record_step_snapshots = record_step_snapshots
++        self._oracle_mode = oracle_mode
+         self.reset()
+ 
+     def reset(self) -> None:
+@@ -50,7 +52,52 @@ class Phase0EpisodeCollector:
+         self.top_margins: List[float] = []
+         self.top_values: List[float] = []
+         self._last_frontier_xy: Optional[np.ndarray] = None
++        self._last_nav_mode = "unknown"
+         self._step_snapshots: List[Dict[str, Any]] = []
++        self._events: List[Dict[str, Any]] = []
++        self._next_event_id = 0
++        if self._oracle_mode != "off":
++            self._append_event(
++                {
++                    "step": 0,
++                    "event": "oracle_event",
++                    "oracle_mode": self._oracle_mode,
++                    "effect": "noop",
++                }
++            )
++
++    def _append_event(self, payload: Dict[str, Any]) -> None:
++        event = dict(payload)
++        event.setdefault("schema_version", 1)
++        event.setdefault("event_id", self._next_event_id)
++        self._next_event_id += 1
++        self._events.append(event)
++
++    def record_target_candidate(
++        self,
++        *,
++        step_id: int,
++        target_category: str,
++        detector_confidence: float,
++        bbox_xyxy: Optional[List[float]],
++    ) -> None:
++        self._append_event(
++            {
++                "step": step_id,
++                "event": "target_candidate",
++                "target_category": target_category,
++                "detector_confidence": detector_confidence,
++                "bbox_xyxy": bbox_xyxy,
++                "mask_area": None,
++                "depth_valid_ratio": None,
++                "estimated_centroid": None,
++                "gt_semantic_match": None,
++                "gt_instance_id": None,
++                "candidate_to_gt_distance": None,
++                "candidate_navigable": None,
++                "agent_to_candidate_geodesic": None,
++            }
++        )
+ 
+     def record_step(
+         self,
+@@ -59,14 +106,48 @@ class Phase0EpisodeCollector:
+         nav_mode: str,
+         target_detected: bool,
+         stop_called: bool,
++        target_category: str = "",
+     ) -> None:
+         self.step_count = step_id + 1
+         if nav_mode in self.mode_counts:
+             self.mode_counts[nav_mode] += 1
++        if nav_mode == "navigate" and self._last_nav_mode != "navigate":
++            self._append_event(
++                {
++                    "step": step_id,
++                    "event": "target_navigation_enter",
++                    "target_category": target_category,
++                    "target_detected": target_detected,
++                }
++            )
++        elif nav_mode != "navigate" and self._last_nav_mode == "navigate":
++            self._append_event(
++                {
++                    "step": step_id,
++                    "event": "target_navigation_exit",
++                    "target_category": target_category,
++                    "target_detected": target_detected,
++                }
++            )
+         if nav_mode == "navigate" and self.navigate_enter_step is None:
+             self.navigate_enter_step = step_id
+         if stop_called and self.stop_called_step is None:
+             self.stop_called_step = step_id
++            self._append_event(
++                {
++                    "step": step_id,
++                    "event": "stop_attempt",
++                    "action_source": "policy_or_pointnav",
++                    "commit_state": "none",
++                    "success_if_stop_now": None,
++                    "distance_to_goal": None,
++                    "geodesic_to_goal": None,
++                    "target_visible": target_detected,
++                    "candidate_semantic_correct": None,
++                    "candidate_location_correct": None,
++                }
++            )
++        self._last_nav_mode = nav_mode
+ 
+         if self._record_step_snapshots:
+             self._step_snapshots.append(
+@@ -104,6 +185,18 @@ class Phase0EpisodeCollector:
+             if not np.allclose(selected_xy, self._last_frontier_xy, atol=0.5):
+                 self.frontier_switch_count += 1
+         self._last_frontier_xy = selected_xy.copy()
++        self._append_event(
++            {
++                "step": max(self.step_count - 1, 0),
++                "event": "frontier_selected",
++                "selected_xy": selected_xy.astype(float).tolist(),
++                "top_value": float(sorted_values[0]) if sorted_values else None,
++                "top_margin": self.top_margins[-1] if self.top_margins else None,
++                "stuck_to_last": stuck_to_last,
++                "cyclic_suppressed": cyclic_suppressed,
++                "slow_think_reranked": slow_think_reranked,
++            }
++        )
+ 
+     def summarize(self) -> Dict[str, Any]:
+         margins = self.top_margins
+@@ -128,3 +221,6 @@ class Phase0EpisodeCollector:
+ 
+     def current_snapshot(self) -> Dict[str, Any]:
+         return self.summarize()
++
++    def current_events(self) -> List[Dict[str, Any]]:
++        return [dict(event) for event in self._events]
+diff --git a/vlfm/run.py b/vlfm/run.py
+index 22b162f..5f9ce26 100644
+--- a/vlfm/run.py
++++ b/vlfm/run.py
+@@ -10,6 +10,7 @@ import os
+ # used to suppress the unused import and unsorted import warnings by ruff.
+ import vlfm.utils.frontier_numba_patch  # noqa: F401
+ import vlfm.utils.habitat_env_factory_patch  # noqa: F401
++import vlfm.utils.vector_env_eval_patch  # noqa: F401
+ import frontier_exploration  # noqa
+ import hydra  # noqa
+ from habitat import get_config  # noqa
+diff --git a/vlfm/utils/episode_stats_logger.py b/vlfm/utils/episode_stats_logger.py
+index 44d06a3..f286456 100644
+--- a/vlfm/utils/episode_stats_logger.py
++++ b/vlfm/utils/episode_stats_logger.py
+@@ -53,6 +53,7 @@ def log_episode_stats(episode_id: int, scene_id: str, infos: Dict) -> str:
+         print(f"Episode {episode_id} in scene {scene} failed due to '{failure_cause}'.")
+ 
+     phase0_summary = extract_phase0_summary(infos)
++    diagnosis_events = extract_diagnosis_events(infos)
+     aware_route = suggest_aware_route(failure_cause, phase0_summary)
+ 
+     if phase0_summary:
+@@ -72,6 +73,8 @@ def log_episode_stats(episode_id: int, scene_id: str, infos: Dict) -> str:
+             }
+             if phase0_summary:
+                 data["phase0_diagnosis"] = phase0_summary
++            if diagnosis_events:
++                data["diagnosis_events"] = diagnosis_events
+             log_episode(episode_id, scene, data)
+ 
+         phase0_log_dir = os.environ.get("PHASE0_LOG_DIR") or (
+@@ -92,6 +95,13 @@ def extract_phase0_summary(infos: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+     return None
+ 
+ 
++def extract_diagnosis_events(infos: Dict[str, Any]) -> Optional[List[Dict[str, Any]]]:
++    events = infos.get("diagnosis_events")
++    if isinstance(events, list) and events:
++        return remove_numpy_arrays(events)
++    return None
++
++
+ def suggest_aware_route(failure_cause: str, phase0_summary: Optional[Dict[str, Any]]) -> str:
+     """Suggest AWARE MVP route from failure cause and optional phase0 metrics."""
+     if failure_cause in AWARE_ROUTE_A_CAUSES:
+diff --git a/vlfm/utils/vlfm_trainer.py b/vlfm/utils/vlfm_trainer.py
+index 67fb214..57fae4d 100644
+--- a/vlfm/utils/vlfm_trainer.py
++++ b/vlfm/utils/vlfm_trainer.py
+@@ -419,8 +419,19 @@ class VLFMTrainer(PPOTrainer):
+         ), f"Expected {number_of_eval_episodes} episodes, got {len(ep_eval_count)}."
+ 
+         aggregated_stats = {}
+-        for stat_key in next(iter(stats_episodes.values())).keys():
+-            aggregated_stats[stat_key] = np.mean([v[stat_key] for v in stats_episodes.values()])
++        all_stat_keys = sorted({key for episode in stats_episodes.values() for key in episode.keys()})
++        for stat_key in all_stat_keys:
++            values = [episode[stat_key] for episode in stats_episodes.values() if stat_key in episode]
++            if not values:
++                continue
++            aggregated_stats[stat_key] = np.mean(values)
++            if len(values) != len(stats_episodes):
++                logger.info(
++                    "Average episode %s computed from %d/%d episodes",
++                    stat_key,
++                    len(values),
++                    len(stats_episodes),
++                )
+ 
+         for k, v in aggregated_stats.items():
+             logger.info(f"Average episode {k}: {v:.4f}")

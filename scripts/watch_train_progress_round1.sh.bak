@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# 训练进度监控入口（已切到当前主线；round1 看板保留在 watch_train_progress_round1.sh）
+# Usage:
+#   bash scripts/watch_train_progress.sh          # 每 5s 刷新
+#   bash scripts/watch_train_progress.sh 2
+#   bash scripts/watch_train_progress.sh --once
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+exec bash "$ROOT/scripts/watch_current_progress.sh" "$@"

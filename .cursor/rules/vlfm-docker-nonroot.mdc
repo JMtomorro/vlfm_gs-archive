@@ -1,0 +1,20 @@
+---
+description: VLFM Docker 必须以宿主机用户运行，禁止容器默认 root
+globs: docker/**
+alwaysApply: false
+---
+
+# VLFM Docker 非 root 运行
+
+nvitop/ps 里出现 `USER=root` + `/opt/conda/envs/vlfm/...` 是容器默认 UID=0，不是新建账号。
+
+## 必须遵守
+
+- `docker/docker-compose.yml` 的 `vlfm` 服务保留 `user: "${HOST_UID}:${HOST_GID}"`
+- `docker/.env` 必须有 `HOST_UID` / `HOST_GID`（`id -u` / `id -g`）
+- 缓存路径用 `/workspace/cache/...`，**禁止** `HF_HOME`/`TORCH_HOME` 指向 `/root/...`
+- 改 Docker 相关配置时不要回退成默认 root
+
+## 重启生效
+
+当前已在跑的旧容器仍是 root；下次 `docker compose ... run` / 重启 VLM 后才会显示为 `sjm`。

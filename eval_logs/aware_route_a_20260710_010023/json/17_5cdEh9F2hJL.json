@@ -1,0 +1,204 @@
+{
+    "episode_id": "17",
+    "scene_id": "5cdEh9F2hJL",
+    "failure_cause": "false_positive",
+    "aware_suggested_route": "route_a_target_commitment",
+    "distance_to_goal": 6.625316143035889,
+    "success": 0.0,
+    "spl": 0.0,
+    "soft_spl": 0.2534101675904008,
+    "distance_to_goal_reward": -0.0,
+    "traveled_stairs": 0,
+    "target_object": "couch",
+    "gps": "[     5.1986    -0.79006]",
+    "yaw": -59.99998800927377,
+    "target_detected": true,
+    "stop_called": true,
+    "phase0_diagnosis": {
+        "step_count": 92,
+        "mode_counts": {
+            "initialize": 12,
+            "explore": 71,
+            "navigate": 9
+        },
+        "frontier_switch_count": 7,
+        "sticking_to_last_count": 0,
+        "cyclic_suppressed_count": 0,
+        "slow_think_rerank_count": 0,
+        "navigate_enter_step": 83,
+        "stop_called_step": 91,
+        "mean_top_margin": 0.005842184791225954,
+        "min_top_margin": 0.0,
+        "mean_top_value": 0.13085977453545947,
+        "low_margin_step_ratio": 1.0
+    },
+    "route_a_enabled": 1.0,
+    "route_a_navigate_allowed": 1.0,
+    "route_a_blocked_fp_candidate": 0.0,
+    "route_a_hypothesis_count": 2.0,
+    "route_a_impact_change_rate": 0.10869565217391304,
+    "route_a_blocked_legacy_navigate": 10.0,
+    "route_a_queue_pending": 3.0,
+    "route_a_queue_delivered": 16.0,
+    "route_a_tcp_delay_steps": 3.0,
+    "route_a_semantic_score": 0.2633244267544568,
+    "route_a_semantic_consistency": 0.8676392399955064,
+    "route_a_hypothesis_confidence": 0.9354447684590781,
+    "route_a_hypothesis_state": "verified",
+    "route_a_detection_count": 18.0,
+    "route_a_last_tcp_conf": 0.6399234478587338,
+    "route_a_last_tcp_transition": "pending_to_verified",
+    "route_a_last_tcp_arb": "accept",
+    "route_a_last_tcp_delay_age": 3.0,
+    "target_hypothesis_summary": {
+        "active_id": "hyp_07dcbcae",
+        "count": 2,
+        "hypotheses": [
+            {
+                "hypothesis_id": "hyp_07dcbcae",
+                "target_class": "couch",
+                "centroid_xy": [
+                    5.79221961978117,
+                    0.2914869972393651
+                ],
+                "created_step": 73,
+                "state": "verified",
+                "confidence": 0.9354447684590781,
+                "detector_confidence": 0.95068359375,
+                "geometry_confidence": 0.994961152,
+                "temporal_consistency": 1.0,
+                "verification_score": 0.6931014843105213,
+                "negative_score": 0.0,
+                "detection_count": 18,
+                "last_seen_step": 91,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.2633244267544568,
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "multi_frame_ok",
+                        "stable_track",
+                        "semantic_uncertain",
+                        "multi_frame_semantic_consistent",
+                        "verified_by_multi_evidence"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_713fe34a",
+                "target_class": "couch",
+                "centroid_xy": [
+                    6.539381050757565,
+                    -2.1310683358679006
+                ],
+                "created_step": 82,
+                "state": "weak_hint",
+                "confidence": 0.5850915895016602,
+                "detector_confidence": 0.92431640625,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.04632338925664063,
+                "verification_score": 0.0,
+                "negative_score": 0.0,
+                "detection_count": 1,
+                "last_seen_step": 82,
+                "pending_steps": 9,
+                "metadata": {
+                    "semantic_score": 0.31287638539100326,
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_support",
+                        "multi_frame_semantic_consistent",
+                        "semantic_boost",
+                        "keep_pending"
+                    ]
+                }
+            }
+        ],
+        "recent_events": [
+            {
+                "event": "tcp:pending->soft_commit",
+                "hypothesis_id": "hyp_07dcbcae",
+                "state": "soft_commit",
+                "confidence": 0.776887264981554,
+                "step": 81
+            },
+            {
+                "event": "tcp:soft_commit->soft_commit",
+                "hypothesis_id": "hyp_07dcbcae",
+                "state": "soft_commit",
+                "confidence": 0.8393628509190539,
+                "step": 83
+            },
+            {
+                "event": "tcp:soft_commit->soft_commit",
+                "hypothesis_id": "hyp_07dcbcae",
+                "state": "soft_commit",
+                "confidence": 0.869362850919054,
+                "step": 84
+            },
+            {
+                "event": "tcp:pending->weak_hint",
+                "hypothesis_id": "hyp_713fe34a",
+                "state": "weak_hint",
+                "confidence": 0.6096357421874999,
+                "step": 82
+            },
+            {
+                "event": "tcp:soft_commit->verified",
+                "hypothesis_id": "hyp_07dcbcae",
+                "state": "verified",
+                "confidence": 0.9164029179590781,
+                "step": 86
+            },
+            {
+                "event": "tcp:verified->verified",
+                "hypothesis_id": "hyp_07dcbcae",
+                "state": "verified",
+                "confidence": 0.9254463945215781,
+                "step": 87
+            },
+            {
+                "event": "tcp:verified->verified",
+                "hypothesis_id": "hyp_07dcbcae",
+                "state": "verified",
+                "confidence": 0.9293343945215782,
+                "step": 88
+            },
+            {
+                "event": "tcp:verified->verified",
+                "hypothesis_id": "hyp_07dcbcae",
+                "state": "verified",
+                "confidence": 0.9316671945215781,
+                "step": 89
+            },
+            {
+                "event": "tcp:verified->verified",
+                "hypothesis_id": "hyp_07dcbcae",
+                "state": "verified",
+                "confidence": 0.9330668745215781,
+                "step": 90
+            },
+            {
+                "event": "tcp:verified->verified",
+                "hypothesis_id": "hyp_07dcbcae",
+                "state": "verified",
+                "confidence": 0.9354447684590781,
+                "step": 91
+            }
+        ]
+    },
+    "route_a": {
+        "route_a": true,
+        "navigate_allowed": true,
+        "legacy_would_navigate": true,
+        "blocked_false_positive_candidate": false,
+        "hypothesis_state": "verified",
+        "hypothesis_confidence": 0.9354447684590781,
+        "queue_pending": 3,
+        "semantic_score": 0.2633244267544568,
+        "stop_allowed": true
+    },
+    "nav_mode": "navigate",
+    "step_id": 91
+}

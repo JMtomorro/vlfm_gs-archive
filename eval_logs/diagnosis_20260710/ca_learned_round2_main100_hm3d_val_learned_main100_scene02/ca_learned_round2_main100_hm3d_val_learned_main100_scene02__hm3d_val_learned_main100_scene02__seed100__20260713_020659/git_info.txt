@@ -1,0 +1,122 @@
+commit: ea8457cce54a4555c1d32ea634948659f4609f54
+describe: ea8457c
+status:
+ M docker/.env.example
+ M docker/docker-compose.yml
+ M docker/entrypoint.sh
+ M docker/run_vlm_servers_host.sh
+ D "log/0706_\344\270\213\344\270\200\351\230\266\346\256\265\346\223\215\344\275\234\350\247\204\345\210\222\344\270\216\350\207\252\346\210\221\345\256\241\350\247\206.md"
+ D "log/0706_\347\233\256\346\240\207\345\267\256\350\267\235\344\270\216\345\275\223\345\211\215\351\227\256\351\242\230.md"
+ D "log/0706\346\200\273\347\273\223.md"
+ D log/0709_route_a.md
+ D "log/0709\346\241\206\346\236\266.md"
+ D log/0710_1.md
+ D "log/2026-07-10_P4\350\257\212\346\226\255\345\237\272\347\272\277\345\244\215\347\216\260\345\256\236\351\252\214\347\273\223\346\236\234.md"
+ D "log/2026-07-10_VLFM\345\210\233\346\226\260\346\226\271\345\220\221\346\221\270\345\272\225\347\206\237\346\202\211\344\270\216\344\270\212\351\231\220\345\256\236\351\252\214\346\226\271\346\241\210.md"
+ D "log/2026-07-11_Oracle\351\230\266\346\256\265\346\200\273\346\200\273\347\273\223\344\270\216\344\270\273\347\272\277\345\206\263\347\255\226.md"
+ D "log/2026-07-11_P10_Oracle_Last_Meter\350\257\212\346\226\255.md"
+ D "log/2026-07-11_P6_Oracle_STOP\347\273\223\346\236\234.md"
+ D "log/2026-07-11_P7_Oracle_Candidate_Validation\347\273\223\346\236\234.md"
+ D "log/2026-07-11_P8_Oracle_Candidate_Position\350\257\212\346\226\255.md"
+ D "log/2026-07-11_P9_Oracle_Frontier_Progress\350\257\212\346\226\255.md"
+ D "log/2026-07-11_VLFM\346\221\270\345\272\225P4\350\207\263Oracle\344\270\212\351\231\220\345\256\236\351\252\214\346\200\273\346\200\273\347\273\223\344\270\216\344\270\273\347\272\277\345\206\263\347\255\226.md"
+ D "log/2026-07-11_target_candidate\350\260\203\347\224\250\351\223\276\344\270\216\345\207\206\345\205\245\346\224\271\351\200\240\345\210\206\346\236\220.md"
+ M scripts/postprocess_diagnosis_run.py
+ M scripts/run_aware_route_a.sh
+ M scripts/run_diagnosis_eval.sh
+ M vlfm/aware/phase0_collector.py
+ M vlfm/mapping/object_point_cloud_map.py
+ M vlfm/policy/base_objectnav_policy.py
+ M vlfm/policy/habitat_policies.py
+ M vlfm/utils/episode_stats_logger.py
+ M vlfm/vlm/server_wrapper.py
+ M vlfm/vlm/yolov7.py
+?? .cursor/
+?? config/experiments/candidate_admission_common.yaml
+?? config/experiments/candidate_admission_disabled.yaml
+?? config/experiments/candidate_admission_learned.yaml
+?? config/experiments/candidate_admission_learned_revoke.yaml
+?? config/experiments/candidate_admission_oracle_frame.yaml
+?? config/experiments/candidate_admission_oracle_track.yaml
+?? config/experiments/candidate_admission_passthrough.yaml
+?? config/experiments/candidate_admission_rule.yaml
+?? eval_manifests/candidate_train/
+?? eval_manifests/candidate_train_round2/
+?? eval_manifests/candidate_train_val/
+?? eval_manifests/learned_main100/
+?? eval_manifests/resume/
+?? "log/00_\345\275\223\345\211\215\344\270\273\347\272\277.md"
+?? "log/01_\346\226\271\346\241\210\344\270\216\345\206\263\347\255\226/"
+?? "log/02_\345\256\236\351\252\214\344\270\216\350\257\212\346\226\255/"
+?? "log/03_\347\216\257\345\242\203\344\270\216\350\277\220\347\273\264/"
+?? scripts/analyze_candidate_accept_delay.py
+?? scripts/analyze_candidate_admission.py
+?? scripts/build_candidate_dataset.py
+?? scripts/build_candidate_training_manifests.py
+?? scripts/build_main100_shard_manifests.py
+?? scripts/check_candidate_round2_status.sh
+?? scripts/check_candidate_train_status.sh
+?? scripts/collect_candidate_tracks.py
+?? scripts/compare_action_traces.py
+?? scripts/compare_candidate_runs.py
+?? scripts/eval_candidate_verifier.py
+?? scripts/launch_ca_resume_tmux.sh
+?? scripts/launch_candidate_learning_watch_tmux.sh
+?? scripts/launch_candidate_round2_learning_watch.sh
+?? scripts/launch_candidate_round2_main100_watch.sh
+?? scripts/launch_candidate_round2_pipeline_tmux.sh
+?? scripts/launch_candidate_round2_train_now.sh
+?? scripts/launch_candidate_train_oracle_now.sh
+?? scripts/launch_candidate_train_oracle_tmux.sh
+?? scripts/launch_learned_main100_now.sh
+?? scripts/lib_require_sjm.sh
+?? scripts/merge_resumed_diagnosis_run.py
+?? scripts/run_candidate_admission_eval.sh
+?? scripts/run_candidate_learning_round.sh
+?? scripts/train_candidate_verifier.py
+?? scripts/watch_ca_resume_progress.sh
+?? scripts/watch_gpu.sh
+?? scripts/watch_learned_main100_progress.sh
+?? scripts/watch_train_progress.sh
+?? test/test_candidate_admission_config.py
+?? test/test_candidate_admission_controller.py
+?? test/test_candidate_dataset_writer.py
+?? test/test_candidate_feature_extractor.py
+?? test/test_candidate_oracle_verifier.py
+?? test/test_candidate_track_manager.py
+?? test/test_object_point_cloud_track_map.py
+?? vlfm/candidate_admission/
+?? vlfm/policy/candidate_admission_policy_mixin.py
+
+diffstat:
+ docker/.env.example                                |    6 +
+ docker/docker-compose.yml                          |   11 +-
+ docker/entrypoint.sh                               |   22 +-
+ docker/run_vlm_servers_host.sh                     |    2 +
+ ...207\252\346\210\221\345\256\241\350\247\206.md" |  445 ------
+ ...275\223\345\211\215\351\227\256\351\242\230.md" |  282 ----
+ "log/0706\346\200\273\347\273\223.md"              |  466 -------
+ log/0709_route_a.md                                |   97 --
+ "log/0709\346\241\206\346\236\266.md"              |  486 -------
+ log/0710_1.md                                      |  421 ------
+ ...256\236\351\252\214\347\273\223\346\236\234.md" |  426 ------
+ ...256\236\351\252\214\346\226\271\346\241\210.md" | 1457 --------------------
+ ...270\273\347\272\277\345\206\263\347\255\226.md" |  246 ----
+ ...0_Oracle_Last_Meter\350\257\212\346\226\255.md" |  102 --
+ ...7-11_P6_Oracle_STOP\347\273\223\346\236\234.md" |  148 --
+ ...andidate_Validation\347\273\223\346\236\234.md" |  180 ---
+ ..._Candidate_Position\350\257\212\346\226\255.md" |  174 ---
+ ...e_Frontier_Progress\350\257\212\346\226\255.md" |   84 --
+ ...270\273\347\272\277\345\206\263\347\255\226.md" |  756 ----------
+ ...224\271\351\200\240\345\210\206\346\236\220.md" |  548 --------
+ scripts/postprocess_diagnosis_run.py               |   29 +
+ scripts/run_aware_route_a.sh                       |    2 +
+ scripts/run_diagnosis_eval.sh                      |   12 +
+ vlfm/aware/phase0_collector.py                     |   58 +-
+ vlfm/mapping/object_point_cloud_map.py             |  189 ++-
+ vlfm/policy/base_objectnav_policy.py               |   75 +-
+ vlfm/policy/habitat_policies.py                    |   11 +
+ vlfm/utils/episode_stats_logger.py                 |   10 +
+ vlfm/vlm/server_wrapper.py                         |    2 +-
+ vlfm/vlm/yolov7.py                                 |   16 +-
+ 30 files changed, 401 insertions(+), 6362 deletions(-)

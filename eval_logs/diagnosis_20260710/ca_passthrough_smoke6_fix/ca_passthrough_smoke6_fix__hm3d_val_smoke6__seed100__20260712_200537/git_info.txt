@@ -1,0 +1,64 @@
+commit: ea8457cce54a4555c1d32ea634948659f4609f54
+describe: ea8457c
+status:
+ M docker/.env.example
+ M docker/docker-compose.yml
+ M docker/entrypoint.sh
+ M docker/run_vlm_servers_host.sh
+ M scripts/postprocess_diagnosis_run.py
+ M scripts/run_aware_route_a.sh
+ M scripts/run_diagnosis_eval.sh
+ M vlfm/aware/phase0_collector.py
+ M vlfm/mapping/object_point_cloud_map.py
+ M vlfm/policy/base_objectnav_policy.py
+ M vlfm/policy/habitat_policies.py
+ M vlfm/utils/episode_stats_logger.py
+?? .cursor/
+?? config/experiments/candidate_admission_common.yaml
+?? config/experiments/candidate_admission_disabled.yaml
+?? config/experiments/candidate_admission_learned.yaml
+?? config/experiments/candidate_admission_learned_revoke.yaml
+?? config/experiments/candidate_admission_oracle_frame.yaml
+?? config/experiments/candidate_admission_oracle_track.yaml
+?? config/experiments/candidate_admission_passthrough.yaml
+?? config/experiments/candidate_admission_rule.yaml
+?? eval_manifests/resume/
+?? "log/2026-07-11_ObjectNav_RCAM-VLFM\344\273\243\347\240\201\347\272\247\345\256\214\346\225\264\345\256\236\346\226\275\350\257\264\346\230\216.md"
+?? "log/2026-07-12_ClashVerge_Tailscale\346\216\222\351\231\244\346\211\251\345\261\225\351\205\215\347\275\256.md"
+?? "log/2026-07-12_RCAM\346\216\250\350\277\233\350\256\260\345\275\225.md"
+?? "log/2026-07-12_\347\256\227\345\212\233\345\271\263\345\217\260\347\275\221\347\273\234\350\277\236\346\216\245\344\270\216SSH\344\273\243\347\220\206\351\227\256\351\242\230\345\210\206\346\236\220.md"
+?? log/diag_gpt_proxy.sh
+?? log/switch_proxy_node.sh
+?? scripts/analyze_candidate_accept_delay.py
+?? scripts/analyze_candidate_admission.py
+?? scripts/build_candidate_dataset.py
+?? scripts/collect_candidate_tracks.py
+?? scripts/compare_action_traces.py
+?? scripts/compare_candidate_runs.py
+?? scripts/launch_ca_resume_tmux.sh
+?? scripts/lib_require_sjm.sh
+?? scripts/merge_resumed_diagnosis_run.py
+?? scripts/run_candidate_admission_eval.sh
+?? scripts/watch_ca_resume_progress.sh
+?? test/test_candidate_admission_config.py
+?? test/test_candidate_admission_controller.py
+?? test/test_candidate_oracle_verifier.py
+?? test/test_candidate_track_manager.py
+?? test/test_object_point_cloud_track_map.py
+?? vlfm/candidate_admission/
+?? vlfm/policy/candidate_admission_policy_mixin.py
+
+diffstat:
+ docker/.env.example                    |   6 ++
+ docker/docker-compose.yml              |  11 +-
+ docker/entrypoint.sh                   |  22 +++-
+ docker/run_vlm_servers_host.sh         |   2 +
+ scripts/postprocess_diagnosis_run.py   |  29 +++++
+ scripts/run_aware_route_a.sh           |   2 +
+ scripts/run_diagnosis_eval.sh          |   2 +
+ vlfm/aware/phase0_collector.py         |  58 +++++++++-
+ vlfm/mapping/object_point_cloud_map.py | 189 ++++++++++++++++++++++++++++-----
+ vlfm/policy/base_objectnav_policy.py   |  75 +++++++++++--
+ vlfm/policy/habitat_policies.py        |  11 ++
+ vlfm/utils/episode_stats_logger.py     |  10 ++
+ 12 files changed, 375 insertions(+), 42 deletions(-)

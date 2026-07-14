@@ -6,6 +6,8 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
+# shellcheck source=../scripts/lib_require_sjm.sh
+source "$ROOT/scripts/lib_require_sjm.sh"
 
 EPISODES="${1:-50}"
 GPU="${2:-0}"

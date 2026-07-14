@@ -1,0 +1,436 @@
+{
+    "episode_id": "8",
+    "scene_id": "5cdEh9F2hJL",
+    "failure_cause": "false_positive",
+    "aware_suggested_route": "route_a_target_commitment",
+    "distance_to_goal": 2.4347379207611084,
+    "success": 0.0,
+    "spl": 0.0,
+    "soft_spl": 0.20521284463047884,
+    "distance_to_goal_reward": -0.0,
+    "traveled_stairs": 0,
+    "target_object": "toilet",
+    "gps": "[    0.71651       1.241]",
+    "yaw": -29.999994004636886,
+    "target_detected": true,
+    "stop_called": true,
+    "phase0_diagnosis": {
+        "step_count": 24,
+        "mode_counts": {
+            "initialize": 12,
+            "explore": 4,
+            "navigate": 8
+        },
+        "frontier_switch_count": 0,
+        "sticking_to_last_count": 0,
+        "cyclic_suppressed_count": 0,
+        "slow_think_rerank_count": 0,
+        "navigate_enter_step": 16,
+        "stop_called_step": 23,
+        "mean_top_margin": 0.011403664633344739,
+        "min_top_margin": 0.0031765880189262297,
+        "mean_top_value": 0.19546528734274238,
+        "low_margin_step_ratio": 1.0
+    },
+    "diagnosis_events": [
+        {
+            "step": 11,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -0.2,
+                -1.4646446609406722
+            ],
+            "frontier_candidate_count": 4,
+            "selected_frontier_id": "fx-20_fy-146",
+            "selected_frontier_rank": 0,
+            "top_value": 0.19502834263561253,
+            "top_margin": 0.009794622316814855,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 0
+        },
+        {
+            "step": 12,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -0.2,
+                -1.4646446609406722
+            ],
+            "frontier_candidate_count": 4,
+            "selected_frontier_id": "fx-20_fy-146",
+            "selected_frontier_rank": 0,
+            "top_value": 0.19502834263561253,
+            "top_margin": 0.0031765880189262297,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 1
+        },
+        {
+            "step": 13,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -0.2,
+                -1.4646446609406722
+            ],
+            "frontier_candidate_count": 4,
+            "selected_frontier_id": "fx-20_fy-146",
+            "selected_frontier_rank": 0,
+            "top_value": 0.19502834263561253,
+            "top_margin": 0.013696584107199317,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 2
+        },
+        {
+            "step": 14,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -0.3,
+                -1.4792893218813448
+            ],
+            "frontier_candidate_count": 4,
+            "selected_frontier_id": "fx-30_fy-148",
+            "selected_frontier_rank": 0,
+            "top_value": 0.19677612146413193,
+            "top_margin": 0.018946864090438553,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 3
+        },
+        {
+            "step": 16,
+            "event": "target_candidate",
+            "target_category": "toilet",
+            "detector_confidence": 0.81396484375,
+            "bbox_xyxy": [
+                357.0,
+                1.0,
+                531.0,
+                445.0000305175781
+            ],
+            "track_id": "track_00001",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.9499712586402893,
+            "reason_codes": [
+                "learned_accept"
+            ],
+            "mask_area": 0.22035807291666668,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                0.6683523473654356,
+                -2.159831777615439,
+                0.9245871411389398
+            ],
+            "extent_xyz": [
+                0.5770990425398367,
+                0.7470325611237341,
+                1.909917203645095
+            ],
+            "point_count": 4724,
+            "camera_distance": 1.72955080244705,
+            "observation_count": 1,
+            "centroid_drift": 0.0,
+            "detector_mean": 0.81396484375,
+            "detector_std": 0.0,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": false,
+            "gt_semantic_overlap": 0.0,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 4
+        },
+        {
+            "step": 16,
+            "event": "candidate_accepted",
+            "track_id": "track_00001",
+            "target_category": "toilet",
+            "probability_true": 0.9499712586402893,
+            "reason_codes": [
+                "learned_accept"
+            ],
+            "observation_count": 1,
+            "schema_version": 1,
+            "event_id": 5
+        },
+        {
+            "step": 16,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00001",
+            "target_category": "toilet",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 6
+        },
+        {
+            "step": 16,
+            "event": "target_navigation_enter",
+            "target_category": "toilet",
+            "target_detected": true,
+            "schema_version": 1,
+            "event_id": 7
+        },
+        {
+            "step": 19,
+            "event": "target_candidate",
+            "target_category": "toilet",
+            "detector_confidence": 0.82861328125,
+            "bbox_xyxy": [
+                327.0,
+                0.0,
+                526.0,
+                473.0000305175781
+            ],
+            "track_id": "track_00001",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.9832319021224976,
+            "reason_codes": [
+                "learned_keep"
+            ],
+            "mask_area": 0.2644954427083333,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                0.6665140599071177,
+                -2.158661704356681,
+                0.8683319948452994
+            ],
+            "extent_xyz": [
+                0.574038046819553,
+                0.7066703473445863,
+                1.7868748107081498
+            ],
+            "point_count": 4716,
+            "camera_distance": 1.4943762343973257,
+            "observation_count": 2,
+            "centroid_drift": 0.002179075999195586,
+            "detector_mean": 0.8212890625,
+            "detector_std": 0.00732421875,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": false,
+            "gt_semantic_overlap": 0.0,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 8
+        },
+        {
+            "step": 19,
+            "event": "candidate_accepted",
+            "track_id": "track_00001",
+            "target_category": "toilet",
+            "probability_true": 0.9832319021224976,
+            "reason_codes": [
+                "learned_keep"
+            ],
+            "observation_count": 2,
+            "schema_version": 1,
+            "event_id": 9
+        },
+        {
+            "step": 19,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00001",
+            "target_category": "toilet",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 10
+        },
+        {
+            "step": 20,
+            "event": "target_candidate",
+            "target_category": "toilet",
+            "detector_confidence": 0.87646484375,
+            "bbox_xyxy": [
+                332.0,
+                0.0,
+                570.0,
+                479.0
+            ],
+            "track_id": "track_00001",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.9910852313041687,
+            "reason_codes": [
+                "learned_keep"
+            ],
+            "mask_area": 0.3267903645833333,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                0.6693877848924428,
+                -2.1629933455806505,
+                0.8314443277991945
+            ],
+            "extent_xyz": [
+                0.5804943948919754,
+                0.6570206672328611,
+                1.5272714463679482
+            ],
+            "point_count": 4831,
+            "camera_distance": 1.2517732152491523,
+            "observation_count": 3,
+            "centroid_drift": 0.0033268067077882554,
+            "detector_mean": 0.8396809895833334,
+            "detector_std": 0.026688738271835457,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": false,
+            "gt_semantic_overlap": 0.0,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 11
+        },
+        {
+            "step": 20,
+            "event": "candidate_accepted",
+            "track_id": "track_00001",
+            "target_category": "toilet",
+            "probability_true": 0.9910852313041687,
+            "reason_codes": [
+                "learned_keep"
+            ],
+            "observation_count": 3,
+            "schema_version": 1,
+            "event_id": 12
+        },
+        {
+            "step": 20,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00001",
+            "target_category": "toilet",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 13
+        },
+        {
+            "step": 21,
+            "event": "target_candidate",
+            "target_category": "toilet",
+            "detector_confidence": 0.8935546875,
+            "bbox_xyxy": [
+                333.0,
+                1.0,
+                634.0,
+                479.0
+            ],
+            "track_id": "track_00001",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.9944493770599365,
+            "reason_codes": [
+                "learned_keep"
+            ],
+            "mask_area": 0.4212369791666667,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                0.6459276814762593,
+                -2.1792094238478485,
+                0.8675700239253266
+            ],
+            "extent_xyz": [
+                0.6301536989629546,
+                0.6392737001598525,
+                1.2268719101917274
+            ],
+            "point_count": 5000,
+            "camera_distance": 1.011142607515133,
+            "observation_count": 4,
+            "centroid_drift": 0.02963711885034698,
+            "detector_mean": 0.8531494140625,
+            "detector_std": 0.03283918294903131,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": false,
+            "gt_semantic_overlap": 0.0,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 14
+        },
+        {
+            "step": 21,
+            "event": "candidate_accepted",
+            "track_id": "track_00001",
+            "target_category": "toilet",
+            "probability_true": 0.9944493770599365,
+            "reason_codes": [
+                "learned_keep"
+            ],
+            "observation_count": 4,
+            "schema_version": 1,
+            "event_id": 15
+        },
+        {
+            "step": 21,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00001",
+            "target_category": "toilet",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 16
+        },
+        {
+            "step": 23,
+            "event": "stop_attempt",
+            "action_source": "policy_or_pointnav",
+            "commit_state": "none",
+            "success_if_stop_now": null,
+            "distance_to_goal": null,
+            "geodesic_to_goal": null,
+            "target_visible": true,
+            "candidate_semantic_correct": null,
+            "candidate_location_correct": null,
+            "schema_version": 1,
+            "event_id": 17
+        }
+    ],
+    "candidate_admission": {
+        "enabled": true,
+        "mode": "learned",
+        "track_id": "track_00001",
+        "verdict": "accept",
+        "probability_true": 0.9944493770599365,
+        "reason_codes": [
+            "learned_keep"
+        ]
+    },
+    "active_candidate_track": "track_00001",
+    "candidate_admission_summary": {
+        "candidate_track_count": 1,
+        "accepted_track_count": 1,
+        "rejected_track_count": 0,
+        "revoked_track_count": 0,
+        "deferred_observation_count": 0,
+        "timeout_fallback_accept_count": 0,
+        "first_candidate_step": 16,
+        "first_accept_step": 16,
+        "first_revoke_step": null,
+        "candidate_navigation_hijack_count": 8
+    },
+    "nav_mode": "navigate",
+    "step_id": 23
+}

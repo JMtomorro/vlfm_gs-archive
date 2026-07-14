@@ -1,0 +1,951 @@
+diff --git a/vlfm/aware/aware_policy_mixin.py b/vlfm/aware/aware_policy_mixin.py
+index 8ebd3d3..a1a07fa 100644
+--- a/vlfm/aware/aware_policy_mixin.py
++++ b/vlfm/aware/aware_policy_mixin.py
+@@ -120,6 +120,39 @@ class AwarePolicyMixin(Phase0DiagnosisMixin):
+                     boxes_np = np.asarray(boxes)
+                 if boxes_np.ndim == 2 and boxes_np.shape[0] > best_idx:
+                     self._last_detection_boxes = boxes_np[best_idx]
++                if self._phase0_collector is not None:
++                    bbox_xyxy = None
++                    gt_semantic_match = None
++                    gt_semantic_overlap = None
++                    if self._last_detection_boxes is not None:
++                        box = np.asarray(self._last_detection_boxes, dtype=np.float64).reshape(-1)
++                        bbox_xyxy = [float(v) for v in box.tolist()]
++                        target_mask = self._observations_cache.get("oracle_target_mask")
++                        if target_mask is not None:
++                            mask = np.asarray(target_mask)
++                            if mask.ndim == 3 and mask.shape[-1] == 1:
++                                mask = mask[..., 0]
++                            h, w = mask.shape[:2]
++                            if float(np.max(box)) <= 1.5:
++                                box = box * np.array([w, h, w, h], dtype=np.float64)
++                            x1, y1, x2, y2 = box.tolist()
++                            x1_i = max(0, min(w, int(np.floor(x1))))
++                            y1_i = max(0, min(h, int(np.floor(y1))))
++                            x2_i = max(0, min(w, int(np.ceil(x2))))
++                            y2_i = max(0, min(h, int(np.ceil(y2))))
++                            if x2_i > x1_i and y2_i > y1_i:
++                                roi = mask[y1_i:y2_i, x1_i:x2_i]
++                                if roi.size > 0:
++                                    gt_semantic_overlap = float(np.mean(roi > 0))
++                                    gt_semantic_match = bool(gt_semantic_overlap > 0.0)
++                    self._phase0_collector.record_target_candidate(
++                        step_id=max(getattr(self, "_num_steps", 0), 0),
++                        target_category=str(getattr(self, "_target_object", "")).split("|")[0],
++                        detector_confidence=conf,
++                        bbox_xyxy=bbox_xyxy,
++                        gt_semantic_match=gt_semantic_match,
++                        gt_semantic_overlap=gt_semantic_overlap,
++                    )
+         except Exception:
+             pass
+         return detections
+diff --git a/vlfm/aware/diagnosis_mixin.py b/vlfm/aware/diagnosis_mixin.py
+index d022906..f235dbf 100644
+--- a/vlfm/aware/diagnosis_mixin.py
++++ b/vlfm/aware/diagnosis_mixin.py
+@@ -22,6 +22,7 @@ class Phase0DiagnosisMixin:
+         if self._phase0_cfg.enabled:
+             self._phase0_collector = Phase0EpisodeCollector(
+                 record_step_snapshots=self._phase0_cfg.record_step_snapshots,
++                oracle_mode=self._phase0_cfg.oracle_mode,
+             )
+         super().__init__(*args, **kwargs)
+ 
+@@ -45,13 +46,16 @@ class Phase0DiagnosisMixin:
+                 nav_mode=nav_mode,
+                 target_detected=target_detected,
+                 stop_called=stop_called,
++                target_category=str(getattr(self, "_target_object", "")).split("|")[0],
+             )
+             self._policy_info["phase0_diagnosis"] = self._phase0_collector.current_snapshot()
++            self._policy_info["diagnosis_events"] = self._phase0_collector.current_events()
+         return result
+ 
+     def _get_best_frontier(self, observations: Any, frontiers: np.ndarray) -> Tuple[np.ndarray, float]:
+         sorted_pts, sorted_values = self._sort_frontiers_by_value(observations, frontiers)  # type: ignore[attr-defined]
+         self._phase0_last_sorted_values = [float(v) for v in sorted_values]
++        self._phase0_last_sorted_frontiers = np.asarray(sorted_pts)
+         debug_info = os.environ.get("DEBUG_INFO", "")
+         self._phase0_last_frontier_flags = {
+             "stuck_to_last": "Sticking to last point" in debug_info,
+@@ -60,9 +64,26 @@ class Phase0DiagnosisMixin:
+         }
+         best_frontier, best_value = super()._get_best_frontier(observations, frontiers)  # type: ignore[misc]
+         if self._phase0_collector is not None:
++            frontier_count = int(len(sorted_pts)) if sorted_pts is not None else 0
++            selected_rank = None
++            selected_frontier_id = None
++            if frontier_count > 0:
++                for idx, point in enumerate(np.asarray(sorted_pts)):
++                    if np.allclose(point, best_frontier, atol=0.5):
++                        selected_rank = idx
++                        break
++            make_frontier_id = getattr(self, "_frontier_id_for_point", None)
++            if callable(make_frontier_id):
++                try:
++                    selected_frontier_id = str(make_frontier_id(np.asarray(best_frontier)))
++                except Exception:
++                    selected_frontier_id = None
+             self._phase0_collector.record_frontier_selection(
+                 sorted_values=self._phase0_last_sorted_values,
+                 selected_xy=best_frontier,
++                frontier_candidate_count=frontier_count,
++                selected_frontier_id=selected_frontier_id,
++                selected_frontier_rank=selected_rank,
+                 stuck_to_last=self._phase0_last_frontier_flags.get("stuck_to_last", False),
+                 cyclic_suppressed=self._phase0_last_frontier_flags.get("cyclic_suppressed", False),
+                 slow_think_reranked=self._phase0_last_frontier_flags.get("slow_think_reranked", False),
+@@ -73,4 +94,5 @@ class Phase0DiagnosisMixin:
+         info = super()._get_policy_info(detections)  # type: ignore[misc]
+         if self._phase0_collector is not None:
+             info["phase0_diagnosis"] = self._phase0_collector.current_snapshot()
++            info["diagnosis_events"] = self._phase0_collector.current_events()
+         return info
+diff --git a/vlfm/aware/phase0_collector.py b/vlfm/aware/phase0_collector.py
+index 90ad620..2db7259 100644
+--- a/vlfm/aware/phase0_collector.py
++++ b/vlfm/aware/phase0_collector.py
+@@ -13,6 +13,7 @@ class Phase0Config:
+     enabled: bool = False
+     log_dir: str = "eval_logs/phase0_json"
+     record_step_snapshots: bool = False
++    oracle_mode: str = "off"
+ 
+     @classmethod
+     def from_config(cls, config: Any) -> "Phase0Config":
+@@ -34,8 +35,9 @@ class Phase0Config:
+ class Phase0EpisodeCollector:
+     """Accumulates episode-level signals for failure-mode diagnosis."""
+ 
+-    def __init__(self, record_step_snapshots: bool = False) -> None:
++    def __init__(self, record_step_snapshots: bool = False, oracle_mode: str = "off") -> None:
+         self._record_step_snapshots = record_step_snapshots
++        self._oracle_mode = oracle_mode
+         self.reset()
+ 
+     def reset(self) -> None:
+@@ -50,7 +52,56 @@ class Phase0EpisodeCollector:
+         self.top_margins: List[float] = []
+         self.top_values: List[float] = []
+         self._last_frontier_xy: Optional[np.ndarray] = None
++        self._last_nav_mode = "unknown"
++        self._stop_event_steps: set[int] = set()
+         self._step_snapshots: List[Dict[str, Any]] = []
++        self._events: List[Dict[str, Any]] = []
++        self._next_event_id = 0
++        if self._oracle_mode != "off":
++            self._append_event(
++                {
++                    "step": 0,
++                    "event": "oracle_event",
++                    "oracle_mode": self._oracle_mode,
++                    "effect": "noop",
++                }
++            )
++
++    def _append_event(self, payload: Dict[str, Any]) -> None:
++        event = dict(payload)
++        event.setdefault("schema_version", 1)
++        event.setdefault("event_id", self._next_event_id)
++        self._next_event_id += 1
++        self._events.append(event)
++
++    def record_target_candidate(
++        self,
++        *,
++        step_id: int,
++        target_category: str,
++        detector_confidence: float,
++        bbox_xyxy: Optional[List[float]],
++        gt_semantic_match: bool | None = None,
++        gt_semantic_overlap: float | None = None,
++    ) -> None:
++        self._append_event(
++            {
++                "step": step_id,
++                "event": "target_candidate",
++                "target_category": target_category,
++                "detector_confidence": detector_confidence,
++                "bbox_xyxy": bbox_xyxy,
++                "mask_area": None,
++                "depth_valid_ratio": None,
++                "estimated_centroid": None,
++                "gt_semantic_match": gt_semantic_match,
++                "gt_semantic_overlap": gt_semantic_overlap,
++                "gt_instance_id": None,
++                "candidate_to_gt_distance": None,
++                "candidate_navigable": None,
++                "agent_to_candidate_geodesic": None,
++            }
++        )
+ 
+     def record_step(
+         self,
+@@ -59,14 +110,50 @@ class Phase0EpisodeCollector:
+         nav_mode: str,
+         target_detected: bool,
+         stop_called: bool,
++        target_category: str = "",
+     ) -> None:
+         self.step_count = step_id + 1
+         if nav_mode in self.mode_counts:
+             self.mode_counts[nav_mode] += 1
++        if nav_mode == "navigate" and self._last_nav_mode != "navigate":
++            self._append_event(
++                {
++                    "step": step_id,
++                    "event": "target_navigation_enter",
++                    "target_category": target_category,
++                    "target_detected": target_detected,
++                }
++            )
++        elif nav_mode != "navigate" and self._last_nav_mode == "navigate":
++            self._append_event(
++                {
++                    "step": step_id,
++                    "event": "target_navigation_exit",
++                    "target_category": target_category,
++                    "target_detected": target_detected,
++                }
++            )
+         if nav_mode == "navigate" and self.navigate_enter_step is None:
+             self.navigate_enter_step = step_id
+         if stop_called and self.stop_called_step is None:
+             self.stop_called_step = step_id
++        if stop_called and step_id not in self._stop_event_steps:
++            self._append_event(
++                {
++                    "step": step_id,
++                    "event": "stop_attempt",
++                    "action_source": "policy_or_pointnav",
++                    "commit_state": "none",
++                    "success_if_stop_now": None,
++                    "distance_to_goal": None,
++                    "geodesic_to_goal": None,
++                    "target_visible": target_detected,
++                    "candidate_semantic_correct": None,
++                    "candidate_location_correct": None,
++                }
++            )
++            self._stop_event_steps.add(step_id)
++        self._last_nav_mode = nav_mode
+ 
+         if self._record_step_snapshots:
+             self._step_snapshots.append(
+@@ -83,6 +170,9 @@ class Phase0EpisodeCollector:
+         *,
+         sorted_values: List[float],
+         selected_xy: np.ndarray,
++        frontier_candidate_count: int | None = None,
++        selected_frontier_id: str | None = None,
++        selected_frontier_rank: int | None = None,
+         stuck_to_last: bool = False,
+         cyclic_suppressed: bool = False,
+         slow_think_reranked: bool = False,
+@@ -104,6 +194,21 @@ class Phase0EpisodeCollector:
+             if not np.allclose(selected_xy, self._last_frontier_xy, atol=0.5):
+                 self.frontier_switch_count += 1
+         self._last_frontier_xy = selected_xy.copy()
++        self._append_event(
++            {
++                "step": max(self.step_count - 1, 0),
++                "event": "frontier_selected",
++                "selected_xy": selected_xy.astype(float).tolist(),
++                "frontier_candidate_count": frontier_candidate_count,
++                "selected_frontier_id": selected_frontier_id,
++                "selected_frontier_rank": selected_frontier_rank,
++                "top_value": float(sorted_values[0]) if sorted_values else None,
++                "top_margin": self.top_margins[-1] if self.top_margins else None,
++                "stuck_to_last": stuck_to_last,
++                "cyclic_suppressed": cyclic_suppressed,
++                "slow_think_reranked": slow_think_reranked,
++            }
++        )
+ 
+     def summarize(self) -> Dict[str, Any]:
+         margins = self.top_margins
+@@ -128,3 +233,45 @@ class Phase0EpisodeCollector:
+ 
+     def current_snapshot(self) -> Dict[str, Any]:
+         return self.summarize()
++
++    def current_events(self) -> List[Dict[str, Any]]:
++        return [dict(event) for event in self._events]
++
++    def record_stop_attempt_details(
++        self,
++        *,
++        step_id: int,
++        action_source: str,
++        success_if_stop_now: bool,
++        distance_to_goal: float | None,
++        geodesic_to_goal: float | None,
++        target_visible: bool,
++        candidate_semantic_correct: bool | None,
++        candidate_location_correct: bool | None,
++        commit_state: str = "none",
++    ) -> None:
++        self._append_event(
++            {
++                "step": step_id,
++                "event": "stop_attempt",
++                "action_source": action_source,
++                "commit_state": commit_state,
++                "success_if_stop_now": bool(success_if_stop_now),
++                "distance_to_goal": distance_to_goal,
++                "geodesic_to_goal": geodesic_to_goal,
++                "target_visible": target_visible,
++                "candidate_semantic_correct": candidate_semantic_correct,
++                "candidate_location_correct": candidate_location_correct,
++            }
++        )
++        self._stop_event_steps.add(step_id)
++
++    def record_oracle_event(self, *, step_id: int, oracle_type: str, event_type: str, details: Dict[str, Any]) -> None:
++        payload = {
++            "step": step_id,
++            "event": "oracle_event",
++            "oracle_type": oracle_type,
++            "oracle_event_type": event_type,
++        }
++        payload.update(details)
++        self._append_event(payload)
+diff --git a/vlfm/policy/base_objectnav_policy.py b/vlfm/policy/base_objectnav_policy.py
+index b48d5d8..4633880 100644
+--- a/vlfm/policy/base_objectnav_policy.py
++++ b/vlfm/policy/base_objectnav_policy.py
+@@ -1,5 +1,7 @@
+ # Copyright (c) 2023 Boston Dynamics AI Institute LLC. All rights reserved.
+ 
++from __future__ import annotations
++
+ import os
+ from dataclasses import dataclass, fields
+ from typing import Any, Dict, List, Tuple, Union
+@@ -13,6 +15,7 @@ from torch import Tensor
+ from vlfm.mapping.object_point_cloud_map import ObjectPointCloudMap
+ from vlfm.mapping.obstacle_map import ObstacleMap
+ from vlfm.obs_transformers.utils import image_resize
++from vlfm.oracle.oracle_config import OracleConfig
+ from vlfm.policy.utils.pointnav_policy import WrappedPointNavResNetPolicy
+ from vlfm.utils.geometry_utils import get_fov, rho_theta
+ from vlfm.vlm.blip2 import BLIP2Client
+@@ -91,6 +94,12 @@ class BaseObjectNavPolicy(BasePolicy):
+         self._done_initializing = False
+         self._called_stop = False
+         self._compute_frontiers = compute_frontiers
++        self._oracle_cfg = OracleConfig.from_config(kwargs.get("oracle_config"))
++        self._oracle_stats: Dict[str, Union[int, float, bool]] = {}
++        self._consecutive_blocked_stop = 0
++        self._prev_robot_xy: np.ndarray | None = None
++        self._oracle_cumulative_path_length = 0.0
++        self._oracle_path_length_at_first_block: float | None = None
+         if compute_frontiers:
+             self._obstacle_map = ObstacleMap(
+                 min_height=min_obstacle_height,
+@@ -108,6 +117,28 @@ class BaseObjectNavPolicy(BasePolicy):
+         self._num_steps = 0
+         self._done_initializing = False
+         self._called_stop = False
++        self._oracle_stats = {
++            "stop_attempt_count": 0,
++            "wrong_stop_attempt_count": 0,
++            "blocked_wrong_stop_count": 0,
++            "episodes_with_wrong_stop": 0,
++            "repeated_stop_loop_count": 0,
++            "first_block_step": None,
++            "steps_after_first_block": 0,
++            "path_length_after_first_block": 0.0,
++            "remaining_budget_at_first_block": None,
++            "candidate_count": 0,
++            "true_candidate_passed_count": 0,
++            "false_candidate_blocked_count": 0,
++            "candidate_gt_unavailable_count": 0,
++            "last_meter_triggered": 0,
++            "trigger_step": None,
++            "distance_at_trigger": None,
++        }
++        self._consecutive_blocked_stop = 0
++        self._prev_robot_xy = None
++        self._oracle_cumulative_path_length = 0.0
++        self._oracle_path_length_at_first_block = None
+         self._phase0_last_nav_mode = "unknown"
+         if self._compute_frontiers:
+             self._obstacle_map.reset()
+@@ -169,12 +200,38 @@ class BaseObjectNavPolicy(BasePolicy):
+             self._target_object = observations["objectgoal"]
+         try:
+             self._cache_observations(observations)
++            self._update_oracle_path_tracking()
+         except IndexError as e:
+             print(e)
+             print("Reached edge of map, stopping.")
+             raise StopIteration
+         self._policy_info = {}
+ 
++    def _update_oracle_path_tracking(self) -> None:
++        robot_xy = self._observations_cache.get("robot_xy")
++        if robot_xy is None:
++            return
++        curr_xy = np.asarray(robot_xy, dtype=np.float64).reshape(-1)
++        if curr_xy.size < 2:
++            return
++        curr_xy = curr_xy[:2]
++        if self._prev_robot_xy is not None:
++            self._oracle_cumulative_path_length += float(np.linalg.norm(curr_xy - self._prev_robot_xy))
++        self._prev_robot_xy = curr_xy.copy()
++        self._refresh_oracle_progress_stats()
++
++    def _refresh_oracle_progress_stats(self) -> None:
++        first_block_step = self._oracle_stats.get("first_block_step")
++        if first_block_step is None:
++            return
++        step_idx = int(self._num_steps)
++        self._oracle_stats["steps_after_first_block"] = max(step_idx - int(first_block_step), 0)
++        if self._oracle_path_length_at_first_block is not None:
++            self._oracle_stats["path_length_after_first_block"] = max(
++                self._oracle_cumulative_path_length - self._oracle_path_length_at_first_block,
++                0.0,
++            )
++
+     def _initialize(self) -> Tensor:
+         raise NotImplementedError
+ 
+@@ -182,7 +239,22 @@ class BaseObjectNavPolicy(BasePolicy):
+         raise NotImplementedError
+ 
+     def _get_target_object_location(self, position: np.ndarray) -> Union[None, np.ndarray]:
++        if self._oracle_cfg.enabled and self._oracle_cfg.type == "last_meter":
++            oracle_point = self._oracle_last_meter_point()
++            if oracle_point is not None:
++                return oracle_point
+         if self._object_map.has_object(self._target_object):
++            if self._oracle_cfg.enabled and self._oracle_cfg.type == "candidate_position":
++                oracle_point = self._oracle_candidate_point()
++                if oracle_point is not None:
++                    if getattr(self, "_phase0_collector", None) is not None:
++                        self._phase0_collector.record_oracle_event(
++                            step_id=max(self._num_steps, 0),
++                            oracle_type="candidate_position",
++                            event_type="replace_target_point",
++                            details={"oracle_target_point": oracle_point.astype(float).tolist()},
++                        )
++                    return oracle_point
+             return self._object_map.get_best_object(self._target_object, position)
+         else:
+             return None
+@@ -205,6 +277,10 @@ class BaseObjectNavPolicy(BasePolicy):
+                 "target_object",
+             ],
+         }
++        if self._oracle_cfg.enabled:
++            self._refresh_oracle_progress_stats()
++            policy_info["oracle"] = dict(self._oracle_stats)
++            policy_info["oracle_type"] = self._oracle_cfg.type
+ 
+         if not self._visualize:
+             return policy_info
+@@ -253,6 +329,213 @@ class BaseObjectNavPolicy(BasePolicy):
+ 
+         return detections
+ 
++    def _is_stop_action(self, action: Tensor) -> bool:
++        try:
++            val = int(action.detach().cpu().view(-1)[0].item())
++            return val == 0
++        except Exception:
++            return False
++
++    def _oracle_stop_probe(self) -> tuple[bool, float | None]:
++        probe = self._observations_cache.get("oracle_stop_probe")
++        if probe is None:
++            return False, None
++        try:
++            arr = np.asarray(probe, dtype=np.float32).reshape(-1)
++            return bool(arr[0] >= 0.5), float(arr[1])
++        except Exception:
++            return False, None
++
++    def _oracle_target_mask(self) -> np.ndarray | None:
++        mask = self._observations_cache.get("oracle_target_mask")
++        if mask is None:
++            return None
++        arr = np.asarray(mask)
++        if arr.ndim == 3 and arr.shape[-1] == 1:
++            arr = arr[..., 0]
++        if arr.ndim != 2:
++            return None
++        return arr
++
++    def _oracle_candidate_mask_overlap(self, object_mask: np.ndarray) -> float | None:
++        target_mask = self._oracle_target_mask()
++        if target_mask is None:
++            return None
++        candidate_pixels = np.asarray(object_mask) > 0
++        if candidate_pixels.shape != target_mask.shape or not np.any(candidate_pixels):
++            return None
++        return float(np.mean(target_mask[candidate_pixels] > 0))
++
++    def _oracle_candidate_point(self) -> np.ndarray | None:
++        point = self._observations_cache.get("oracle_candidate_point")
++        if point is None:
++            return None
++        arr = np.asarray(point, dtype=np.float32).reshape(-1)
++        if arr.size < 4 or arr[0] < 0.5:
++            return None
++        return np.asarray(arr[1:4], dtype=np.float64)
++
++    def _oracle_last_meter_point(self) -> np.ndarray | None:
++        probe = self._observations_cache.get("oracle_last_meter_probe")
++        if probe is None:
++            return None
++        arr = np.asarray(probe, dtype=np.float32).reshape(-1)
++        if arr.size < 6 or arr[0] < 0.5:
++            return None
++        distance = float(arr[1])
++        point = np.asarray(arr[2:5], dtype=np.float64)
++        if int(self._oracle_stats.get("last_meter_triggered", 0)) == 0:
++            self._oracle_stats["last_meter_triggered"] = 1
++            self._oracle_stats["trigger_step"] = max(int(self._num_steps), 0)
++            self._oracle_stats["distance_at_trigger"] = distance
++        if getattr(self, "_phase0_collector", None) is not None:
++            self._phase0_collector.record_oracle_event(
++                step_id=max(self._num_steps, 0),
++                oracle_type="last_meter",
++                event_type="handoff_last_meter",
++                details={
++                    "distance_at_trigger": distance,
++                    "oracle_target_point": point.astype(float).tolist(),
++                    "semantic_visible": bool(arr[5] >= 0.5),
++                },
++            )
++        return point
++
++    def _maybe_apply_oracle_candidate_validation(
++        self,
++        *,
++        step_id: int,
++        object_mask: np.ndarray,
++        detector_confidence: float | None,
++        detector_phrase: str | None,
++    ) -> bool:
++        if not (
++            self._oracle_cfg.enabled
++            and self._oracle_cfg.type in {"candidate_validate", "candidate_position"}
++        ):
++            return True
++
++        self._oracle_stats["candidate_count"] = int(self._oracle_stats.get("candidate_count", 0)) + 1
++        overlap = self._oracle_candidate_mask_overlap(object_mask)
++        if overlap is None:
++            self._oracle_stats["candidate_gt_unavailable_count"] = int(
++                self._oracle_stats.get("candidate_gt_unavailable_count", 0)
++            ) + 1
++            if getattr(self, "_phase0_collector", None) is not None:
++                self._phase0_collector.record_oracle_event(
++                    step_id=step_id,
++                    oracle_type=str(self._oracle_cfg.type),
++                    event_type="candidate_gt_unavailable",
++                    details={
++                        "detector_confidence": detector_confidence,
++                        "detector_phrase": detector_phrase,
++                    },
++                )
++            return True
++
++        if overlap >= float(self._oracle_cfg.candidate_mask_overlap_threshold):
++            self._oracle_stats["true_candidate_passed_count"] = int(
++                self._oracle_stats.get("true_candidate_passed_count", 0)
++            ) + 1
++            if getattr(self, "_phase0_collector", None) is not None:
++                self._phase0_collector.record_oracle_event(
++                    step_id=step_id,
++                    oracle_type=str(self._oracle_cfg.type),
++                    event_type="pass_true_candidate",
++                    details={
++                        "detector_confidence": detector_confidence,
++                        "detector_phrase": detector_phrase,
++                        "gt_mask_overlap": overlap,
++                    },
++                )
++            return True
++
++        self._oracle_stats["false_candidate_blocked_count"] = int(
++            self._oracle_stats.get("false_candidate_blocked_count", 0)
++        ) + 1
++        if getattr(self, "_phase0_collector", None) is not None:
++            self._phase0_collector.record_oracle_event(
++                step_id=step_id,
++                oracle_type=str(self._oracle_cfg.type),
++                event_type="block_false_candidate",
++                details={
++                    "detector_confidence": detector_confidence,
++                    "detector_phrase": detector_phrase,
++                    "gt_mask_overlap": overlap,
++                },
++            )
++        return False
++
++    def _resume_action_after_blocked_stop(self) -> Tensor:
++        from vlfm.policy.habitat_policies import TorchActionIDs
++
++        action_name = str(self._oracle_cfg.deterministic_resume_action).lower()
++        if action_name == "turn_right":
++            return TorchActionIDs.TURN_RIGHT.to(self._device)
++        if action_name == "move_forward":
++            return TorchActionIDs.MOVE_FORWARD.to(self._device)
++        return TorchActionIDs.TURN_LEFT.to(self._device)
++
++    def _maybe_apply_oracle_stop(self, action: Tensor, *, action_source: str) -> Tensor:
++        if not (self._oracle_cfg.enabled and self._oracle_cfg.type == "stop" and self._is_stop_action(action)):
++            return action
++
++        success_if_stop_now, distance_to_goal = self._oracle_stop_probe()
++        self._oracle_stats["stop_attempt_count"] = int(self._oracle_stats.get("stop_attempt_count", 0)) + 1
++        if getattr(self, "_phase0_collector", None) is not None:
++            self._phase0_collector.record_stop_attempt_details(
++                step_id=max(self._num_steps, 0),
++                action_source=action_source,
++                success_if_stop_now=success_if_stop_now,
++                distance_to_goal=distance_to_goal,
++                geodesic_to_goal=distance_to_goal,
++                target_visible=bool(self._policy_info.get("target_detected", False)),
++                candidate_semantic_correct=None,
++                candidate_location_correct=None,
++                commit_state="none",
++            )
++
++        if success_if_stop_now:
++            self._consecutive_blocked_stop = 0
++            return action
++
++        self._oracle_stats["wrong_stop_attempt_count"] = int(self._oracle_stats.get("wrong_stop_attempt_count", 0)) + 1
++        self._oracle_stats["blocked_wrong_stop_count"] = int(self._oracle_stats.get("blocked_wrong_stop_count", 0)) + 1
++        self._oracle_stats["episodes_with_wrong_stop"] = 1
++        if self._oracle_stats.get("first_block_step") is None:
++            current_step = max(int(self._num_steps), 0)
++            self._oracle_stats["first_block_step"] = current_step
++            if self._oracle_cfg.episode_step_budget > 0:
++                self._oracle_stats["remaining_budget_at_first_block"] = max(
++                    int(self._oracle_cfg.episode_step_budget) - current_step,
++                    0,
++                )
++            self._oracle_path_length_at_first_block = float(self._oracle_cumulative_path_length)
++        self._refresh_oracle_progress_stats()
++        self._consecutive_blocked_stop += 1
++        if self._consecutive_blocked_stop > 1:
++            self._oracle_stats["repeated_stop_loop_count"] = int(
++                self._oracle_stats.get("repeated_stop_loop_count", 0)
++            ) + 1
++
++        replacement = self._resume_action_after_blocked_stop()
++        if getattr(self, "_phase0_collector", None) is not None:
++            self._phase0_collector.record_oracle_event(
++                step_id=max(self._num_steps, 0),
++                oracle_type="stop",
++                event_type="block_wrong_stop",
++                details={
++                    "success_if_stop_now": success_if_stop_now,
++                    "distance_to_goal": distance_to_goal,
++                    "replacement_action": int(replacement.detach().cpu().view(-1)[0].item()),
++                    "consecutive_blocked_stop": self._consecutive_blocked_stop,
++                    "remaining_budget_at_first_block": self._oracle_stats.get("remaining_budget_at_first_block"),
++                    "steps_after_first_block": self._oracle_stats.get("steps_after_first_block"),
++                    "path_length_after_first_block": self._oracle_stats.get("path_length_after_first_block"),
++                },
++            )
++        return replacement
++
+     def _pointnav(self, goal: np.ndarray, stop: bool = False) -> Tensor:
+         """
+         Calculates rho and theta from the robot's current position to the goal using the
+@@ -286,9 +569,14 @@ class BaseObjectNavPolicy(BasePolicy):
+         }
+         self._policy_info["rho_theta"] = np.array([rho, theta])
+         if rho < self._pointnav_stop_radius and stop:
+-            self._called_stop = True
+-            return self._stop_action
++            action = self._maybe_apply_oracle_stop(self._stop_action, action_source="policy_or_pointnav")
++            if self._is_stop_action(action):
++                self._called_stop = True
++            return action
+         action = self._pointnav_policy.act(obs_pointnav, masks, deterministic=True)
++        action = self._maybe_apply_oracle_stop(action, action_source="policy_or_pointnav")
++        if not self._is_stop_action(action):
++            self._consecutive_blocked_stop = 0
+         return action
+ 
+     def _update_object_map(
+@@ -334,6 +622,17 @@ class BaseObjectNavPolicy(BasePolicy):
+             bbox_denorm = (detections.boxes[idx] * scale).tolist()
+             object_mask = self._mobile_sam.segment_bbox(rgb, bbox_denorm)
+ 
++            detector_confidence = None
++            detector_phrase = None
++            try:
++                detector_confidence = float(detections.logits[idx].item())
++            except Exception:
++                pass
++            try:
++                detector_phrase = str(detections.phrases[idx])
++            except Exception:
++                pass
++
+             # If we are using vqa, then use the BLIP2 model to visually confirm whether
+             # the contours are actually correct.
+ 
+@@ -348,6 +647,14 @@ class BaseObjectNavPolicy(BasePolicy):
+                 if not answer.lower().startswith("yes"):
+                     continue
+ 
++            if not self._maybe_apply_oracle_candidate_validation(
++                step_id=max(self._num_steps, 0),
++                object_mask=object_mask,
++                detector_confidence=detector_confidence,
++                detector_phrase=detector_phrase,
++            ):
++                continue
++
+             self._object_masks[object_mask > 0] = 1
+             self._object_map.update_map(
+                 self._target_object,
+diff --git a/vlfm/policy/habitat_policies.py b/vlfm/policy/habitat_policies.py
+index 4c5ffda..1cdabcf 100644
+--- a/vlfm/policy/habitat_policies.py
++++ b/vlfm/policy/habitat_policies.py
+@@ -16,7 +16,7 @@ from habitat_baselines.config.default_structured_configs import (
+ )
+ from habitat_baselines.rl.ppo.policy import PolicyActionData
+ from hydra.core.config_store import ConfigStore
+-from omegaconf import DictConfig
++from omegaconf import DictConfig, OmegaConf
+ from torch import Tensor
+ 
+ from vlfm.utils.geometry_utils import xyz_yaw_to_tf_matrix
+@@ -133,6 +133,16 @@ class HabitatMixin:
+         kwargs["phase0_config"] = config.get("phase0_diagnosis", None)
+         kwargs["aware_config"] = config.get("aware", None)
+         kwargs["target_hypothesis_config"] = config.get("target_hypothesis", None)
++        oracle_cfg = config.get("oracle", None)
++        oracle_cfg_dict: Dict[str, Any]
++        if oracle_cfg is None:
++            oracle_cfg_dict = {}
++        else:
++            oracle_cfg_dict = OmegaConf.to_container(oracle_cfg, resolve=True)  # type: ignore[assignment]
++            if not isinstance(oracle_cfg_dict, dict):
++                oracle_cfg_dict = {}
++        oracle_cfg_dict["episode_step_budget"] = int(config.habitat.environment.max_episode_steps)
++        kwargs["oracle_config"] = oracle_cfg_dict
+ 
+         return cls(**kwargs)
+ 
+@@ -258,6 +268,16 @@ class HabitatMixin:
+             ],
+             "habitat_start_yaw": observations["heading"][0].item(),
+         }
++        if "semantic" in observations:
++            self._observations_cache["semantic"] = observations["semantic"][0].cpu().numpy()
++        if "oracle_stop_probe" in observations:
++            self._observations_cache["oracle_stop_probe"] = observations["oracle_stop_probe"][0].cpu().numpy()
++        if "oracle_target_mask" in observations:
++            self._observations_cache["oracle_target_mask"] = observations["oracle_target_mask"][0].cpu().numpy()
++        if "oracle_candidate_point" in observations:
++            self._observations_cache["oracle_candidate_point"] = observations["oracle_candidate_point"][0].cpu().numpy()
++        if "oracle_last_meter_probe" in observations:
++            self._observations_cache["oracle_last_meter_probe"] = observations["oracle_last_meter_probe"][0].cpu().numpy()
+ 
+ 
+ @baseline_registry.register_policy
+@@ -291,7 +311,60 @@ class HabitatITMPolicy(HabitatMixin, ITMPolicy):
+ 
+ @baseline_registry.register_policy
+ class HabitatITMPolicyV2(HabitatMixin, ITMPolicyV2):
+-    pass
++    def _get_best_frontier(
++        self,
++        observations: Any,
++        frontiers: np.ndarray,
++    ) -> Tuple[np.ndarray, float]:
++        if not (self._oracle_cfg.enabled and self._oracle_cfg.type == "frontier_progress"):
++            return super()._get_best_frontier(observations, frontiers)
++
++        oracle_point = self._oracle_candidate_point()
++        if oracle_point is None:
++            return super()._get_best_frontier(observations, frontiers)
++
++        sorted_pts, sorted_values = self._sort_frontiers_by_value(observations, frontiers)
++        if len(sorted_pts) == 0:
++            return super()._get_best_frontier(observations, frontiers)
++
++        robot_xy = np.asarray(self._observations_cache["robot_xy"], dtype=np.float64)
++        goal_xy = np.asarray(oracle_point[:2], dtype=np.float64)
++        d_agent_goal = float(np.linalg.norm(robot_xy - goal_xy))
++        lambda_cost = float(self._oracle_cfg.frontier_lambda_cost)
++        oracle_scores = []
++        for frontier in np.asarray(sorted_pts):
++            frontier_xy = np.asarray(frontier[:2], dtype=np.float64)
++            d_frontier_goal = float(np.linalg.norm(frontier_xy - goal_xy))
++            d_agent_frontier = float(np.linalg.norm(frontier_xy - robot_xy))
++            score = (d_agent_goal - d_frontier_goal) - lambda_cost * d_agent_frontier
++            oracle_scores.append(score)
++
++        best_idx = int(np.argmax(np.asarray(oracle_scores, dtype=np.float64)))
++        best_frontier = np.asarray(sorted_pts[best_idx])
++        best_value = float(sorted_values[best_idx])
++        self._acyclic_enforcer.add_state_action(robot_xy, best_frontier, tuple(sorted_values[:2]))
++        self._last_value = best_value
++        self._last_frontier = best_frontier
++
++        if getattr(self, "_phase0_collector", None) is not None:
++            self._phase0_collector.record_oracle_event(
++                step_id=max(self._num_steps, 0),
++                oracle_type="frontier_progress",
++                event_type="select_frontier_progress",
++                details={
++                    "oracle_frontier_id": str(self._frontier_id_for_point(best_frontier)),
++                    "oracle_frontier_score": float(oracle_scores[best_idx]),
++                    "oracle_changed_selection": bool(best_idx != 0),
++                    "original_frontier_id": str(self._frontier_id_for_point(np.asarray(sorted_pts[0]))),
++                    "original_frontier_rank": 0,
++                    "oracle_frontier_rank": best_idx,
++                    "frontier_candidate_count": int(len(sorted_pts)),
++                    "oracle_positive_progress": bool(oracle_scores[best_idx] > 0.0),
++                    "oracle_goal_xy": goal_xy.astype(float).tolist(),
++                },
++            )
++
++        return best_frontier, best_value
+ 
+ 
+ @baseline_registry.register_policy
+diff --git a/vlfm/policy/itm_policy.py b/vlfm/policy/itm_policy.py
+index 878a124..12bb62f 100644
+--- a/vlfm/policy/itm_policy.py
++++ b/vlfm/policy/itm_policy.py
+@@ -73,6 +73,15 @@ class BaseITMPolicy(BaseObjectNavPolicy):
+ 
+         return pointnav_action
+ 
++    @staticmethod
++    def _frontier_id_for_point(frontier: np.ndarray) -> str:
++        pt = np.asarray(frontier, dtype=np.float64).reshape(-1)
++        if pt.size < 2:
++            return "frontier_invalid"
++        x = int(round(float(pt[0]) * 100))
++        y = int(round(float(pt[1]) * 100))
++        return f"fx{x}_fy{y}"
++
+     def _get_best_frontier(
+         self,
+         observations: Union[Dict[str, Tensor], "TensorDict"],
+diff --git a/vlfm/run.py b/vlfm/run.py
+index 22b162f..d08a677 100644
+--- a/vlfm/run.py
++++ b/vlfm/run.py
+@@ -10,6 +10,11 @@ import os
+ # used to suppress the unused import and unsorted import warnings by ruff.
+ import vlfm.utils.frontier_numba_patch  # noqa: F401
+ import vlfm.utils.habitat_env_factory_patch  # noqa: F401
++import vlfm.utils.vector_env_eval_patch  # noqa: F401
++import vlfm.oracle.oracle_candidate_point_sensor  # noqa: F401
++import vlfm.oracle.oracle_last_meter_sensor  # noqa: F401
++import vlfm.oracle.oracle_stop_sensor  # noqa: F401
++import vlfm.oracle.oracle_target_mask_sensor  # noqa: F401
+ import frontier_exploration  # noqa
+ import hydra  # noqa
+ from habitat import get_config  # noqa
+@@ -36,6 +41,14 @@ class HabitatConfigPlugin(SearchPathPlugin):
+ register_hydra_plugin(HabitatConfigPlugin)
+ 
+ 
++def _should_keep_semantic_sensor(cfg: DictConfig) -> bool:
++    oracle_cfg = cfg.get("oracle", None)
++    if oracle_cfg and bool(oracle_cfg.get("keep_semantic_sensor", False)):
++        return True
++    lab_sensors = cfg.habitat.task.get("lab_sensors", {})
++    return "oracle_target_mask" in lab_sensors
++
++
+ @hydra.main(
+     version_base=None,
+     config_path="../config",
+@@ -60,10 +73,11 @@ def main(cfg: DictConfig) -> None:
+ 
+     cfg = patch_config(cfg)
+     with read_write(cfg):
+-        try:
+-            cfg.habitat.simulator.agents.main_agent.sim_sensors.pop("semantic_sensor")
+-        except KeyError:
+-            pass
++        if not _should_keep_semantic_sensor(cfg):
++            try:
++                cfg.habitat.simulator.agents.main_agent.sim_sensors.pop("semantic_sensor")
++            except KeyError:
++                pass
+     from vlfm.utils.habitat_env_factory_patch import rebind_construct_envs
+ 
+     rebind_construct_envs()
+diff --git a/vlfm/utils/episode_stats_logger.py b/vlfm/utils/episode_stats_logger.py
+index 44d06a3..f286456 100644
+--- a/vlfm/utils/episode_stats_logger.py
++++ b/vlfm/utils/episode_stats_logger.py
+@@ -53,6 +53,7 @@ def log_episode_stats(episode_id: int, scene_id: str, infos: Dict) -> str:
+         print(f"Episode {episode_id} in scene {scene} failed due to '{failure_cause}'.")
+ 
+     phase0_summary = extract_phase0_summary(infos)
++    diagnosis_events = extract_diagnosis_events(infos)
+     aware_route = suggest_aware_route(failure_cause, phase0_summary)
+ 
+     if phase0_summary:
+@@ -72,6 +73,8 @@ def log_episode_stats(episode_id: int, scene_id: str, infos: Dict) -> str:
+             }
+             if phase0_summary:
+                 data["phase0_diagnosis"] = phase0_summary
++            if diagnosis_events:
++                data["diagnosis_events"] = diagnosis_events
+             log_episode(episode_id, scene, data)
+ 
+         phase0_log_dir = os.environ.get("PHASE0_LOG_DIR") or (
+@@ -92,6 +95,13 @@ def extract_phase0_summary(infos: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+     return None
+ 
+ 
++def extract_diagnosis_events(infos: Dict[str, Any]) -> Optional[List[Dict[str, Any]]]:
++    events = infos.get("diagnosis_events")
++    if isinstance(events, list) and events:
++        return remove_numpy_arrays(events)
++    return None
++
++
+ def suggest_aware_route(failure_cause: str, phase0_summary: Optional[Dict[str, Any]]) -> str:
+     """Suggest AWARE MVP route from failure cause and optional phase0 metrics."""
+     if failure_cause in AWARE_ROUTE_A_CAUSES:
+diff --git a/vlfm/utils/vlfm_trainer.py b/vlfm/utils/vlfm_trainer.py
+index 67fb214..57fae4d 100644
+--- a/vlfm/utils/vlfm_trainer.py
++++ b/vlfm/utils/vlfm_trainer.py
+@@ -419,8 +419,19 @@ class VLFMTrainer(PPOTrainer):
+         ), f"Expected {number_of_eval_episodes} episodes, got {len(ep_eval_count)}."
+ 
+         aggregated_stats = {}
+-        for stat_key in next(iter(stats_episodes.values())).keys():
+-            aggregated_stats[stat_key] = np.mean([v[stat_key] for v in stats_episodes.values()])
++        all_stat_keys = sorted({key for episode in stats_episodes.values() for key in episode.keys()})
++        for stat_key in all_stat_keys:
++            values = [episode[stat_key] for episode in stats_episodes.values() if stat_key in episode]
++            if not values:
++                continue
++            aggregated_stats[stat_key] = np.mean(values)
++            if len(values) != len(stats_episodes):
++                logger.info(
++                    "Average episode %s computed from %d/%d episodes",
++                    stat_key,
++                    len(values),
++                    len(stats_episodes),
++                )
+ 
+         for k, v in aggregated_stats.items():
+             logger.info(f"Average episode {k}: {v:.4f}")

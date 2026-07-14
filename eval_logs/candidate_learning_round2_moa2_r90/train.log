@@ -1,0 +1,18 @@
+time="2026-07-13T03:28:14+08:00" level=warning msg="Found orphan containers ([docker-bmn-run-7be10725d27d docker-bmn-run-790293bf75f9 docker-gsplat-service-1]) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up."
+ Container docker-vlfm-run-1b2a32530d71 Creating 
+ Container docker-vlfm-run-1b2a32530d71 Created 
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+Neither `ifconfig` (`ifconfig -a`) nor `ip` (`ip address show`) commands are available, listing network interfaces is likely to fail
+Traceback (most recent call last):
+  File "/workspace/project/vlfm_gs/scripts/train_candidate_verifier.py", line 190, in <module>
+    main()
+  File "/workspace/project/vlfm_gs/scripts/train_candidate_verifier.py", line 135, in main
+    thresholds = calibrate_thresholds(
+  File "/workspace/project/vlfm_gs/vlfm/candidate_admission/offline_eval.py", line 96, in calibrate_thresholds
+    return calibrate_thresholds(
+  File "/workspace/project/vlfm_gs/vlfm/candidate_admission/offline_eval.py", line 107, in calibrate_thresholds
+    raise ValueError(f"Unable to satisfy target recall {target_recall:.3f} on validation split")
+ValueError: Unable to satisfy target recall 0.900 on validation split
+

@@ -6,6 +6,8 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+# shellcheck source=../scripts/lib_require_sjm.sh
+source "$ROOT/scripts/lib_require_sjm.sh"
 COMPOSE="docker compose -f docker/docker-compose.yml -f docker/docker-compose.gpu.yml run --rm -it vlfm bash docker/launch_vlm_servers.sh"
 PORTS=(12181 12182 12183 12184)
 

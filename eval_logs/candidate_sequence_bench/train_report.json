@@ -1,0 +1,238 @@
+{
+  "dataset_jsonl": "/workspace/project/vlfm_gs/eval_logs/candidate_learning_round2_temporal_base/candidate_dataset.jsonl",
+  "dataset_sha256": "5455576872180602c3dcb63cfd75f8d99e5a4e480b07b438c8e628b0b7814d4c",
+  "num_rows": 2471,
+  "train_rows": 1761,
+  "val_rows": 710,
+  "task_type": "tristate",
+  "model_type": "candidate_sequence_gru",
+  "tristate_label_mode": "oracle",
+  "tristate_class_balance": "none",
+  "tristate_class_weights": "",
+  "summary_feature_names": [
+    "detector_mean",
+    "detector_std",
+    "detector_max",
+    "detector_last",
+    "detector_delta",
+    "mask_area_mean",
+    "mask_area_std",
+    "mask_area_last",
+    "mask_area_delta",
+    "depth_valid_mean",
+    "depth_valid_min",
+    "point_count_mean",
+    "point_count_min",
+    "point_count_last",
+    "point_count_delta",
+    "camera_distance_mean",
+    "camera_distance_last",
+    "camera_distance_delta",
+    "centroid_drift_mean",
+    "centroid_drift_max",
+    "centroid_drift_last",
+    "extent_x_mean",
+    "extent_y_mean",
+    "extent_z_mean",
+    "extent_variance",
+    "extent_volume_last",
+    "observation_count",
+    "track_lifespan",
+    "distinct_yaw_bins"
+  ],
+  "sequence_feature_names": [
+    "detector_confidence",
+    "mask_area_ratio",
+    "depth_valid_ratio",
+    "point_count",
+    "camera_distance",
+    "centroid_x",
+    "centroid_y",
+    "extent_x",
+    "extent_y",
+    "extent_z",
+    "camera_yaw"
+  ],
+  "summary_mean": [
+    0.8767240047454834,
+    0.008658341132104397,
+    0.8868105411529541,
+    0.879777193069458,
+    0.008041806519031525,
+    0.034626711159944534,
+    0.00615815119817853,
+    0.04337802529335022,
+    0.014320114627480507,
+    0.9989446997642517,
+    0.9989196062088013,
+    2951.518798828125,
+    2700.722900390625,
+    3057.02734375,
+    229.13856506347656,
+    3.5630910396575928,
+    3.3688669204711914,
+    -0.37695106863975525,
+    0.06393694132566452,
+    0.11901803314685822,
+    0.09139887988567352,
+    0.6642065644264221,
+    0.6041769981384277,
+    0.5906819105148315,
+    0.013372697867453098,
+    0.47649848461151123,
+    29.77569580078125,
+    56.07495880126953,
+    1.0
+  ],
+  "summary_std": [
+    0.03310771659016609,
+    0.013285658322274685,
+    0.03869376331567764,
+    0.03755282983183861,
+    0.03018902614712715,
+    0.0383201539516449,
+    0.013372106477618217,
+    0.053614333271980286,
+    0.038857679814100266,
+    0.027318893000483513,
+    0.027329932898283005,
+    1706.66064453125,
+    1690.0584716796875,
+    1751.159423828125,
+    780.6101684570312,
+    1.5459460020065308,
+    1.6476558446884155,
+    0.7443926334381104,
+    0.15682312846183777,
+    0.25381526350975037,
+    0.21909157931804657,
+    0.5055961012840271,
+    0.4817855954170227,
+    0.2643013894557953,
+    0.03458152711391449,
+    0.7626553773880005,
+    55.302791595458984,
+    111.17012023925781,
+    1.0
+  ],
+  "sequence_mean": [
+    0.8668689727783203,
+    0.01378597505390644,
+    0.9999632835388184,
+    1560.529296875,
+    5.276474475860596,
+    3.4883241653442383,
+    -10.1548433303833,
+    0.4713928699493408,
+    0.294453501701355,
+    0.5665981769561768,
+    0.0
+  ],
+  "sequence_std": [
+    0.021804455667734146,
+    0.018548591062426567,
+    0.005013000685721636,
+    1277.305419921875,
+    0.8130040764808655,
+    3.6007802486419678,
+    3.5589404106140137,
+    0.25896939635276794,
+    0.27041149139404297,
+    0.35835811495780945,
+    1.0
+  ],
+  "train_scenes": [
+    "4ok3usBNeis",
+    "6s7QHgap2fW",
+    "QaLdnwvtxbs",
+    "TEEsavR23oF",
+    "bxsVRursffK",
+    "cvZr5TUy5C5"
+  ],
+  "val_scenes": [
+    "DYehNKdT76V",
+    "Dd4bFSTQ8gi"
+  ],
+  "hidden_dim": 64,
+  "mlp_hidden_dim": 64,
+  "thresholds": {
+    "accept_threshold": 0.5,
+    "reject_threshold": 0.5,
+    "revoke_threshold": 0.5,
+    "selected_metrics": {
+      "num_tracks": 237,
+      "num_positive_tracks": 89,
+      "num_negative_tracks": 148,
+      "accepted_tracks": 81,
+      "rejected_tracks": 0,
+      "deferred_tracks": 156,
+      "recall": 0.651685393258427,
+      "false_admission_rate": 0.1554054054054054,
+      "false_reject_rate": 0.0,
+      "accept_precision": 0.7160493827160493,
+      "defer_rate": 0.6582278481012658,
+      "mean_observations_before_decision": 1.9012345679012346,
+      "true_candidate_reject_count": 0,
+      "decision_mode": "tristate"
+    }
+  },
+  "min_observations_for_accept": 1,
+  "history": [
+    {
+      "epoch": 0.0,
+      "train_loss": 1.0136097988779067,
+      "val_loss": 0.796035647392273
+    },
+    {
+      "epoch": 1.0,
+      "train_loss": 0.8513074139517048,
+      "val_loss": 0.6276930570602417
+    },
+    {
+      "epoch": 2.0,
+      "train_loss": 0.7465140924136927,
+      "val_loss": 0.5339912176132202
+    },
+    {
+      "epoch": 3.0,
+      "train_loss": 0.6613880375919526,
+      "val_loss": 0.4847998321056366
+    },
+    {
+      "epoch": 4.0,
+      "train_loss": 0.5780047090943059,
+      "val_loss": 0.45804452896118164
+    },
+    {
+      "epoch": 5.0,
+      "train_loss": 0.5005998901519364,
+      "val_loss": 0.4296284317970276
+    },
+    {
+      "epoch": 6.0,
+      "train_loss": 0.4318083323483302,
+      "val_loss": 0.41237977147102356
+    },
+    {
+      "epoch": 7.0,
+      "train_loss": 0.3785561675005918,
+      "val_loss": 0.4065556526184082
+    },
+    {
+      "epoch": 8.0,
+      "train_loss": 0.35180363847680013,
+      "val_loss": 0.4085407853126526
+    },
+    {
+      "epoch": 9.0,
+      "train_loss": 0.33083659726946546,
+      "val_loss": 0.41571328043937683
+    }
+  ],
+  "val_probability_summary": {
+    "accept_mean": 0.6832572221755981,
+    "defer_mean": 0.24554945528507233,
+    "reject_mean": 0.07119326293468475
+  },
+  "checkpoint_path": "/workspace/project/vlfm_gs/eval_logs/candidate_sequence_bench/candidate_sequence_gru.pt"
+}

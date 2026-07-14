@@ -1,0 +1,4481 @@
+{
+    "episode_id": "20",
+    "scene_id": "5cdEh9F2hJL",
+    "failure_cause": "did_not_fail",
+    "aware_suggested_route": "undetermined",
+    "distance_to_goal": 0.0375877283513546,
+    "success": 1.0,
+    "spl": 0.3312160614178609,
+    "soft_spl": 0.3273606874056109,
+    "distance_to_goal_reward": -0.0,
+    "traveled_stairs": 0,
+    "target_object": "chair",
+    "gps": "[    -5.3565      7.5957]",
+    "yaw": 179.999991348578,
+    "target_detected": true,
+    "stop_called": true,
+    "phase0_diagnosis": {
+        "step_count": 64,
+        "mode_counts": {
+            "initialize": 12,
+            "explore": 0,
+            "navigate": 52
+        },
+        "frontier_switch_count": 0,
+        "sticking_to_last_count": 0,
+        "cyclic_suppressed_count": 0,
+        "slow_think_rerank_count": 0,
+        "navigate_enter_step": 12,
+        "stop_called_step": 63,
+        "mean_top_margin": null,
+        "min_top_margin": null,
+        "mean_top_value": null,
+        "low_margin_step_ratio": null
+    },
+    "diagnosis_events": [
+        {
+            "step": 7,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.86083984375,
+            "bbox_xyxy": [
+                127.0,
+                234.0,
+                168.00001525878906,
+                283.0
+            ],
+            "track_id": "track_00001",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.5285938382148743,
+            "reason_codes": [
+                "learned_tristate_accept"
+            ],
+            "mask_area": 0.004749348958333333,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -3.170904842147968,
+                -4.507832598002323,
+                0.6481553914888294
+            ],
+            "extent_xyz": [
+                0.14812289505193155,
+                0.256556493789061,
+                0.42504844893714616
+            ],
+            "point_count": 666,
+            "camera_distance": 5.450422822246618,
+            "observation_count": 1,
+            "centroid_drift": 0.0,
+            "detector_mean": 0.86083984375,
+            "detector_std": 0.0,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": false,
+            "gt_semantic_overlap": 0.0,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 0
+        },
+        {
+            "step": 7,
+            "event": "candidate_accepted",
+            "track_id": "track_00001",
+            "target_category": "chair",
+            "probability_true": 0.5285938382148743,
+            "reason_codes": [
+                "learned_tristate_accept"
+            ],
+            "observation_count": 1,
+            "schema_version": 1,
+            "event_id": 1
+        },
+        {
+            "step": 7,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00001",
+            "target_category": "chair",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 2
+        },
+        {
+            "step": 9,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.82177734375,
+            "bbox_xyxy": [
+                613.0,
+                233.0,
+                640.0,
+                290.0
+            ],
+            "track_id": "track_00002",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.7581257820129395,
+            "reason_codes": [
+                "learned_tristate_accept"
+            ],
+            "mask_area": 0.0022330729166666666,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -4.083041379559229,
+                -4.99999982152459,
+                0.5966343673752359
+            ],
+            "extent_xyz": [
+                0.10304204822718699,
+                4.504110862058042e-09,
+                0.48944972907913803
+            ],
+            "point_count": 170,
+            "camera_distance": 6.414810854111875,
+            "observation_count": 1,
+            "centroid_drift": 0.0,
+            "detector_mean": 0.82177734375,
+            "detector_std": 0.0,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.18513119533527697,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 3
+        },
+        {
+            "step": 9,
+            "event": "candidate_accepted",
+            "track_id": "track_00002",
+            "target_category": "chair",
+            "probability_true": 0.7581257820129395,
+            "reason_codes": [
+                "learned_tristate_accept"
+            ],
+            "observation_count": 1,
+            "schema_version": 1,
+            "event_id": 4
+        },
+        {
+            "step": 9,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00002",
+            "target_category": "chair",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 5
+        },
+        {
+            "step": 12,
+            "event": "target_navigation_enter",
+            "target_category": "chair",
+            "target_detected": true,
+            "schema_version": 1,
+            "event_id": 6
+        },
+        {
+            "step": 15,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.82177734375,
+            "bbox_xyxy": [
+                613.0,
+                233.0,
+                640.0,
+                290.0
+            ],
+            "track_id": "track_00002",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.7644049525260925,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "mask_area": 0.0022330729166666666,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -4.083041379559229,
+                -4.99999982152459,
+                0.5966343673752359
+            ],
+            "extent_xyz": [
+                0.10304204822718699,
+                4.504110862058042e-09,
+                0.48944972907913803
+            ],
+            "point_count": 170,
+            "camera_distance": 6.414810854111875,
+            "observation_count": 2,
+            "centroid_drift": 0.0,
+            "detector_mean": 0.82177734375,
+            "detector_std": 0.0,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.18513119533527697,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 7
+        },
+        {
+            "step": 15,
+            "event": "candidate_accepted",
+            "track_id": "track_00002",
+            "target_category": "chair",
+            "probability_true": 0.7644049525260925,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "observation_count": 2,
+            "schema_version": 1,
+            "event_id": 8
+        },
+        {
+            "step": 15,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00002",
+            "target_category": "chair",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 9
+        },
+        {
+            "step": 16,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.8662109375,
+            "bbox_xyxy": [
+                624.0,
+                232.0,
+                640.0,
+                289.0000305175781
+            ],
+            "track_id": "track_00002",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.8938769698143005,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "mask_area": 0.002454427083333333,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -4.057280905061433,
+                -5.24999985245294,
+                0.8027184638296098
+            ],
+            "extent_xyz": [
+                0.14168281631238244,
+                6.193152657374412e-09,
+                0.25760512056796736
+            ],
+            "point_count": 180,
+            "camera_distance": 6.382648190567186,
+            "observation_count": 3,
+            "centroid_drift": 0.2513237304962016,
+            "detector_mean": 0.8365885416666666,
+            "detector_std": 0.02094619696874213,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.43103448275862066,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 10
+        },
+        {
+            "step": 16,
+            "event": "candidate_accepted",
+            "track_id": "track_00002",
+            "target_category": "chair",
+            "probability_true": 0.8938769698143005,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "observation_count": 3,
+            "schema_version": 1,
+            "event_id": 11
+        },
+        {
+            "step": 16,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00002",
+            "target_category": "chair",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 12
+        },
+        {
+            "step": 21,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.88916015625,
+            "bbox_xyxy": [
+                370.0,
+                233.0,
+                412.0,
+                288.0
+            ],
+            "track_id": "track_00002",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.9084669947624207,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "mask_area": 0.003997395833333334,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -3.847752081962319,
+                -4.956702542575329,
+                0.6095146234036343
+            ],
+            "extent_xyz": [
+                0.27886571381245107,
+                0.16100321660779127,
+                0.25760512056796736
+            ],
+            "point_count": 137,
+            "camera_distance": 5.054532895298555,
+            "observation_count": 4,
+            "centroid_drift": 0.23923985438897405,
+            "detector_mean": 0.8497314453125,
+            "detector_std": 0.02910781895506745,
+            "distinct_yaw_bins": 2,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.30293159609120524,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 13
+        },
+        {
+            "step": 21,
+            "event": "candidate_accepted",
+            "track_id": "track_00002",
+            "target_category": "chair",
+            "probability_true": 0.9084669947624207,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "observation_count": 4,
+            "schema_version": 1,
+            "event_id": 14
+        },
+        {
+            "step": 21,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00002",
+            "target_category": "chair",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 15
+        },
+        {
+            "step": 25,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.8623046875,
+            "bbox_xyxy": [
+                377.0,
+                232.0,
+                427.0,
+                299.0
+            ],
+            "track_id": "track_00003",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.5416998863220215,
+            "reason_codes": [
+                "learned_tristate_accept"
+            ],
+            "mask_area": 0.004514973958333333,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -4.347752022357675,
+                -5.822727990420788,
+                0.5064725751764473
+            ],
+            "extent_xyz": [
+                0.32348422802244325,
+                0.18676373126503698,
+                0.29624588865316254
+            ],
+            "point_count": 151,
+            "camera_distance": 5.07117917263214,
+            "observation_count": 1,
+            "centroid_drift": 0.0,
+            "detector_mean": 0.8623046875,
+            "detector_std": 0.0,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.2869502523431867,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 16
+        },
+        {
+            "step": 25,
+            "event": "candidate_accepted",
+            "track_id": "track_00003",
+            "target_category": "chair",
+            "probability_true": 0.5416998863220215,
+            "reason_codes": [
+                "learned_tristate_accept"
+            ],
+            "observation_count": 1,
+            "schema_version": 1,
+            "event_id": 17
+        },
+        {
+            "step": 25,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00003",
+            "target_category": "chair",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 18
+        },
+        {
+            "step": 26,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.8681640625,
+            "bbox_xyxy": [
+                381.0000305175781,
+                232.0,
+                433.0,
+                300.0000305175781
+            ],
+            "track_id": "track_00003",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.8678228855133057,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "mask_area": 0.008678385416666667,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -4.729308479065129,
+                -5.891111273893695,
+                0.5579935992900408
+            ],
+            "extent_xyz": [
+                0.5688860561773996,
+                0.3284465618798924,
+                0.5667312652495282
+            ],
+            "point_count": 1143,
+            "camera_distance": 5.067497457027744,
+            "observation_count": 2,
+            "centroid_drift": 0.3876359156653106,
+            "detector_mean": 0.865234375,
+            "detector_std": 0.0029296875,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.41072768192048015,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 19
+        },
+        {
+            "step": 26,
+            "event": "candidate_accepted",
+            "track_id": "track_00003",
+            "target_category": "chair",
+            "probability_true": 0.8678228855133057,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "observation_count": 2,
+            "schema_version": 1,
+            "event_id": 20
+        },
+        {
+            "step": 26,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00003",
+            "target_category": "chair",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 21
+        },
+        {
+            "step": 27,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.880859375,
+            "bbox_xyxy": [
+                383.0,
+                232.0,
+                436.0000305175781,
+                302.0000305175781
+            ],
+            "track_id": "track_00003",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.8793008923530579,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "mask_area": 0.0061653645833333335,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -4.6981436793301565,
+                -6.197779556364712,
+                0.44207129503445547
+            ],
+            "extent_xyz": [
+                0.39041199933743087,
+                0.22540450325090688,
+                0.6053720333347233
+            ],
+            "point_count": 580,
+            "camera_distance": 5.071767999107496,
+            "observation_count": 3,
+            "centroid_drift": 0.513262106913136,
+            "detector_mean": 0.8704427083333334,
+            "detector_std": 0.0077443862326629686,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.32259767687434004,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 22
+        },
+        {
+            "step": 27,
+            "event": "candidate_accepted",
+            "track_id": "track_00003",
+            "target_category": "chair",
+            "probability_true": 0.8793008923530579,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "observation_count": 3,
+            "schema_version": 1,
+            "event_id": 23
+        },
+        {
+            "step": 27,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00003",
+            "target_category": "chair",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 24
+        },
+        {
+            "step": 28,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.892578125,
+            "bbox_xyxy": [
+                386.0000305175781,
+                232.0,
+                440.0,
+                304.0000305175781
+            ],
+            "track_id": "track_00003",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.872519850730896,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "mask_area": 0.005100911458333334,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -4.733906770119463,
+                -6.465807066849859,
+                0.46783180709125216
+            ],
+            "extent_xyz": [
+                0.39041199933743176,
+                0.22540450325090688,
+                0.43792870496554454
+            ],
+            "point_count": 226,
+            "camera_distance": 5.078632596951746,
+            "observation_count": 4,
+            "centroid_drift": 0.750110783657879,
+            "detector_mean": 0.8759765625,
+            "detector_std": 0.011698387256553651,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.2865347798340779,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 25
+        },
+        {
+            "step": 28,
+            "event": "candidate_accepted",
+            "track_id": "track_00003",
+            "target_category": "chair",
+            "probability_true": 0.872519850730896,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "observation_count": 4,
+            "schema_version": 1,
+            "event_id": 26
+        },
+        {
+            "step": 28,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00003",
+            "target_category": "chair",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 27
+        },
+        {
+            "step": 29,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.85888671875,
+            "bbox_xyxy": [
+                389.0,
+                231.00001525878906,
+                445.0,
+                306.0000305175781
+            ],
+            "track_id": "track_00003",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.8571211695671082,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "mask_area": 0.00623046875,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -4.925834422225161,
+                -6.643672537616064,
+                0.45495155106285384
+            ],
+            "extent_xyz": [
+                0.4350305135474226,
+                0.2511650179081535,
+                0.6053720333347233
+            ],
+            "point_count": 504,
+            "camera_distance": 5.082942741915859,
+            "observation_count": 5,
+            "centroid_drift": 1.0040563782010499,
+            "detector_mean": 0.87255859375,
+            "detector_std": 0.012498474027950122,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.2727272727272727,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 28
+        },
+        {
+            "step": 29,
+            "event": "candidate_accepted",
+            "track_id": "track_00003",
+            "target_category": "chair",
+            "probability_true": 0.8571211695671082,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "observation_count": 5,
+            "schema_version": 1,
+            "event_id": 29
+        },
+        {
+            "step": 29,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00003",
+            "target_category": "chair",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 30
+        },
+        {
+            "step": 30,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.87744140625,
+            "bbox_xyxy": [
+                393.0,
+                231.00001525878906,
+                454.0,
+                312.0000305175781
+            ],
+            "track_id": "track_00003",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.8669540286064148,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "mask_area": 0.008479817708333334,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -5.105817852408651,
+                -6.763577088822045,
+                0.45495155106285384
+            ],
+            "extent_xyz": [
+                0.46347574741124475,
+                0.4507647665078274,
+                0.6826535695051136
+            ],
+            "point_count": 822,
+            "camera_distance": 4.912722898539768,
+            "observation_count": 6,
+            "centroid_drift": 1.20824700647398,
+            "detector_mean": 0.8733723958333334,
+            "detector_std": 0.011553696955677931,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.31362763915547026,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 31
+        },
+        {
+            "step": 30,
+            "event": "candidate_accepted",
+            "track_id": "track_00003",
+            "target_category": "chair",
+            "probability_true": 0.8669540286064148,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "observation_count": 6,
+            "schema_version": 1,
+            "event_id": 32
+        },
+        {
+            "step": 30,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00003",
+            "target_category": "chair",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 33
+        },
+        {
+            "step": 31,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.892578125,
+            "bbox_xyxy": [
+                395.0,
+                231.00001525878906,
+                458.0,
+                313.0000305175781
+            ],
+            "track_id": "track_00003",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.8788601756095886,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "mask_area": 0.006536458333333333,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -5.088912787167448,
+                -6.86650987338727,
+                0.45824149629605965
+            ],
+            "extent_xyz": [
+                0.4279413588549321,
+                0.46830143614682296,
+                0.5824449304587587
+            ],
+            "point_count": 473,
+            "camera_distance": 4.77427484796458,
+            "observation_count": 7,
+            "centroid_drift": 1.280156200821784,
+            "detector_mean": 0.8761160714285714,
+            "detector_std": 0.012632685623763368,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.24601593625498008,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 34
+        },
+        {
+            "step": 31,
+            "event": "candidate_accepted",
+            "track_id": "track_00003",
+            "target_category": "chair",
+            "probability_true": 0.8788601756095886,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "observation_count": 7,
+            "schema_version": 1,
+            "event_id": 35
+        },
+        {
+            "step": 31,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00003",
+            "target_category": "chair",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 36
+        },
+        {
+            "step": 31,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.82421875,
+            "bbox_xyxy": [
+                469.0,
+                231.00001525878906,
+                525.0,
+                314.0
+            ],
+            "track_id": "track_00004",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.6683843731880188,
+            "reason_codes": [
+                "learned_tristate_accept"
+            ],
+            "mask_area": 0.0091796875,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -5.806915507123962,
+                -6.195509162496058,
+                0.6323716122798533
+            ],
+            "extent_xyz": [
+                0.44308071867781607,
+                0.20830207824548097,
+                0.7710620222100217
+            ],
+            "point_count": 1380,
+            "camera_distance": 4.842515687912033,
+            "observation_count": 1,
+            "centroid_drift": 0.0,
+            "detector_mean": 0.82421875,
+            "detector_std": 0.0,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.4716312056737589,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 37
+        },
+        {
+            "step": 31,
+            "event": "candidate_accepted",
+            "track_id": "track_00004",
+            "target_category": "chair",
+            "probability_true": 0.6683843731880188,
+            "reason_codes": [
+                "learned_tristate_accept"
+            ],
+            "observation_count": 1,
+            "schema_version": 1,
+            "event_id": 38
+        },
+        {
+            "step": 31,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00004",
+            "target_category": "chair",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 39
+        },
+        {
+            "step": 32,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.89892578125,
+            "bbox_xyxy": [
+                399.0,
+                229.00001525878906,
+                467.0,
+                318.0
+            ],
+            "track_id": "track_00003",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.8887524008750916,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "mask_area": 0.00630859375,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -5.0847687975141405,
+                -6.9227001586223205,
+                0.47004027739717125
+            ],
+            "extent_xyz": [
+                0.4217845397197575,
+                0.5265320009217698,
+                0.6686140614449356
+            ],
+            "point_count": 533,
+            "camera_distance": 4.530817159108346,
+            "observation_count": 8,
+            "centroid_drift": 1.32405909901334,
+            "detector_mean": 0.87896728515625,
+            "detector_std": 0.014019364852109105,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.22961816305469557,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 40
+        },
+        {
+            "step": 32,
+            "event": "candidate_accepted",
+            "track_id": "track_00003",
+            "target_category": "chair",
+            "probability_true": 0.8887524008750916,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "observation_count": 8,
+            "schema_version": 1,
+            "event_id": 41
+        },
+        {
+            "step": 32,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00003",
+            "target_category": "chair",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 42
+        },
+        {
+            "step": 32,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.818359375,
+            "bbox_xyxy": [
+                539.0,
+                230.00001525878906,
+                593.0,
+                316.0
+            ],
+            "track_id": "track_00004",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.7431085109710693,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "mask_area": 0.009241536458333333,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -6.40547119445715,
+                -5.9620321140921915,
+                0.7291833794642326
+            ],
+            "extent_xyz": [
+                0.643967721051828,
+                0.20019484756633954,
+                0.4633028004973194
+            ],
+            "point_count": 541,
+            "camera_distance": 5.0456632091910985,
+            "observation_count": 2,
+            "centroid_drift": 0.6424799163945021,
+            "detector_mean": 0.8212890625,
+            "detector_std": 0.0029296875,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.003522367030644593,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 43
+        },
+        {
+            "step": 32,
+            "event": "candidate_accepted",
+            "track_id": "track_00004",
+            "target_category": "chair",
+            "probability_true": 0.7431085109710693,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "observation_count": 2,
+            "schema_version": 1,
+            "event_id": 44
+        },
+        {
+            "step": 32,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00004",
+            "target_category": "chair",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 45
+        },
+        {
+            "step": 33,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.85400390625,
+            "bbox_xyxy": [
+                552.0,
+                229.00001525878906,
+                611.0,
+                322.0
+            ],
+            "track_id": "track_00004",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.8430672287940979,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "mask_area": 0.008942057291666666,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -6.395031934170609,
+                -5.982255345342813,
+                0.7403816119457585
+            ],
+            "extent_xyz": [
+                0.39753700820514126,
+                0.1947126409161397,
+                0.41612114379832266
+            ],
+            "point_count": 1078,
+            "camera_distance": 4.781497198862818,
+            "observation_count": 3,
+            "centroid_drift": 0.6255862229081958,
+            "detector_mean": 0.8321940104166666,
+            "detector_std": 0.01560633922573974,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.06443392792136876,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 46
+        },
+        {
+            "step": 33,
+            "event": "candidate_accepted",
+            "track_id": "track_00004",
+            "target_category": "chair",
+            "probability_true": 0.8430672287940979,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "observation_count": 3,
+            "schema_version": 1,
+            "event_id": 47
+        },
+        {
+            "step": 33,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00004",
+            "target_category": "chair",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 48
+        },
+        {
+            "step": 33,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.841796875,
+            "bbox_xyxy": [
+                405.0,
+                229.00001525878906,
+                476.0000305175781,
+                323.0000305175781
+            ],
+            "track_id": "track_00003",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.8676401376724243,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "mask_area": 0.006565755208333334,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -5.081648281281476,
+                -6.932168917999186,
+                0.5631588107266243
+            ],
+            "extent_xyz": [
+                0.41178841863334803,
+                0.5171831964713025,
+                0.5642103525300053
+            ],
+            "point_count": 551,
+            "camera_distance": 4.287326169455756,
+            "observation_count": 9,
+            "centroid_drift": 1.3302115961937664,
+            "detector_mean": 0.8748372395833334,
+            "detector_std": 0.017639805460400424,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.18294496777392166,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 49
+        },
+        {
+            "step": 33,
+            "event": "candidate_accepted",
+            "track_id": "track_00003",
+            "target_category": "chair",
+            "probability_true": 0.8676401376724243,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "observation_count": 9,
+            "schema_version": 1,
+            "event_id": 50
+        },
+        {
+            "step": 33,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00003",
+            "target_category": "chair",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 51
+        },
+        {
+            "step": 34,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.90673828125,
+            "bbox_xyxy": [
+                409.0,
+                229.00001525878906,
+                487.0,
+                329.0
+            ],
+            "track_id": "track_00003",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.8927624225616455,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "mask_area": 0.007975260416666666,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -5.0833337045827225,
+                -6.925405641698914,
+                0.5446815905388155
+            ],
+            "extent_xyz": [
+                0.4365795044258327,
+                0.5238172296975012,
+                0.5876909530414677
+            ],
+            "point_count": 739,
+            "camera_distance": 4.0427293250779694,
+            "observation_count": 10,
+            "centroid_drift": 1.3255106238175824,
+            "detector_mean": 0.87802734375,
+            "detector_std": 0.019277897820051633,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.21142857142857144,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 52
+        },
+        {
+            "step": 34,
+            "event": "candidate_accepted",
+            "track_id": "track_00003",
+            "target_category": "chair",
+            "probability_true": 0.8927624225616455,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "observation_count": 10,
+            "schema_version": 1,
+            "event_id": 53
+        },
+        {
+            "step": 34,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00003",
+            "target_category": "chair",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 54
+        },
+        {
+            "step": 34,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.8330078125,
+            "bbox_xyxy": [
+                497.0,
+                227.00001525878906,
+                568.0,
+                327.0000305175781
+            ],
+            "track_id": "track_00004",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.8058627843856812,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "mask_area": 0.010498046875,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -5.767236282326759,
+                -6.20765010755821,
+                0.6797090697804905
+            ],
+            "extent_xyz": [
+                0.4019867066817895,
+                0.20439700279315787,
+                0.5625205424285135
+            ],
+            "point_count": 1694,
+            "camera_distance": 4.137056362788004,
+            "observation_count": 4,
+            "centroid_drift": 0.041495101247125514,
+            "detector_mean": 0.8323974609375,
+            "detector_std": 0.01352007930320415,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.4765891472868217,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 55
+        },
+        {
+            "step": 34,
+            "event": "candidate_accepted",
+            "track_id": "track_00004",
+            "target_category": "chair",
+            "probability_true": 0.8058627843856812,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "observation_count": 4,
+            "schema_version": 1,
+            "event_id": 56
+        },
+        {
+            "step": 34,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00004",
+            "target_category": "chair",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 57
+        },
+        {
+            "step": 34,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.830078125,
+            "bbox_xyxy": [
+                566.0,
+                229.00001525878906,
+                630.0,
+                327.0000305175781
+            ],
+            "track_id": "track_00005",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.5924690961837769,
+            "reason_codes": [
+                "learned_tristate_accept"
+            ],
+            "mask_area": 0.014567057291666666,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -6.436056586178255,
+                -5.9769342692765814,
+                0.6909863602357045
+            ],
+            "extent_xyz": [
+                0.7419377973128825,
+                0.27890720884302667,
+                0.7155552205960877
+            ],
+            "point_count": 2048,
+            "camera_distance": 4.567428066536731,
+            "observation_count": 1,
+            "centroid_drift": 0.0,
+            "detector_mean": 0.830078125,
+            "detector_std": 0.0,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.08223463687150838,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 58
+        },
+        {
+            "step": 34,
+            "event": "candidate_accepted",
+            "track_id": "track_00005",
+            "target_category": "chair",
+            "probability_true": 0.5924690961837769,
+            "reason_codes": [
+                "learned_tristate_accept"
+            ],
+            "observation_count": 1,
+            "schema_version": 1,
+            "event_id": 59
+        },
+        {
+            "step": 34,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00005",
+            "target_category": "chair",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 60
+        },
+        {
+            "step": 35,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.9248046875,
+            "bbox_xyxy": [
+                415.0,
+                228.00001525878906,
+                502.0,
+                335.0
+            ],
+            "track_id": "track_00003",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.9047178626060486,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "mask_area": 0.00931640625,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -5.087414642520683,
+                -6.888795186974988,
+                0.5346158110257899
+            ],
+            "extent_xyz": [
+                0.6491283442935858,
+                0.5302944633548048,
+                0.5471768288479308
+            ],
+            "point_count": 1031,
+            "camera_distance": 3.7974423853535346,
+            "observation_count": 11,
+            "centroid_drift": 1.297536149490772,
+            "detector_mean": 0.8822798295454546,
+            "detector_std": 0.022774733492230158,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.17679944095038436,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 61
+        },
+        {
+            "step": 35,
+            "event": "candidate_accepted",
+            "track_id": "track_00003",
+            "target_category": "chair",
+            "probability_true": 0.9047178626060486,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "observation_count": 11,
+            "schema_version": 1,
+            "event_id": 62
+        },
+        {
+            "step": 35,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00003",
+            "target_category": "chair",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 63
+        },
+        {
+            "step": 35,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.8310546875,
+            "bbox_xyxy": [
+                586.0,
+                230.00001525878906,
+                640.0,
+                332.0000305175781
+            ],
+            "track_id": "track_00005",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.6243264079093933,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "mask_area": 0.01458984375,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -6.43885953004965,
+                -5.979265206858203,
+                0.6730060177987713
+            ],
+            "extent_xyz": [
+                0.6861209831005768,
+                0.24492020410978377,
+                0.7561417834548723
+            ],
+            "point_count": 2487,
+            "camera_distance": 4.355155670088854,
+            "observation_count": 2,
+            "centroid_drift": 0.0036455129070693446,
+            "detector_mean": 0.83056640625,
+            "detector_std": 0.00048828125,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.08389112003569835,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 64
+        },
+        {
+            "step": 35,
+            "event": "candidate_accepted",
+            "track_id": "track_00005",
+            "target_category": "chair",
+            "probability_true": 0.6243264079093933,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "observation_count": 2,
+            "schema_version": 1,
+            "event_id": 65
+        },
+        {
+            "step": 35,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00005",
+            "target_category": "chair",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 66
+        },
+        {
+            "step": 35,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.806640625,
+            "bbox_xyxy": [
+                507.0,
+                226.00001525878906,
+                585.0,
+                333.0
+            ],
+            "track_id": "track_00004",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.8089951276779175,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "mask_area": 0.012044270833333334,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -5.765654119325603,
+                -6.208010087978813,
+                0.6726954148496795
+            ],
+            "extent_xyz": [
+                0.4110396985839335,
+                0.20392888642949636,
+                0.563952751954358
+            ],
+            "point_count": 2033,
+            "camera_distance": 3.9119926145656443,
+            "observation_count": 5,
+            "centroid_drift": 0.04311351598944339,
+            "detector_mean": 0.82724609375,
+            "detector_std": 0.015886483912236526,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.4859459459459459,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 67
+        },
+        {
+            "step": 35,
+            "event": "candidate_accepted",
+            "track_id": "track_00004",
+            "target_category": "chair",
+            "probability_true": 0.8089951276779175,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "observation_count": 5,
+            "schema_version": 1,
+            "event_id": 68
+        },
+        {
+            "step": 35,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00004",
+            "target_category": "chair",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 69
+        },
+        {
+            "step": 36,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.92578125,
+            "bbox_xyxy": [
+                420.0,
+                227.00001525878906,
+                511.0000305175781,
+                343.0000305175781
+            ],
+            "track_id": "track_00003",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.900932252407074,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "mask_area": 0.010481770833333333,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -5.085138373547918,
+                -6.918078677668973,
+                0.5781160709314771
+            ],
+            "extent_xyz": [
+                0.4544903888233076,
+                0.5328540067662395,
+                0.5578522541920123
+            ],
+            "point_count": 1167,
+            "camera_distance": 3.5578309453389267,
+            "observation_count": 12,
+            "centroid_drift": 1.3204286269907708,
+            "detector_mean": 0.8859049479166666,
+            "detector_std": 0.024900216071958695,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.2080745341614907,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 70
+        },
+        {
+            "step": 36,
+            "event": "candidate_accepted",
+            "track_id": "track_00003",
+            "target_category": "chair",
+            "probability_true": 0.900932252407074,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "observation_count": 12,
+            "schema_version": 1,
+            "event_id": 71
+        },
+        {
+            "step": 36,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00003",
+            "target_category": "chair",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 72
+        },
+        {
+            "step": 36,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.89306640625,
+            "bbox_xyxy": [
+                602.0,
+                227.00001525878906,
+                640.0,
+                333.0
+            ],
+            "track_id": "track_00005",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.8855176568031311,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "mask_area": 0.009664713541666667,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -6.370213181218569,
+                -5.998642101313867,
+                0.6874664813243061
+            ],
+            "extent_xyz": [
+                0.47169800052526956,
+                0.19959989763874564,
+                0.645815582280485
+            ],
+            "point_count": 1915,
+            "camera_distance": 4.148952010061597,
+            "observation_count": 3,
+            "centroid_drift": 0.06932953157525473,
+            "detector_mean": 0.8513997395833334,
+            "detector_std": 0.029465479824278384,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.11721118221623442,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 73
+        },
+        {
+            "step": 36,
+            "event": "candidate_accepted",
+            "track_id": "track_00005",
+            "target_category": "chair",
+            "probability_true": 0.8855176568031311,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "observation_count": 3,
+            "schema_version": 1,
+            "event_id": 74
+        },
+        {
+            "step": 36,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00005",
+            "target_category": "chair",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 75
+        },
+        {
+            "step": 36,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.8681640625,
+            "bbox_xyxy": [
+                518.0,
+                227.00001525878906,
+                606.0,
+                332.0000305175781
+            ],
+            "track_id": "track_00004",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.8909114003181458,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "mask_area": 0.013444010416666667,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -5.76399278790573,
+                -6.208743547564976,
+                0.6700297706670475
+            ],
+            "extent_xyz": [
+                0.41155168984120305,
+                0.2134206991188048,
+                0.6297682904139272
+            ],
+            "point_count": 2406,
+            "camera_distance": 3.6928092801897723,
+            "observation_count": 6,
+            "centroid_drift": 0.04491668702430774,
+            "detector_mean": 0.8340657552083334,
+            "detector_std": 0.021044141416148198,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.47627118644067795,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 76
+        },
+        {
+            "step": 36,
+            "event": "candidate_accepted",
+            "track_id": "track_00004",
+            "target_category": "chair",
+            "probability_true": 0.8909114003181458,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "observation_count": 6,
+            "schema_version": 1,
+            "event_id": 77
+        },
+        {
+            "step": 36,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00004",
+            "target_category": "chair",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 78
+        },
+        {
+            "step": 37,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.921875,
+            "bbox_xyxy": [
+                427.0,
+                226.00001525878906,
+                530.0,
+                350.0
+            ],
+            "track_id": "track_00003",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.8975399136543274,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "mask_area": 0.012692057291666666,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -5.081143673895001,
+                -6.9121379302875035,
+                0.5856511661455515
+            ],
+            "extent_xyz": [
+                0.47374324685791436,
+                0.5394405862932015,
+                0.55771658523929
+            ],
+            "point_count": 1473,
+            "camera_distance": 3.315006414735004,
+            "observation_count": 13,
+            "centroid_drift": 1.313269710160502,
+            "detector_mean": 0.888671875,
+            "detector_std": 0.025772029054685487,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.2541677353167479,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 79
+        },
+        {
+            "step": 37,
+            "event": "candidate_accepted",
+            "track_id": "track_00003",
+            "target_category": "chair",
+            "probability_true": 0.8975399136543274,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "observation_count": 13,
+            "schema_version": 1,
+            "event_id": 80
+        },
+        {
+            "step": 37,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00003",
+            "target_category": "chair",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 81
+        },
+        {
+            "step": 37,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.87890625,
+            "bbox_xyxy": [
+                533.0,
+                225.00001525878906,
+                632.0,
+                346.0
+            ],
+            "track_id": "track_00004",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.8940257430076599,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "mask_area": 0.015026041666666667,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -5.760072905597531,
+                -6.2095326271412,
+                0.6732200104748229
+            ],
+            "extent_xyz": [
+                0.41612463796739085,
+                0.22054009890912418,
+                0.5613321255179953
+            ],
+            "point_count": 2940,
+            "camera_distance": 3.4745825523371177,
+            "observation_count": 7,
+            "centroid_drift": 0.048896695986718294,
+            "detector_mean": 0.8404715401785714,
+            "detector_std": 0.025015899895934904,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.46187175043327555,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 82
+        },
+        {
+            "step": 37,
+            "event": "candidate_accepted",
+            "track_id": "track_00004",
+            "target_category": "chair",
+            "probability_true": 0.8940257430076599,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "observation_count": 7,
+            "schema_version": 1,
+            "event_id": 83
+        },
+        {
+            "step": 37,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00004",
+            "target_category": "chair",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 84
+        },
+        {
+            "step": 38,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.90869140625,
+            "bbox_xyxy": [
+                204.0,
+                227.00001525878906,
+                291.0,
+                336.0000305175781
+            ],
+            "track_id": "track_00003",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.8916913866996765,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "mask_area": 0.011985677083333333,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -5.0857730410882365,
+                -6.889692435227497,
+                0.5484875089456503
+            ],
+            "extent_xyz": [
+                0.5435145032629212,
+                0.530447696248836,
+                0.5633182810296192
+            ],
+            "point_count": 1524,
+            "camera_distance": 3.318492940804177,
+            "observation_count": 14,
+            "centroid_drift": 1.2973388726812227,
+            "detector_mean": 0.8901018415178571,
+            "detector_std": 0.02536409390235003,
+            "distinct_yaw_bins": 2,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.3142313959804454,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 85
+        },
+        {
+            "step": 38,
+            "event": "candidate_accepted",
+            "track_id": "track_00003",
+            "target_category": "chair",
+            "probability_true": 0.8916913866996765,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "observation_count": 14,
+            "schema_version": 1,
+            "event_id": 86
+        },
+        {
+            "step": 38,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00003",
+            "target_category": "chair",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 87
+        },
+        {
+            "step": 38,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.86669921875,
+            "bbox_xyxy": [
+                298.0,
+                228.00001525878906,
+                369.0,
+                328.0000305175781
+            ],
+            "track_id": "track_00004",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.7994513511657715,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "mask_area": 0.009990234375,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -5.762928365838835,
+                -6.211958027861062,
+                0.6533668017368764
+            ],
+            "extent_xyz": [
+                0.4210809247206013,
+                0.20279210513078993,
+                0.694966640316673
+            ],
+            "point_count": 1590,
+            "camera_distance": 3.4794621371543553,
+            "observation_count": 8,
+            "centroid_drift": 0.046962046060981734,
+            "detector_mean": 0.84375,
+            "detector_std": 0.02495614019150511,
+            "distinct_yaw_bins": 2,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.5268817204301075,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 88
+        },
+        {
+            "step": 38,
+            "event": "candidate_accepted",
+            "track_id": "track_00004",
+            "target_category": "chair",
+            "probability_true": 0.7994513511657715,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "observation_count": 8,
+            "schema_version": 1,
+            "event_id": 89
+        },
+        {
+            "step": 38,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00004",
+            "target_category": "chair",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 90
+        },
+        {
+            "step": 39,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.91796875,
+            "bbox_xyxy": [
+                195.0,
+                225.00001525878906,
+                294.0,
+                356.0000305175781
+            ],
+            "track_id": "track_00003",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.8919098973274231,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "mask_area": 0.013274739583333334,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -5.086051426017286,
+                -6.895799470443283,
+                0.5466727896840199
+            ],
+            "extent_xyz": [
+                0.45330126562598405,
+                0.5298670326146464,
+                0.5858651220629914
+            ],
+            "point_count": 1772,
+            "camera_distance": 3.070624683794328,
+            "observation_count": 15,
+            "centroid_drift": 1.3025238618473773,
+            "detector_mean": 0.8919596354166667,
+            "detector_std": 0.02547091838236506,
+            "distinct_yaw_bins": 2,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.2949975478175576,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 91
+        },
+        {
+            "step": 39,
+            "event": "candidate_accepted",
+            "track_id": "track_00003",
+            "target_category": "chair",
+            "probability_true": 0.8919098973274231,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "observation_count": 15,
+            "schema_version": 1,
+            "event_id": 92
+        },
+        {
+            "step": 39,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00003",
+            "target_category": "chair",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 93
+        },
+        {
+            "step": 39,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.869140625,
+            "bbox_xyxy": [
+                297.0,
+                227.00001525878906,
+                373.0,
+                333.0
+            ],
+            "track_id": "track_00004",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.8004705309867859,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "mask_area": 0.012158203125,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -5.769500315255673,
+                -6.210087208265256,
+                0.6387962771227598
+            ],
+            "extent_xyz": [
+                0.43629538294141046,
+                0.20339782167915388,
+                0.7291305847752069
+            ],
+            "point_count": 2091,
+            "camera_distance": 3.2282817635191736,
+            "observation_count": 9,
+            "centroid_drift": 0.0401549000869104,
+            "detector_mean": 0.8465711805555556,
+            "detector_std": 0.024845128667209313,
+            "distinct_yaw_bins": 2,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.522623828647925,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 94
+        },
+        {
+            "step": 39,
+            "event": "candidate_accepted",
+            "track_id": "track_00004",
+            "target_category": "chair",
+            "probability_true": 0.8004705309867859,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "observation_count": 9,
+            "schema_version": 1,
+            "event_id": 95
+        },
+        {
+            "step": 39,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00004",
+            "target_category": "chair",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 96
+        },
+        {
+            "step": 40,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.89990234375,
+            "bbox_xyxy": [
+                186.0,
+                225.00001525878906,
+                292.0,
+                362.0000305175781
+            ],
+            "track_id": "track_00003",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.8872582316398621,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "mask_area": 0.0154296875,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -5.087172947872035,
+                -6.892665170855533,
+                0.552611426852869
+            ],
+            "extent_xyz": [
+                0.46833847050624033,
+                0.5346406007587907,
+                0.593844534862994
+            ],
+            "point_count": 2088,
+            "camera_distance": 2.827066837350037,
+            "observation_count": 16,
+            "centroid_drift": 1.3005802071249457,
+            "detector_mean": 0.8924560546875,
+            "detector_std": 0.0247369396738027,
+            "distinct_yaw_bins": 2,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.30063291139240506,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 97
+        },
+        {
+            "step": 40,
+            "event": "candidate_accepted",
+            "track_id": "track_00003",
+            "target_category": "chair",
+            "probability_true": 0.8872582316398621,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "observation_count": 16,
+            "schema_version": 1,
+            "event_id": 98
+        },
+        {
+            "step": 40,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00003",
+            "target_category": "chair",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 99
+        },
+        {
+            "step": 40,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.86279296875,
+            "bbox_xyxy": [
+                283.0,
+                228.00001525878906,
+                376.0000305175781,
+                342.0000305175781
+            ],
+            "track_id": "track_00004",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.7590653300285339,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "mask_area": 0.012923177083333333,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -5.7536402862906,
+                -6.2144549937323355,
+                0.6622543397411549
+            ],
+            "extent_xyz": [
+                0.41308386864441715,
+                0.20424923204349277,
+                0.5754225293194719
+            ],
+            "point_count": 2190,
+            "camera_distance": 2.9800861885648837,
+            "observation_count": 10,
+            "centroid_drift": 0.056543732420817845,
+            "detector_mean": 0.848193359375,
+            "detector_std": 0.02406731297302329,
+            "distinct_yaw_bins": 2,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.5209068010075567,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 100
+        },
+        {
+            "step": 40,
+            "event": "candidate_accepted",
+            "track_id": "track_00004",
+            "target_category": "chair",
+            "probability_true": 0.7590653300285339,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "observation_count": 10,
+            "schema_version": 1,
+            "event_id": 101
+        },
+        {
+            "step": 40,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00004",
+            "target_category": "chair",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 102
+        },
+        {
+            "step": 40,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.82666015625,
+            "bbox_xyxy": [
+                370.0,
+                228.00001525878906,
+                428.0,
+                334.0000305175781
+            ],
+            "track_id": "track_00005",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.8676782250404358,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "mask_area": 0.012985026041666667,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -6.40455764511281,
+                -5.996271870029338,
+                0.6045696698776559
+            ],
+            "extent_xyz": [
+                0.61878911365989,
+                0.34368347451722503,
+                0.7578873978119802
+            ],
+            "point_count": 2080,
+            "camera_distance": 3.4657711424508526,
+            "observation_count": 4,
+            "centroid_drift": 0.03696114298986683,
+            "detector_mean": 0.84521484375,
+            "detector_std": 0.02767525402527987,
+            "distinct_yaw_bins": 2,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.40787164702933065,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 103
+        },
+        {
+            "step": 40,
+            "event": "candidate_accepted",
+            "track_id": "track_00005",
+            "target_category": "chair",
+            "probability_true": 0.8676782250404358,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "observation_count": 4,
+            "schema_version": 1,
+            "event_id": 104
+        },
+        {
+            "step": 40,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00005",
+            "target_category": "chair",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 105
+        },
+        {
+            "step": 41,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.9130859375,
+            "bbox_xyxy": [
+                174.0,
+                223.00001525878906,
+                291.0,
+                379.0000305175781
+            ],
+            "track_id": "track_00003",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.8929142355918884,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "mask_area": 0.019287109375,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -5.09346483867641,
+                -6.874737133822945,
+                0.4896186385068171
+            ],
+            "extent_xyz": [
+                0.500417727652164,
+                0.5356862782463203,
+                0.7965139925006658
+            ],
+            "point_count": 2773,
+            "camera_distance": 2.583674576886023,
+            "observation_count": 17,
+            "centroid_drift": 1.2895002296330782,
+            "detector_mean": 0.8936695772058824,
+            "detector_std": 0.02448434816766032,
+            "distinct_yaw_bins": 2,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.3171308016877637,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 106
+        },
+        {
+            "step": 41,
+            "event": "candidate_accepted",
+            "track_id": "track_00003",
+            "target_category": "chair",
+            "probability_true": 0.8929142355918884,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "observation_count": 17,
+            "schema_version": 1,
+            "event_id": 107
+        },
+        {
+            "step": 41,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00003",
+            "target_category": "chair",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 108
+        },
+        {
+            "step": 41,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.82666015625,
+            "bbox_xyxy": [
+                295.0,
+                226.00001525878906,
+                383.0,
+                350.0
+            ],
+            "track_id": "track_00004",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.7173557281494141,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "mask_area": 0.013430989583333334,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -5.747752835785436,
+                -6.215079080193355,
+                0.6660743431027999
+            ],
+            "extent_xyz": [
+                0.41408512920065466,
+                0.20746216318216515,
+                0.5503598548225086
+            ],
+            "point_count": 2561,
+            "camera_distance": 2.7270110347818615,
+            "observation_count": 11,
+            "centroid_drift": 0.06231535411589607,
+            "detector_mean": 0.8462357954545454,
+            "detector_std": 0.02376759014194012,
+            "distinct_yaw_bins": 2,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.4726126999515269,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 109
+        },
+        {
+            "step": 41,
+            "event": "candidate_accepted",
+            "track_id": "track_00004",
+            "target_category": "chair",
+            "probability_true": 0.7173557281494141,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "observation_count": 11,
+            "schema_version": 1,
+            "event_id": 110
+        },
+        {
+            "step": 41,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00004",
+            "target_category": "chair",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 111
+        },
+        {
+            "step": 41,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.8046875,
+            "bbox_xyxy": [
+                241.0,
+                228.00001525878906,
+                285.0,
+                254.00001525878906
+            ],
+            "track_id": "track_00006",
+            "track_state": "provisional",
+            "verdict": "defer",
+            "probability_true": 0.2717808783054352,
+            "reason_codes": [
+                "learned_tristate_defer",
+                "defer_prob=0.630"
+            ],
+            "mask_area": 0.0029850260416666666,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -6.094200862388481,
+                -7.295300042441088,
+                0.88
+            ],
+            "extent_xyz": [
+                0.33611206751009615,
+                0.10216861431693669,
+                0.12350291992100504
+            ],
+            "point_count": 243,
+            "camera_distance": 3.667348071061102,
+            "observation_count": 1,
+            "centroid_drift": 0.0,
+            "detector_mean": 0.8046875,
+            "detector_std": 0.0,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": false,
+            "candidate_revoked": false,
+            "gt_semantic_match": false,
+            "gt_semantic_overlap": 0.0,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 112
+        },
+        {
+            "step": 41,
+            "event": "candidate_deferred",
+            "track_id": "track_00006",
+            "target_category": "chair",
+            "probability_true": 0.2717808783054352,
+            "reason_codes": [
+                "learned_tristate_defer",
+                "defer_prob=0.630"
+            ],
+            "observation_count": 1,
+            "schema_version": 1,
+            "event_id": 113
+        },
+        {
+            "step": 42,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.9091796875,
+            "bbox_xyxy": [
+                398.0,
+                223.00001525878906,
+                518.0,
+                377.0000305175781
+            ],
+            "track_id": "track_00003",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.8875449299812317,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "mask_area": 0.018411458333333332,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -5.090413154744328,
+                -6.865712590776237,
+                0.49225934059476817
+            ],
+            "extent_xyz": [
+                0.4693477540169022,
+                0.5362872307363933,
+                0.7518814423837725
+            ],
+            "point_count": 2509,
+            "camera_distance": 2.5820928761698503,
+            "observation_count": 18,
+            "centroid_drift": 1.2803758956401996,
+            "detector_mean": 0.89453125,
+            "detector_std": 0.024058280013311284,
+            "distinct_yaw_bins": 2,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.2505304101838755,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 114
+        },
+        {
+            "step": 42,
+            "event": "candidate_accepted",
+            "track_id": "track_00003",
+            "target_category": "chair",
+            "probability_true": 0.8875449299812317,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "observation_count": 18,
+            "schema_version": 1,
+            "event_id": 115
+        },
+        {
+            "step": 42,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00003",
+            "target_category": "chair",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 116
+        },
+        {
+            "step": 42,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.88427734375,
+            "bbox_xyxy": [
+                526.0,
+                221.00001525878906,
+                640.0,
+                379.0000305175781
+            ],
+            "track_id": "track_00004",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.8941638469696045,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "mask_area": 0.023447265625,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -5.757087116386744,
+                -6.209538987988484,
+                0.676079474334631
+            ],
+            "extent_xyz": [
+                0.4209409483806752,
+                0.22651062610053962,
+                0.5772890496214632
+            ],
+            "point_count": 5000,
+            "camera_distance": 2.7252781306765694,
+            "observation_count": 12,
+            "centroid_drift": 0.051765862562202516,
+            "detector_mean": 0.8494059244791666,
+            "detector_std": 0.02506731692368603,
+            "distinct_yaw_bins": 2,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.4521727058170207,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 117
+        },
+        {
+            "step": 42,
+            "event": "candidate_accepted",
+            "track_id": "track_00004",
+            "target_category": "chair",
+            "probability_true": 0.8941638469696045,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "observation_count": 12,
+            "schema_version": 1,
+            "event_id": 118
+        },
+        {
+            "step": 42,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00004",
+            "target_category": "chair",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 119
+        },
+        {
+            "step": 43,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.93408203125,
+            "bbox_xyxy": [
+                406.0000305175781,
+                221.00001525878906,
+                543.0,
+                393.0
+            ],
+            "track_id": "track_00003",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.9009162783622742,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "mask_area": 0.023307291666666667,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -5.087984379015719,
+                -6.852528004505921,
+                0.5000097379133882
+            ],
+            "extent_xyz": [
+                0.49727719572910534,
+                0.5432185958756959,
+                0.7529022340216921
+            ],
+            "point_count": 3435,
+            "camera_distance": 2.3413589262566417,
+            "observation_count": 19,
+            "centroid_drift": 1.2682397292520304,
+            "detector_mean": 0.8966128700657895,
+            "detector_std": 0.02502666963481976,
+            "distinct_yaw_bins": 2,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.26424581005586595,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 120
+        },
+        {
+            "step": 43,
+            "event": "candidate_accepted",
+            "track_id": "track_00003",
+            "target_category": "chair",
+            "probability_true": 0.9009162783622742,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "observation_count": 19,
+            "schema_version": 1,
+            "event_id": 121
+        },
+        {
+            "step": 43,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00003",
+            "target_category": "chair",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 122
+        },
+        {
+            "step": 43,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.87353515625,
+            "bbox_xyxy": [
+                550.0,
+                220.0,
+                640.0,
+                396.0000305175781
+            ],
+            "track_id": "track_00004",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.8242861032485962,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "mask_area": 0.020130208333333333,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -5.697516562517664,
+                -6.2162273998295765,
+                0.6737729605702163
+            ],
+            "extent_xyz": [
+                0.3796596123730893,
+                0.2007811306272762,
+                0.5759123372620009
+            ],
+            "point_count": 3242,
+            "camera_distance": 2.5182552599581114,
+            "observation_count": 13,
+            "centroid_drift": 0.11134349751637945,
+            "detector_mean": 0.8512620192307693,
+            "detector_std": 0.024927399534881198,
+            "distinct_yaw_bins": 2,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.4988680465717982,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 123
+        },
+        {
+            "step": 43,
+            "event": "candidate_accepted",
+            "track_id": "track_00004",
+            "target_category": "chair",
+            "probability_true": 0.8242861032485962,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "observation_count": 13,
+            "schema_version": 1,
+            "event_id": 124
+        },
+        {
+            "step": 43,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00004",
+            "target_category": "chair",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 125
+        },
+        {
+            "step": 44,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.9287109375,
+            "bbox_xyxy": [
+                182.0,
+                221.00001525878906,
+                306.0,
+                392.0000305175781
+            ],
+            "track_id": "track_00003",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.8890873193740845,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "mask_area": 0.021481119791666666,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -5.081914477680822,
+                -6.8720294426505815,
+                0.549967269396856
+            ],
+            "extent_xyz": [
+                0.5096514753933068,
+                0.5363145379082672,
+                0.7486890759830511
+            ],
+            "point_count": 3179,
+            "camera_distance": 2.3426127712142826,
+            "observation_count": 20,
+            "centroid_drift": 1.2806357985226193,
+            "detector_mean": 0.8982177734375,
+            "detector_std": 0.02537628942887272,
+            "distinct_yaw_bins": 2,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.3364146082739809,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 126
+        },
+        {
+            "step": 44,
+            "event": "candidate_accepted",
+            "track_id": "track_00003",
+            "target_category": "chair",
+            "probability_true": 0.8890873193740845,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "observation_count": 20,
+            "schema_version": 1,
+            "event_id": 127
+        },
+        {
+            "step": 44,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00003",
+            "target_category": "chair",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 128
+        },
+        {
+            "step": 44,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.9052734375,
+            "bbox_xyxy": [
+                310.0,
+                225.00001525878906,
+                406.0000305175781,
+                357.0000305175781
+            ],
+            "track_id": "track_00004",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.8348616361618042,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "mask_area": 0.015843098958333333,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -5.749055578141225,
+                -6.213761014412831,
+                0.6604380371274335
+            ],
+            "extent_xyz": [
+                0.4187327193650674,
+                0.2143282708351908,
+                0.5782458579891062
+            ],
+            "point_count": 3049,
+            "camera_distance": 2.5195086759487313,
+            "observation_count": 14,
+            "centroid_drift": 0.06067043332859289,
+            "detector_mean": 0.8551199776785714,
+            "detector_std": 0.027757544295579712,
+            "distinct_yaw_bins": 2,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.4738031641668379,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 129
+        },
+        {
+            "step": 44,
+            "event": "candidate_accepted",
+            "track_id": "track_00004",
+            "target_category": "chair",
+            "probability_true": 0.8348616361618042,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "observation_count": 14,
+            "schema_version": 1,
+            "event_id": 130
+        },
+        {
+            "step": 44,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00004",
+            "target_category": "chair",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 131
+        },
+        {
+            "step": 44,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.8564453125,
+            "bbox_xyxy": [
+                396.0000305175781,
+                226.00001525878906,
+                460.0,
+                352.0
+            ],
+            "track_id": "track_00005",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.878210723400116,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "mask_area": 0.014423828125,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -6.367429699396645,
+                -6.008405484214936,
+                0.5728667907461731
+            ],
+            "extent_xyz": [
+                0.4775260633606013,
+                0.2882365443854251,
+                0.8478847228438535
+            ],
+            "point_count": 2474,
+            "camera_distance": 3.0244479809565674,
+            "observation_count": 5,
+            "centroid_drift": 0.07549892025076949,
+            "detector_mean": 0.8474609375,
+            "detector_std": 0.025157811844955275,
+            "distinct_yaw_bins": 2,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.4222523132475739,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 132
+        },
+        {
+            "step": 44,
+            "event": "candidate_accepted",
+            "track_id": "track_00005",
+            "target_category": "chair",
+            "probability_true": 0.878210723400116,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "observation_count": 5,
+            "schema_version": 1,
+            "event_id": 133
+        },
+        {
+            "step": 44,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00005",
+            "target_category": "chair",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 134
+        },
+        {
+            "step": 45,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.9287109375,
+            "bbox_xyxy": [
+                167.0,
+                218.0,
+                302.0,
+                408.0
+            ],
+            "track_id": "track_00003",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.8968908190727234,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "mask_area": 0.031481119791666665,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -5.089658922482107,
+                -6.829784175339196,
+                0.4874922838620898
+            ],
+            "extent_xyz": [
+                0.4968642458066661,
+                0.5437788875367531,
+                0.816309204672954
+            ],
+            "point_count": 4871,
+            "camera_distance": 2.0998128796346593,
+            "observation_count": 21,
+            "centroid_drift": 1.2508349243743808,
+            "detector_mean": 0.8996698288690477,
+            "detector_std": 0.02560196848235257,
+            "distinct_yaw_bins": 2,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.3812428911177748,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 135
+        },
+        {
+            "step": 45,
+            "event": "candidate_accepted",
+            "track_id": "track_00003",
+            "target_category": "chair",
+            "probability_true": 0.8968908190727234,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "observation_count": 21,
+            "schema_version": 1,
+            "event_id": 136
+        },
+        {
+            "step": 45,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00003",
+            "target_category": "chair",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 137
+        },
+        {
+            "step": 45,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.904296875,
+            "bbox_xyxy": [
+                307.0,
+                221.00001525878906,
+                415.0,
+                384.0000305175781
+            ],
+            "track_id": "track_00004",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.8627485036849976,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "mask_area": 0.02263671875,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -5.717753789184933,
+                -6.226796074584071,
+                0.6171456628142
+            ],
+            "extent_xyz": [
+                0.41819831387037354,
+                0.5067958120404406,
+                0.7359230288975193
+            ],
+            "point_count": 4476,
+            "camera_distance": 2.2709162531491933,
+            "observation_count": 15,
+            "centroid_drift": 0.09449170764592074,
+            "detector_mean": 0.8583984375,
+            "detector_std": 0.029488845871669833,
+            "distinct_yaw_bins": 2,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.42205924647684784,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 138
+        },
+        {
+            "step": 45,
+            "event": "candidate_accepted",
+            "track_id": "track_00004",
+            "target_category": "chair",
+            "probability_true": 0.8627485036849976,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "observation_count": 15,
+            "schema_version": 1,
+            "event_id": 139
+        },
+        {
+            "step": 45,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00004",
+            "target_category": "chair",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 140
+        },
+        {
+            "step": 46,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.9375,
+            "bbox_xyxy": [
+                150.0,
+                216.00001525878906,
+                301.0,
+                432.0000305175781
+            ],
+            "track_id": "track_00003",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.9015941023826599,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "mask_area": 0.0344140625,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -5.084741795671216,
+                -6.816267321294362,
+                0.4936323402453906
+            ],
+            "extent_xyz": [
+                0.47359683635174754,
+                0.5406730344506894,
+                0.8181673592500307
+            ],
+            "point_count": 4985,
+            "camera_distance": 1.8601074808798408,
+            "observation_count": 22,
+            "centroid_drift": 1.2370425732210895,
+            "detector_mean": 0.9013893821022727,
+            "detector_std": 0.026225202528305687,
+            "distinct_yaw_bins": 2,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.36691259931895576,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 141
+        },
+        {
+            "step": 46,
+            "event": "candidate_accepted",
+            "track_id": "track_00003",
+            "target_category": "chair",
+            "probability_true": 0.9015941023826599,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "observation_count": 22,
+            "schema_version": 1,
+            "event_id": 142
+        },
+        {
+            "step": 46,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00003",
+            "target_category": "chair",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 143
+        },
+        {
+            "step": 46,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.890625,
+            "bbox_xyxy": [
+                410.0,
+                223.00001525878906,
+                485.0,
+                366.0000305175781
+            ],
+            "track_id": "track_00005",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.9274420142173767,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "mask_area": 0.020966796875,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -6.3609798076806054,
+                -6.019100573748775,
+                0.5701836289652724
+            ],
+            "extent_xyz": [
+                1.059168548155336,
+                0.34218095640845103,
+                0.9062748559070463
+            ],
+            "point_count": 4078,
+            "camera_distance": 2.5373563358449576,
+            "observation_count": 6,
+            "centroid_drift": 0.08610760653058962,
+            "detector_mean": 0.8546549479166666,
+            "detector_std": 0.028039231623994604,
+            "distinct_yaw_bins": 2,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.4064586244371992,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 144
+        },
+        {
+            "step": 46,
+            "event": "candidate_accepted",
+            "track_id": "track_00005",
+            "target_category": "chair",
+            "probability_true": 0.9274420142173767,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "observation_count": 6,
+            "schema_version": 1,
+            "event_id": 145
+        },
+        {
+            "step": 46,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00005",
+            "target_category": "chair",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 146
+        },
+        {
+            "step": 46,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.86474609375,
+            "bbox_xyxy": [
+                304.0,
+                219.0,
+                426.0000305175781,
+                393.0
+            ],
+            "track_id": "track_00004",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.6700278520584106,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "mask_area": 0.020572916666666666,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -5.713315397610446,
+                -6.202968623373556,
+                0.7143407188197523
+            ],
+            "extent_xyz": [
+                0.42151783234370743,
+                0.23751591994742416,
+                0.7379993071150244
+            ],
+            "point_count": 2821,
+            "camera_distance": 2.023075145810452,
+            "observation_count": 16,
+            "centroid_drift": 0.0938968799136865,
+            "detector_mean": 0.858795166015625,
+            "detector_std": 0.02859376560794425,
+            "distinct_yaw_bins": 2,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.4210443037974684,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 147
+        },
+        {
+            "step": 46,
+            "event": "candidate_accepted",
+            "track_id": "track_00004",
+            "target_category": "chair",
+            "probability_true": 0.6700278520584106,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "observation_count": 16,
+            "schema_version": 1,
+            "event_id": 148
+        },
+        {
+            "step": 46,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00004",
+            "target_category": "chair",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 149
+        },
+        {
+            "step": 47,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.93017578125,
+            "bbox_xyxy": [
+                127.0,
+                211.00001525878906,
+                296.0,
+                461.0000305175781
+            ],
+            "track_id": "track_00003",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.8984879851341248,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "mask_area": 0.05273111979166667,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -5.127132516852816,
+                -6.800736770909548,
+                0.4472460704581451
+            ],
+            "extent_xyz": [
+                0.9052856728194545,
+                0.6463471512721224,
+                0.9748276115299442
+            ],
+            "point_count": 4870,
+            "camera_distance": 1.6238079702581587,
+            "observation_count": 23,
+            "centroid_drift": 1.2505739202112782,
+            "detector_mean": 0.9026409646739131,
+            "detector_std": 0.026311987405919408,
+            "distinct_yaw_bins": 2,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.4258904870671029,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 150
+        },
+        {
+            "step": 47,
+            "event": "candidate_accepted",
+            "track_id": "track_00003",
+            "target_category": "chair",
+            "probability_true": 0.8984879851341248,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "observation_count": 23,
+            "schema_version": 1,
+            "event_id": 151
+        },
+        {
+            "step": 47,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00003",
+            "target_category": "chair",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 152
+        },
+        {
+            "step": 47,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.88427734375,
+            "bbox_xyxy": [
+                420.0,
+                222.00001525878906,
+                500.0,
+                379.0000305175781
+            ],
+            "track_id": "track_00005",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.929701566696167,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "mask_area": 0.025244140625,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -6.368203823036947,
+                -6.015067736020693,
+                0.5640734330178254
+            ],
+            "extent_xyz": [
+                0.930578925849681,
+                0.328311971514994,
+                0.9205059385150098
+            ],
+            "point_count": 4991,
+            "camera_distance": 2.297976920196685,
+            "observation_count": 7,
+            "centroid_drift": 0.07783417470388336,
+            "detector_mean": 0.85888671875,
+            "detector_std": 0.02795231195291071,
+            "distinct_yaw_bins": 2,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.39316569954867825,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 153
+        },
+        {
+            "step": 47,
+            "event": "candidate_accepted",
+            "track_id": "track_00005",
+            "target_category": "chair",
+            "probability_true": 0.929701566696167,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "observation_count": 7,
+            "schema_version": 1,
+            "event_id": 154
+        },
+        {
+            "step": 47,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00005",
+            "target_category": "chair",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 155
+        },
+        {
+            "step": 47,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.87744140625,
+            "bbox_xyxy": [
+                303.0,
+                216.00001525878906,
+                437.0,
+                424.0000305175781
+            ],
+            "track_id": "track_00004",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.8659613132476807,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "mask_area": 0.03389973958333333,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -5.707918262558359,
+                -6.2288676047960205,
+                0.608411337156408
+            ],
+            "extent_xyz": [
+                0.4223644664535966,
+                0.48620191683878566,
+                0.7638802736955301
+            ],
+            "point_count": 5000,
+            "camera_distance": 1.7751690895764698,
+            "observation_count": 17,
+            "centroid_drift": 0.1044664544447727,
+            "detector_mean": 0.8598920036764706,
+            "detector_std": 0.028084835014678063,
+            "distinct_yaw_bins": 2,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.43633570193969656,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 156
+        },
+        {
+            "step": 47,
+            "event": "candidate_accepted",
+            "track_id": "track_00004",
+            "target_category": "chair",
+            "probability_true": 0.8659613132476807,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "observation_count": 17,
+            "schema_version": 1,
+            "event_id": 157
+        },
+        {
+            "step": 47,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00004",
+            "target_category": "chair",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 158
+        },
+        {
+            "step": 48,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.9384765625,
+            "bbox_xyxy": [
+                96.0,
+                206.0,
+                296.0,
+                479.0
+            ],
+            "track_id": "track_00003",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.8986366987228394,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "mask_area": 0.05499348958333333,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -5.0891293362295915,
+                -6.790079229160664,
+                0.4871328168740719
+            ],
+            "extent_xyz": [
+                0.5133811104774777,
+                0.548277484358608,
+                0.859323258792828
+            ],
+            "point_count": 4941,
+            "camera_distance": 1.3904144247321464,
+            "observation_count": 24,
+            "centroid_drift": 1.2187734574626707,
+            "detector_mean": 0.9041341145833334,
+            "detector_std": 0.02673485382778913,
+            "distinct_yaw_bins": 2,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.3077423937492601,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 159
+        },
+        {
+            "step": 48,
+            "event": "candidate_accepted",
+            "track_id": "track_00003",
+            "target_category": "chair",
+            "probability_true": 0.8986366987228394,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "observation_count": 24,
+            "schema_version": 1,
+            "event_id": 160
+        },
+        {
+            "step": 48,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00003",
+            "target_category": "chair",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 161
+        },
+        {
+            "step": 48,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.90625,
+            "bbox_xyxy": [
+                276.0,
+                212.00001525878906,
+                454.0,
+                438.0
+            ],
+            "track_id": "track_00004",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.8938143849372864,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "mask_area": 0.052760416666666664,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -5.695770804284984,
+                -6.245576793150352,
+                0.5543589451632283
+            ],
+            "extent_xyz": [
+                0.5437481248117777,
+                0.7335291541478588,
+                0.7887264257153317
+            ],
+            "point_count": 4985,
+            "camera_distance": 1.5282876003778365,
+            "observation_count": 18,
+            "centroid_drift": 0.12190124120984033,
+            "detector_mean": 0.8624674479166666,
+            "detector_std": 0.029286474571741376,
+            "distinct_yaw_bins": 2,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.42226061204343535,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 162
+        },
+        {
+            "step": 48,
+            "event": "candidate_accepted",
+            "track_id": "track_00004",
+            "target_category": "chair",
+            "probability_true": 0.8938143849372864,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "observation_count": 18,
+            "schema_version": 1,
+            "event_id": 163
+        },
+        {
+            "step": 48,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00004",
+            "target_category": "chair",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 164
+        },
+        {
+            "step": 48,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.89208984375,
+            "bbox_xyxy": [
+                435.0,
+                220.0,
+                520.0,
+                405.0000305175781
+            ],
+            "track_id": "track_00005",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.9247349500656128,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "mask_area": 0.031220703125,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -6.339687046074127,
+                -6.032231151210754,
+                0.49290169818521645
+            ],
+            "extent_xyz": [
+                0.9443630054687056,
+                0.420068968320523,
+                0.9636609908141742
+            ],
+            "point_count": 4964,
+            "camera_distance": 2.0673496394503457,
+            "observation_count": 8,
+            "centroid_drift": 0.11110730584224815,
+            "detector_mean": 0.863037109375,
+            "detector_std": 0.028359221991344292,
+            "distinct_yaw_bins": 2,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.43301011364821185,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 165
+        },
+        {
+            "step": 48,
+            "event": "candidate_accepted",
+            "track_id": "track_00005",
+            "target_category": "chair",
+            "probability_true": 0.9247349500656128,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "observation_count": 8,
+            "schema_version": 1,
+            "event_id": 166
+        },
+        {
+            "step": 48,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00005",
+            "target_category": "chair",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 167
+        },
+        {
+            "step": 48,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.8720703125,
+            "bbox_xyxy": [
+                223.00001525878906,
+                223.00001525878906,
+                291.0,
+                260.0
+            ],
+            "track_id": "track_00006",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.733290433883667,
+            "reason_codes": [
+                "learned_tristate_accept"
+            ],
+            "mask_area": 0.00666015625,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -6.0907656155759184,
+                -7.293783827338319,
+                0.88
+            ],
+            "extent_xyz": [
+                0.3762123786088676,
+                0.13191265668332974,
+                0.165798527722547
+            ],
+            "point_count": 826,
+            "camera_distance": 2.4310371194459983,
+            "observation_count": 2,
+            "centroid_drift": 0.003754973888203278,
+            "detector_mean": 0.83837890625,
+            "detector_std": 0.03369140625,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": false,
+            "gt_semantic_overlap": 0.0,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 168
+        },
+        {
+            "step": 48,
+            "event": "candidate_accepted",
+            "track_id": "track_00006",
+            "target_category": "chair",
+            "probability_true": 0.733290433883667,
+            "reason_codes": [
+                "learned_tristate_accept"
+            ],
+            "observation_count": 2,
+            "schema_version": 1,
+            "event_id": 169
+        },
+        {
+            "step": 48,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00006",
+            "target_category": "chair",
+            "num_clouds": 2,
+            "schema_version": 1,
+            "event_id": 170
+        },
+        {
+            "step": 49,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.9306640625,
+            "bbox_xyxy": [
+                333.0,
+                208.00001525878906,
+                526.0,
+                479.0
+            ],
+            "track_id": "track_00003",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.8839068412780762,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "mask_area": 0.06600911458333333,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -5.150144749563847,
+                -6.774084701137905,
+                0.4536499005248765
+            ],
+            "extent_xyz": [
+                0.704236124016238,
+                0.6373083103805595,
+                0.9572509320565079
+            ],
+            "point_count": 4988,
+            "camera_distance": 1.3911059696085972,
+            "observation_count": 25,
+            "centroid_drift": 1.2445536065995115,
+            "detector_mean": 0.9051953125,
+            "detector_std": 0.026705611718618714,
+            "distinct_yaw_bins": 2,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.3830752539698195,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 171
+        },
+        {
+            "step": 49,
+            "event": "candidate_accepted",
+            "track_id": "track_00003",
+            "target_category": "chair",
+            "probability_true": 0.8839068412780762,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "observation_count": 25,
+            "schema_version": 1,
+            "event_id": 172
+        },
+        {
+            "step": 49,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00003",
+            "target_category": "chair",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 173
+        },
+        {
+            "step": 49,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.91748046875,
+            "bbox_xyxy": [
+                505.0,
+                206.0,
+                640.0,
+                478.0000305175781
+            ],
+            "track_id": "track_00004",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.8555804491043091,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "mask_area": 0.05058268229166667,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -5.615526949651883,
+                -6.305729465740164,
+                0.4730954985136776
+            ],
+            "extent_xyz": [
+                0.6087336943027744,
+                0.6148829939673943,
+                0.8159964465716176
+            ],
+            "point_count": 4926,
+            "camera_distance": 1.5316380694666207,
+            "observation_count": 19,
+            "centroid_drift": 0.22085763554485963,
+            "detector_mean": 0.8653628700657895,
+            "detector_std": 0.031039620871718437,
+            "distinct_yaw_bins": 2,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.5644507368556535,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 174
+        },
+        {
+            "step": 49,
+            "event": "candidate_accepted",
+            "track_id": "track_00004",
+            "target_category": "chair",
+            "probability_true": 0.8555804491043091,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "observation_count": 19,
+            "schema_version": 1,
+            "event_id": 175
+        },
+        {
+            "step": 49,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00004",
+            "target_category": "chair",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 176
+        },
+        {
+            "step": 50,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.9453125,
+            "bbox_xyxy": [
+                334.0,
+                201.00001525878906,
+                559.0,
+                479.0
+            ],
+            "track_id": "track_00003",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.8905729651451111,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "mask_area": 0.099384765625,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -5.218094334178565,
+                -6.790760144440421,
+                0.41777043338328174
+            ],
+            "extent_xyz": [
+                1.1431782083100552,
+                0.6602648356138872,
+                0.9983146682854638
+            ],
+            "point_count": 4913,
+            "camera_distance": 1.1430554428574984,
+            "observation_count": 26,
+            "centroid_drift": 1.3017611113263534,
+            "detector_mean": 0.90673828125,
+            "detector_std": 0.027299782753362423,
+            "distinct_yaw_bins": 2,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.40791326848121584,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 177
+        },
+        {
+            "step": 50,
+            "event": "candidate_accepted",
+            "track_id": "track_00003",
+            "target_category": "chair",
+            "probability_true": 0.8905729651451111,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "observation_count": 26,
+            "schema_version": 1,
+            "event_id": 178
+        },
+        {
+            "step": 50,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00003",
+            "target_category": "chair",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 179
+        },
+        {
+            "step": 50,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.849609375,
+            "bbox_xyxy": [
+                461.0000305175781,
+                220.0,
+                548.0,
+                264.0
+            ],
+            "track_id": "track_00006",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.7253125905990601,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "mask_area": 0.009833984375,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -6.109092558245008,
+                -7.287239267473422,
+                0.8854766690150138
+            ],
+            "extent_xyz": [
+                0.374599733912909,
+                0.1454038810681455,
+                0.17431537616274828
+            ],
+            "point_count": 1334,
+            "camera_distance": 2.192259828888923,
+            "observation_count": 3,
+            "centroid_drift": 0.01693336052184119,
+            "detector_mean": 0.8421223958333334,
+            "detector_std": 0.028013710903580943,
+            "distinct_yaw_bins": 2,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": false,
+            "gt_semantic_overlap": 0.0,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 180
+        },
+        {
+            "step": 50,
+            "event": "candidate_accepted",
+            "track_id": "track_00006",
+            "target_category": "chair",
+            "probability_true": 0.7253125905990601,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "observation_count": 3,
+            "schema_version": 1,
+            "event_id": 181
+        },
+        {
+            "step": 50,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00006",
+            "target_category": "chair",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 182
+        },
+        {
+            "step": 51,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.865234375,
+            "bbox_xyxy": [
+                476.0000305175781,
+                218.0,
+                577.0,
+                269.0
+            ],
+            "track_id": "track_00006",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.7672130465507507,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "mask_area": 0.012998046875,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -6.103773153898288,
+                -7.288324651346278,
+                0.88
+            ],
+            "extent_xyz": [
+                0.39551714407392247,
+                0.14685124362146862,
+                0.18179538816672802
+            ],
+            "point_count": 1939,
+            "camera_distance": 1.9540086250317532,
+            "observation_count": 4,
+            "centroid_drift": 0.01184419037647919,
+            "detector_mean": 0.847900390625,
+            "detector_std": 0.026243697726876042,
+            "distinct_yaw_bins": 2,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": false,
+            "gt_semantic_overlap": 0.0,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 183
+        },
+        {
+            "step": 51,
+            "event": "candidate_accepted",
+            "track_id": "track_00006",
+            "target_category": "chair",
+            "probability_true": 0.7672130465507507,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "observation_count": 4,
+            "schema_version": 1,
+            "event_id": 184
+        },
+        {
+            "step": 51,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00006",
+            "target_category": "chair",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 185
+        },
+        {
+            "step": 61,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.884765625,
+            "bbox_xyxy": [
+                174.0,
+                172.0,
+                251.0,
+                332.0000305175781
+            ],
+            "track_id": "track_00007",
+            "track_state": "provisional",
+            "verdict": "defer",
+            "probability_true": 0.11460990458726883,
+            "reason_codes": [
+                "learned_tristate_defer",
+                "defer_prob=0.813"
+            ],
+            "mask_area": 0.024921875,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -5.970126914725586,
+                -8.466775148624786,
+                0.9245082245798439
+            ],
+            "extent_xyz": [
+                0.21709589152315623,
+                0.0734517874648013,
+                0.3200720591364439
+            ],
+            "point_count": 4898,
+            "camera_distance": 1.1821733011442683,
+            "observation_count": 1,
+            "centroid_drift": 0.0,
+            "detector_mean": 0.884765625,
+            "detector_std": 0.0,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": false,
+            "candidate_revoked": false,
+            "gt_semantic_match": false,
+            "gt_semantic_overlap": 0.0,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 186
+        },
+        {
+            "step": 61,
+            "event": "candidate_deferred",
+            "track_id": "track_00007",
+            "target_category": "chair",
+            "probability_true": 0.11460990458726883,
+            "reason_codes": [
+                "learned_tristate_defer",
+                "defer_prob=0.813"
+            ],
+            "observation_count": 1,
+            "schema_version": 1,
+            "event_id": 187
+        },
+        {
+            "step": 63,
+            "event": "stop_attempt",
+            "action_source": "policy_or_pointnav",
+            "commit_state": "none",
+            "success_if_stop_now": null,
+            "distance_to_goal": null,
+            "geodesic_to_goal": null,
+            "target_visible": true,
+            "candidate_semantic_correct": null,
+            "candidate_location_correct": null,
+            "schema_version": 1,
+            "event_id": 188
+        }
+    ],
+    "candidate_admission": {
+        "enabled": true,
+        "mode": "learned",
+        "track_id": "track_00007",
+        "verdict": "defer",
+        "probability_true": 0.11460990458726883,
+        "reason_codes": [
+            "learned_tristate_defer",
+            "defer_prob=0.813"
+        ]
+    },
+    "active_candidate_track": "track_00006",
+    "candidate_admission_summary": {
+        "candidate_track_count": 7,
+        "accepted_track_count": 6,
+        "rejected_track_count": 0,
+        "revoked_track_count": 0,
+        "deferred_observation_count": 2,
+        "timeout_fallback_accept_count": 0,
+        "first_candidate_step": 7,
+        "first_accept_step": 7,
+        "first_revoke_step": null,
+        "candidate_navigation_hijack_count": 57
+    },
+    "nav_mode": "navigate",
+    "step_id": 63
+}

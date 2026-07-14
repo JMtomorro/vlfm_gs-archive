@@ -1,0 +1,1422 @@
+{
+    "episode_id": "2",
+    "scene_id": "XB4GS9ShBRE",
+    "failure_cause": "did_not_fail",
+    "aware_suggested_route": "undetermined",
+    "distance_to_goal": 0.021112162619829178,
+    "success": 1.0,
+    "spl": 0.8570237606703199,
+    "soft_spl": 0.850995768756171,
+    "distance_to_goal_reward": -0.0,
+    "traveled_stairs": 0,
+    "target_object": "couch",
+    "gps": "[     -0.375      3.0825]",
+    "yaw": -89.999995674289,
+    "target_detected": true,
+    "stop_called": true,
+    "phase0_diagnosis": {
+        "step_count": 34,
+        "mode_counts": {
+            "initialize": 12,
+            "explore": 0,
+            "navigate": 22
+        },
+        "frontier_switch_count": 0,
+        "sticking_to_last_count": 0,
+        "cyclic_suppressed_count": 0,
+        "slow_think_rerank_count": 0,
+        "navigate_enter_step": 12,
+        "stop_called_step": 33,
+        "mean_top_margin": null,
+        "min_top_margin": null,
+        "mean_top_value": null,
+        "low_margin_step_ratio": null
+    },
+    "diagnosis_events": [
+        {
+            "step": 0,
+            "event": "oracle_event",
+            "oracle_mode": "candidate_admission_oracle_track",
+            "effect": "noop",
+            "schema_version": 1,
+            "event_id": 0
+        },
+        {
+            "step": 8,
+            "event": "target_candidate",
+            "target_category": "couch",
+            "detector_confidence": 0.9111328125,
+            "bbox_xyxy": [
+                58.0,
+                243.00001525878906,
+                210.0,
+                333.0
+            ],
+            "track_id": "track_00001",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "mask_area": 0.03386393229166667,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -0.37882402190124553,
+                -3.966886508547252,
+                0.44624466229268034
+            ],
+            "extent_xyz": [
+                1.0958462552019328,
+                0.7461493237129173,
+                0.6559424762361624
+            ],
+            "point_count": 4614,
+            "camera_distance": 3.969431596505397,
+            "observation_count": 1,
+            "centroid_drift": 0.0,
+            "detector_mean": 0.9111328125,
+            "detector_std": 0.0,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.2650197058540806,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 1
+        },
+        {
+            "step": 8,
+            "event": "candidate_accepted",
+            "track_id": "track_00001",
+            "target_category": "couch",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "observation_count": 1,
+            "schema_version": 1,
+            "event_id": 2
+        },
+        {
+            "step": 8,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00001",
+            "target_category": "couch",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 3
+        },
+        {
+            "step": 9,
+            "event": "target_candidate",
+            "target_category": "couch",
+            "detector_confidence": 0.84228515625,
+            "bbox_xyxy": [
+                303.0,
+                244.00003051757812,
+                433.0,
+                328.0000305175781
+            ],
+            "track_id": "track_00001",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "mask_area": 0.027180989583333332,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -0.4367953241421448,
+                -3.956370369087928,
+                0.44461655624516977
+            ],
+            "extent_xyz": [
+                1.0925731532452692,
+                0.7424380309077345,
+                0.6457712705323648
+            ],
+            "point_count": 4533,
+            "camera_distance": 3.9671910447844643,
+            "observation_count": 2,
+            "centroid_drift": 0.058917408909707175,
+            "detector_mean": 0.876708984375,
+            "detector_std": 0.034423828125,
+            "distinct_yaw_bins": 2,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.367185628742515,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 4
+        },
+        {
+            "step": 9,
+            "event": "candidate_accepted",
+            "track_id": "track_00001",
+            "target_category": "couch",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "observation_count": 2,
+            "schema_version": 1,
+            "event_id": 5
+        },
+        {
+            "step": 9,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00001",
+            "target_category": "couch",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 6
+        },
+        {
+            "step": 10,
+            "event": "target_candidate",
+            "target_category": "couch",
+            "detector_confidence": 0.8935546875,
+            "bbox_xyxy": [
+                539.0,
+                245.00001525878906,
+                640.0,
+                346.0
+            ],
+            "track_id": "track_00001",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "mask_area": 0.020374348958333333,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -0.48045594447392115,
+                -3.9457848157818547,
+                0.3896170040139032
+            ],
+            "extent_xyz": [
+                0.6149045012167641,
+                0.6311450649304429,
+                0.6506063309475724
+            ],
+            "point_count": 4860,
+            "camera_distance": 3.9692844964528913,
+            "observation_count": 3,
+            "centroid_drift": 0.10379946591087814,
+            "detector_mean": 0.88232421875,
+            "detector_std": 0.02920721958737926,
+            "distinct_yaw_bins": 3,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.4698833679501518,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 7
+        },
+        {
+            "step": 10,
+            "event": "candidate_accepted",
+            "track_id": "track_00001",
+            "target_category": "couch",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "observation_count": 3,
+            "schema_version": 1,
+            "event_id": 8
+        },
+        {
+            "step": 10,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00001",
+            "target_category": "couch",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 9
+        },
+        {
+            "step": 12,
+            "event": "target_navigation_enter",
+            "target_category": "couch",
+            "target_detected": true,
+            "schema_version": 1,
+            "event_id": 10
+        },
+        {
+            "step": 16,
+            "event": "target_candidate",
+            "target_category": "couch",
+            "detector_confidence": 0.80322265625,
+            "bbox_xyxy": [
+                372.0,
+                244.00003051757812,
+                460.0,
+                325.0000305175781
+            ],
+            "track_id": "track_00001",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "mask_area": 0.015999348958333333,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -0.6098031153244079,
+                -3.9461343168927625,
+                0.4141372674108975
+            ],
+            "extent_xyz": [
+                0.6759356553710403,
+                0.6607699370327733,
+                0.6357018065627089
+            ],
+            "point_count": 3464,
+            "camera_distance": 3.999600487568527,
+            "observation_count": 4,
+            "centroid_drift": 0.23190945443653355,
+            "detector_mean": 0.862548828125,
+            "detector_std": 0.04257927289342852,
+            "distinct_yaw_bins": 3,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.36561546286876906,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 11
+        },
+        {
+            "step": 16,
+            "event": "candidate_accepted",
+            "track_id": "track_00001",
+            "target_category": "couch",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "observation_count": 4,
+            "schema_version": 1,
+            "event_id": 12
+        },
+        {
+            "step": 16,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00001",
+            "target_category": "couch",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 13
+        },
+        {
+            "step": 17,
+            "event": "target_candidate",
+            "target_category": "couch",
+            "detector_confidence": 0.849609375,
+            "bbox_xyxy": [
+                383.0,
+                244.00003051757812,
+                469.0,
+                329.0
+            ],
+            "track_id": "track_00001",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "mask_area": 0.016253255208333334,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -0.6360922063646466,
+                -3.943669317017669,
+                0.3973977024414279
+            ],
+            "extent_xyz": [
+                0.6352023799650863,
+                0.5762872667026491,
+                0.6396202701029401
+            ],
+            "point_count": 3427,
+            "camera_distance": 3.761025222166873,
+            "observation_count": 5,
+            "centroid_drift": 0.2583136789247056,
+            "detector_mean": 0.8599609375,
+            "detector_std": 0.03843415532640593,
+            "distinct_yaw_bins": 3,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.37472461446024435,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 14
+        },
+        {
+            "step": 17,
+            "event": "candidate_accepted",
+            "track_id": "track_00001",
+            "target_category": "couch",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "observation_count": 5,
+            "schema_version": 1,
+            "event_id": 15
+        },
+        {
+            "step": 17,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00001",
+            "target_category": "couch",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 16
+        },
+        {
+            "step": 19,
+            "event": "target_candidate",
+            "target_category": "couch",
+            "detector_confidence": 0.845703125,
+            "bbox_xyxy": [
+                174.0,
+                244.00003051757812,
+                254.0,
+                338.0000305175781
+            ],
+            "track_id": "track_00001",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "mask_area": 0.015589192708333333,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -0.6695531410879874,
+                -3.944389035434937,
+                0.38353651096553293
+            ],
+            "extent_xyz": [
+                0.5423935673671832,
+                0.571416391162312,
+                0.6490114230888008
+            ],
+            "point_count": 3112,
+            "camera_distance": 3.5343674570655765,
+            "observation_count": 6,
+            "centroid_drift": 0.2915982802410502,
+            "detector_mean": 0.8575846354166666,
+            "detector_std": 0.03548550367405709,
+            "distinct_yaw_bins": 4,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.3002714554186678,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 17
+        },
+        {
+            "step": 19,
+            "event": "candidate_accepted",
+            "track_id": "track_00001",
+            "target_category": "couch",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "observation_count": 6,
+            "schema_version": 1,
+            "event_id": 18
+        },
+        {
+            "step": 19,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00001",
+            "target_category": "couch",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 19
+        },
+        {
+            "step": 20,
+            "event": "target_candidate",
+            "target_category": "couch",
+            "detector_confidence": 0.91259765625,
+            "bbox_xyxy": [
+                124.00000762939453,
+                244.00003051757812,
+                249.0,
+                349.0000305175781
+            ],
+            "track_id": "track_00001",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "mask_area": 0.030348307291666668,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -0.5229376003819065,
+                -3.9512003784911602,
+                0.4262924575054341
+            ],
+            "extent_xyz": [
+                0.8094941357619241,
+                0.705698419412133,
+                0.6632814378556819
+            ],
+            "point_count": 5000,
+            "camera_distance": 3.2783120111871007,
+            "observation_count": 7,
+            "centroid_drift": 0.1449647480549608,
+            "detector_mean": 0.8654436383928571,
+            "detector_std": 0.03807776027469407,
+            "distinct_yaw_bins": 4,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.2974364474954414,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 20
+        },
+        {
+            "step": 20,
+            "event": "candidate_accepted",
+            "track_id": "track_00001",
+            "target_category": "couch",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "observation_count": 7,
+            "schema_version": 1,
+            "event_id": 21
+        },
+        {
+            "step": 20,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00001",
+            "target_category": "couch",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 22
+        },
+        {
+            "step": 21,
+            "event": "target_candidate",
+            "target_category": "couch",
+            "detector_confidence": 0.9326171875,
+            "bbox_xyxy": [
+                18.0,
+                244.00003051757812,
+                244.0,
+                362.0000305175781
+            ],
+            "track_id": "track_00001",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "mask_area": 0.058671875,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -0.30801044484964296,
+                -4.041328131750771,
+                0.45188428114670387
+            ],
+            "extent_xyz": [
+                1.2967380636963377,
+                0.745665539387415,
+                0.6780474889489376
+            ],
+            "point_count": 4978,
+            "camera_distance": 3.0463306283066163,
+            "observation_count": 8,
+            "centroid_drift": 0.10274297036789419,
+            "detector_mean": 0.87384033203125,
+            "detector_std": 0.041978656451750876,
+            "distinct_yaw_bins": 4,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.31502441189525077,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 23
+        },
+        {
+            "step": 21,
+            "event": "candidate_accepted",
+            "track_id": "track_00001",
+            "target_category": "couch",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "observation_count": 8,
+            "schema_version": 1,
+            "event_id": 24
+        },
+        {
+            "step": 21,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00001",
+            "target_category": "couch",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 25
+        },
+        {
+            "step": 22,
+            "event": "target_candidate",
+            "target_category": "couch",
+            "detector_confidence": 0.90869140625,
+            "bbox_xyxy": [
+                0.0,
+                244.00003051757812,
+                238.00001525878906,
+                376.0
+            ],
+            "track_id": "track_00001",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "mask_area": 0.06533203125,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -0.3510633754603188,
+                -3.95246877055884,
+                0.42678799204800005
+            ],
+            "extent_xyz": [
+                1.3416712300024658,
+                0.7052554682907424,
+                0.6697119865283134
+            ],
+            "point_count": 5000,
+            "camera_distance": 2.83055971109592,
+            "observation_count": 9,
+            "centroid_drift": 0.03128137879826653,
+            "detector_mean": 0.8777126736111112,
+            "detector_std": 0.04106539891218739,
+            "distinct_yaw_bins": 4,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.41250622820129546,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 26
+        },
+        {
+            "step": 22,
+            "event": "candidate_accepted",
+            "track_id": "track_00001",
+            "target_category": "couch",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "observation_count": 9,
+            "schema_version": 1,
+            "event_id": 27
+        },
+        {
+            "step": 22,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00001",
+            "target_category": "couch",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 28
+        },
+        {
+            "step": 23,
+            "event": "target_candidate",
+            "target_category": "couch",
+            "detector_confidence": 0.935546875,
+            "bbox_xyxy": [
+                0.0,
+                245.00001525878906,
+                227.0,
+                391.0
+            ],
+            "track_id": "track_00001",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "mask_area": 0.07769205729166667,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -0.3639454340160038,
+                -3.951312030583311,
+                0.422657916694549
+            ],
+            "extent_xyz": [
+                1.2648089527475428,
+                0.7102230314445168,
+                0.6743633762584418
+            ],
+            "point_count": 5000,
+            "camera_distance": 2.612720893398189,
+            "observation_count": 10,
+            "centroid_drift": 0.021539190822965945,
+            "detector_mean": 0.88349609375,
+            "detector_std": 0.042646943918193285,
+            "distinct_yaw_bins": 4,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.44299660619265097,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 29
+        },
+        {
+            "step": 23,
+            "event": "candidate_accepted",
+            "track_id": "track_00001",
+            "target_category": "couch",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "observation_count": 10,
+            "schema_version": 1,
+            "event_id": 30
+        },
+        {
+            "step": 23,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00001",
+            "target_category": "couch",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 31
+        },
+        {
+            "step": 24,
+            "event": "target_candidate",
+            "target_category": "couch",
+            "detector_confidence": 0.95458984375,
+            "bbox_xyxy": [
+                87.0,
+                243.00001525878906,
+                452.0,
+                369.0
+            ],
+            "track_id": "track_00001",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "mask_area": 0.06796223958333333,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -0.5287062363848946,
+                -3.9413768273437966,
+                0.3222189413760157
+            ],
+            "extent_xyz": [
+                1.3049220949807032,
+                0.4649522342198722,
+                0.5062295657307644
+            ],
+            "point_count": 3845,
+            "camera_distance": 2.6112092156984215,
+            "observation_count": 11,
+            "centroid_drift": 0.1520375679022277,
+            "detector_mean": 0.8899591619318182,
+            "detector_std": 0.04550969506212794,
+            "distinct_yaw_bins": 4,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.36837819714532044,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 32
+        },
+        {
+            "step": 24,
+            "event": "candidate_accepted",
+            "track_id": "track_00001",
+            "target_category": "couch",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "observation_count": 11,
+            "schema_version": 1,
+            "event_id": 33
+        },
+        {
+            "step": 24,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00001",
+            "target_category": "couch",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 34
+        },
+        {
+            "step": 25,
+            "event": "target_candidate",
+            "target_category": "couch",
+            "detector_confidence": 0.95361328125,
+            "bbox_xyxy": [
+                63.0,
+                246.00003051757812,
+                465.0,
+                383.0000305175781
+            ],
+            "track_id": "track_00001",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "mask_area": 0.095048828125,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -0.17676943873556744,
+                -3.9455057545682415,
+                0.3756826082993
+            ],
+            "extent_xyz": [
+                2.159010528871999,
+                0.7618383469747791,
+                0.6874420616805089
+            ],
+            "point_count": 4960,
+            "camera_distance": 2.3692787044574684,
+            "observation_count": 12,
+            "centroid_drift": 0.2031826548181879,
+            "detector_mean": 0.895263671875,
+            "detector_std": 0.04698993579166017,
+            "distinct_yaw_bins": 4,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.3851159286276927,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 35
+        },
+        {
+            "step": 25,
+            "event": "candidate_accepted",
+            "track_id": "track_00001",
+            "target_category": "couch",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "observation_count": 12,
+            "schema_version": 1,
+            "event_id": 36
+        },
+        {
+            "step": 25,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00001",
+            "target_category": "couch",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 37
+        },
+        {
+            "step": 26,
+            "event": "target_candidate",
+            "target_category": "couch",
+            "detector_confidence": 0.9541015625,
+            "bbox_xyxy": [
+                32.0,
+                249.0,
+                483.0,
+                402.0000305175781
+            ],
+            "track_id": "track_00001",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "mask_area": 0.14594401041666666,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -0.09728056971760043,
+                -3.9755127444325318,
+                0.4244975184755489
+            ],
+            "extent_xyz": [
+                2.1493827054133687,
+                0.7478396405552763,
+                0.7025861291798775
+            ],
+            "point_count": 4994,
+            "camera_distance": 2.1288199506136842,
+            "observation_count": 13,
+            "centroid_drift": 0.28167557120388154,
+            "detector_mean": 0.8997896634615384,
+            "detector_std": 0.04779141085022351,
+            "distinct_yaw_bins": 4,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.3690948833474595,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 38
+        },
+        {
+            "step": 26,
+            "event": "candidate_accepted",
+            "track_id": "track_00001",
+            "target_category": "couch",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "observation_count": 13,
+            "schema_version": 1,
+            "event_id": 39
+        },
+        {
+            "step": 26,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00001",
+            "target_category": "couch",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 40
+        },
+        {
+            "step": 27,
+            "event": "target_candidate",
+            "target_category": "couch",
+            "detector_confidence": 0.93115234375,
+            "bbox_xyxy": [
+                0.0,
+                250.00001525878906,
+                504.0,
+                430.0000305175781
+            ],
+            "track_id": "track_00001",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "mask_area": 0.140283203125,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -0.2216948261746192,
+                -3.9447625944827576,
+                0.3547072331609271
+            ],
+            "extent_xyz": [
+                2.156562451546199,
+                0.6272338449047927,
+                0.5465801474030697
+            ],
+            "point_count": 4926,
+            "camera_distance": 1.8873620627629286,
+            "observation_count": 14,
+            "centroid_drift": 0.15867908407609865,
+            "detector_mean": 0.9020298549107143,
+            "detector_std": 0.04675590541035126,
+            "distinct_yaw_bins": 4,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.4436245504118807,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 41
+        },
+        {
+            "step": 27,
+            "event": "candidate_accepted",
+            "track_id": "track_00001",
+            "target_category": "couch",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "observation_count": 14,
+            "schema_version": 1,
+            "event_id": 42
+        },
+        {
+            "step": 27,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00001",
+            "target_category": "couch",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 43
+        },
+        {
+            "step": 28,
+            "event": "target_candidate",
+            "target_category": "couch",
+            "detector_confidence": 0.95947265625,
+            "bbox_xyxy": [
+                0.0,
+                246.00003051757812,
+                531.0,
+                451.0
+            ],
+            "track_id": "track_00001",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "mask_area": 0.08370768229166667,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -0.8483094282113975,
+                -3.9258708332097805,
+                0.4574797577658645
+            ],
+            "extent_xyz": [
+                0.23751476391401172,
+                0.6944305890698041,
+                0.6956113554311713
+            ],
+            "point_count": 2487,
+            "camera_distance": 1.7186874051575098,
+            "observation_count": 15,
+            "centroid_drift": 0.4712736279080311,
+            "detector_mean": 0.905859375,
+            "detector_std": 0.04738867848925873,
+            "distinct_yaw_bins": 4,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.3051526346490375,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 44
+        },
+        {
+            "step": 28,
+            "event": "candidate_accepted",
+            "track_id": "track_00001",
+            "target_category": "couch",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "observation_count": 15,
+            "schema_version": 1,
+            "event_id": 45
+        },
+        {
+            "step": 28,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00001",
+            "target_category": "couch",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 46
+        },
+        {
+            "step": 29,
+            "event": "target_candidate",
+            "target_category": "couch",
+            "detector_confidence": 0.95849609375,
+            "bbox_xyxy": [
+                0.0,
+                247.0,
+                299.0,
+                479.0
+            ],
+            "track_id": "track_00001",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "mask_area": 0.11692708333333333,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -0.48075972204179157,
+                -3.9442171871511893,
+                0.28853734213098886
+            ],
+            "extent_xyz": [
+                1.0076639433187982,
+                0.6911134768336114,
+                0.6953556889035202
+            ],
+            "point_count": 4996,
+            "camera_distance": 1.6410216900725842,
+            "observation_count": 16,
+            "centroid_drift": 0.10442597902677907,
+            "detector_mean": 0.909149169921875,
+            "detector_std": 0.04762008694152454,
+            "distinct_yaw_bins": 4,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.6530623608017817,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 47
+        },
+        {
+            "step": 29,
+            "event": "candidate_accepted",
+            "track_id": "track_00001",
+            "target_category": "couch",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "observation_count": 16,
+            "schema_version": 1,
+            "event_id": 48
+        },
+        {
+            "step": 29,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00001",
+            "target_category": "couch",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 49
+        },
+        {
+            "step": 30,
+            "event": "target_candidate",
+            "target_category": "couch",
+            "detector_confidence": 0.953125,
+            "bbox_xyxy": [
+                0.0,
+                248.00001525878906,
+                295.0,
+                479.0
+            ],
+            "track_id": "track_00001",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "mask_area": 0.13668619791666667,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -0.5645731833443217,
+                -3.9451224100542017,
+                0.3668026010443088
+            ],
+            "extent_xyz": [
+                0.8647160537291732,
+                0.7002352871976547,
+                0.6984228771339338
+            ],
+            "point_count": 5000,
+            "camera_distance": 1.429206730310497,
+            "observation_count": 17,
+            "centroid_drift": 0.18701985712758198,
+            "detector_mean": 0.9117359834558824,
+            "detector_std": 0.04734285413731381,
+            "distinct_yaw_bins": 4,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.5855918075732317,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 50
+        },
+        {
+            "step": 30,
+            "event": "candidate_accepted",
+            "track_id": "track_00001",
+            "target_category": "couch",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "observation_count": 17,
+            "schema_version": 1,
+            "event_id": 51
+        },
+        {
+            "step": 30,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00001",
+            "target_category": "couch",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 52
+        },
+        {
+            "step": 31,
+            "event": "target_candidate",
+            "target_category": "couch",
+            "detector_confidence": 0.9638671875,
+            "bbox_xyxy": [
+                0.0,
+                247.0,
+                529.0,
+                478.0000305175781
+            ],
+            "track_id": "track_00001",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "mask_area": 0.312685546875,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -0.1758559818698091,
+                -3.9540677877261245,
+                0.3880966354642849
+            ],
+            "extent_xyz": [
+                1.9516930357764426,
+                0.754096223541254,
+                0.7264533163437974
+            ],
+            "point_count": 4492,
+            "camera_distance": 1.428390401576758,
+            "observation_count": 18,
+            "centroid_drift": 0.20337242900081806,
+            "detector_mean": 0.9146321614583334,
+            "detector_std": 0.047533356961444624,
+            "distinct_yaw_bins": 4,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.5673714565310181,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 53
+        },
+        {
+            "step": 31,
+            "event": "candidate_accepted",
+            "track_id": "track_00001",
+            "target_category": "couch",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "observation_count": 18,
+            "schema_version": 1,
+            "event_id": 54
+        },
+        {
+            "step": 31,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00001",
+            "target_category": "couch",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 55
+        },
+        {
+            "step": 32,
+            "event": "target_candidate",
+            "target_category": "couch",
+            "detector_confidence": 0.96044921875,
+            "bbox_xyxy": [
+                0.0,
+                247.0,
+                574.0,
+                479.0
+            ],
+            "track_id": "track_00001",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "mask_area": 0.17800130208333334,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -0.5813103354107108,
+                -3.9491631809889087,
+                0.37809837305089705
+            ],
+            "extent_xyz": [
+                1.5807773774999476,
+                0.6978209037935947,
+                0.5823088625971213
+            ],
+            "point_count": 4880,
+            "camera_distance": 1.1946043582276802,
+            "observation_count": 19,
+            "centroid_drift": 0.2032604818905873,
+            "detector_mean": 0.9170435855263158,
+            "detector_std": 0.04738325199156382,
+            "distinct_yaw_bins": 4,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.6050254196993526,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 56
+        },
+        {
+            "step": 32,
+            "event": "candidate_accepted",
+            "track_id": "track_00001",
+            "target_category": "couch",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "observation_count": 19,
+            "schema_version": 1,
+            "event_id": 57
+        },
+        {
+            "step": 32,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00001",
+            "target_category": "couch",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 58
+        },
+        {
+            "step": 33,
+            "event": "stop_attempt",
+            "action_source": "policy_or_pointnav",
+            "commit_state": "none",
+            "success_if_stop_now": null,
+            "distance_to_goal": null,
+            "geodesic_to_goal": null,
+            "target_visible": true,
+            "candidate_semantic_correct": null,
+            "candidate_location_correct": null,
+            "schema_version": 1,
+            "event_id": 59
+        }
+    ],
+    "candidate_admission": {
+        "enabled": true,
+        "mode": "oracle_track",
+        "track_id": "track_00001",
+        "verdict": "accept",
+        "probability_true": 1.0,
+        "reason_codes": [
+            "oracle_track_accept"
+        ]
+    },
+    "active_candidate_track": "track_00001",
+    "candidate_admission_summary": {
+        "candidate_track_count": 1,
+        "accepted_track_count": 1,
+        "rejected_track_count": 0,
+        "revoked_track_count": 0,
+        "deferred_observation_count": 0,
+        "timeout_fallback_accept_count": 0,
+        "first_candidate_step": 8,
+        "first_accept_step": 8,
+        "first_revoke_step": null,
+        "candidate_navigation_hijack_count": 26
+    },
+    "nav_mode": "navigate",
+    "step_id": 33
+}

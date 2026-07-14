@@ -1,0 +1,1456 @@
+{
+    "episode_id": "5",
+    "scene_id": "5cdEh9F2hJL",
+    "failure_cause": "false_positive",
+    "aware_suggested_route": "route_a_target_commitment",
+    "distance_to_goal": 13.15067195892334,
+    "success": 0.0,
+    "spl": 0.0,
+    "soft_spl": 0.0,
+    "distance_to_goal_reward": -0.0,
+    "traveled_stairs": 0,
+    "target_object": "tv",
+    "gps": "[    -1.2075     -3.8905]",
+    "yaw": 149.99998368356276,
+    "target_detected": true,
+    "stop_called": true,
+    "phase0_diagnosis": {
+        "step_count": 57,
+        "mode_counts": {
+            "initialize": 12,
+            "explore": 7,
+            "navigate": 38
+        },
+        "frontier_switch_count": 1,
+        "sticking_to_last_count": 0,
+        "cyclic_suppressed_count": 0,
+        "slow_think_rerank_count": 0,
+        "navigate_enter_step": 19,
+        "stop_called_step": 56,
+        "mean_top_margin": 0.0007917418480890717,
+        "min_top_margin": 3.9427498830846286e-05,
+        "mean_top_value": 0.15521861430014763,
+        "low_margin_step_ratio": 1.0
+    },
+    "diagnosis_events": [
+        {
+            "step": 3,
+            "event": "target_candidate",
+            "target_category": "tv",
+            "detector_confidence": 0.9091796875,
+            "bbox_xyxy": [
+                170.0,
+                150.00001525878906,
+                273.0,
+                226.00001525878906
+            ],
+            "track_id": "track_00001",
+            "track_state": "provisional",
+            "verdict": "defer",
+            "probability_true": 0.38514286279678345,
+            "reason_codes": [
+                "learned_tristate_defer",
+                "defer_prob=0.552"
+            ],
+            "mask_area": 0.020087890625,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -1.149152832334377,
+                4.851338949233081,
+                1.520496199764826
+            ],
+            "extent_xyz": [
+                1.1066457013032704,
+                0.37673004875938876,
+                0.7329838637120778
+            ],
+            "point_count": 4541,
+            "camera_distance": 4.691421483841895,
+            "observation_count": 1,
+            "centroid_drift": 0.0,
+            "detector_mean": 0.9091796875,
+            "detector_std": 0.0,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": false,
+            "candidate_revoked": false,
+            "gt_semantic_match": false,
+            "gt_semantic_overlap": 0.0,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 0
+        },
+        {
+            "step": 3,
+            "event": "candidate_deferred",
+            "track_id": "track_00001",
+            "target_category": "tv",
+            "probability_true": 0.38514286279678345,
+            "reason_codes": [
+                "learned_tristate_defer",
+                "defer_prob=0.552"
+            ],
+            "observation_count": 1,
+            "schema_version": 1,
+            "event_id": 1
+        },
+        {
+            "step": 4,
+            "event": "target_candidate",
+            "target_category": "tv",
+            "detector_confidence": 0.9091796875,
+            "bbox_xyxy": [
+                394.0,
+                142.0,
+                501.0000305175781,
+                227.00001525878906
+            ],
+            "track_id": "track_00001",
+            "track_state": "provisional",
+            "verdict": "defer",
+            "probability_true": 0.48812615871429443,
+            "reason_codes": [
+                "learned_tristate_defer",
+                "accept_below_threshold"
+            ],
+            "mask_area": 0.022154947916666667,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -1.0984827537334103,
+                4.821658529923217,
+                1.4963328281055328
+            ],
+            "extent_xyz": [
+                1.0579321158027164,
+                0.3589833695330178,
+                0.7692893188973975
+            ],
+            "point_count": 5000,
+            "camera_distance": 4.68059283583971,
+            "observation_count": 2,
+            "centroid_drift": 0.05872294403244347,
+            "detector_mean": 0.9091796875,
+            "detector_std": 0.0,
+            "distinct_yaw_bins": 2,
+            "candidate_committed": false,
+            "candidate_revoked": false,
+            "gt_semantic_match": false,
+            "gt_semantic_overlap": 0.0,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 2
+        },
+        {
+            "step": 4,
+            "event": "candidate_deferred",
+            "track_id": "track_00001",
+            "target_category": "tv",
+            "probability_true": 0.48812615871429443,
+            "reason_codes": [
+                "learned_tristate_defer",
+                "accept_below_threshold"
+            ],
+            "observation_count": 2,
+            "schema_version": 1,
+            "event_id": 3
+        },
+        {
+            "step": 11,
+            "event": "frontier_selected",
+            "selected_xy": [
+                1.775,
+                4.8
+            ],
+            "frontier_candidate_count": 11,
+            "selected_frontier_id": "fx178_fy480",
+            "selected_frontier_rank": 0,
+            "top_value": 0.15712756267245806,
+            "top_margin": 0.0026725277212346354,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 4
+        },
+        {
+            "step": 12,
+            "event": "frontier_selected",
+            "selected_xy": [
+                1.775,
+                4.8
+            ],
+            "frontier_candidate_count": 11,
+            "selected_frontier_id": "fx178_fy480",
+            "selected_frontier_rank": 0,
+            "top_value": 0.15712756267245806,
+            "top_margin": 0.0026725277212346354,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 5
+        },
+        {
+            "step": 13,
+            "event": "frontier_selected",
+            "selected_xy": [
+                1.775,
+                4.8
+            ],
+            "frontier_candidate_count": 11,
+            "selected_frontier_id": "fx178_fy480",
+            "selected_frontier_rank": 3,
+            "top_value": 0.15445503495122342,
+            "top_margin": 3.9427498830846286e-05,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 6
+        },
+        {
+            "step": 14,
+            "event": "frontier_selected",
+            "selected_xy": [
+                1.775,
+                4.8
+            ],
+            "frontier_candidate_count": 11,
+            "selected_frontier_id": "fx178_fy480",
+            "selected_frontier_rank": 2,
+            "top_value": 0.15445503495122342,
+            "top_margin": 3.9427498830846286e-05,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 7
+        },
+        {
+            "step": 15,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -0.7,
+                3.1896446609406723
+            ],
+            "frontier_candidate_count": 11,
+            "selected_frontier_id": "fx-70_fy319",
+            "selected_frontier_rank": 0,
+            "top_value": 0.15445503495122342,
+            "top_margin": 3.9427498830846286e-05,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 8
+        },
+        {
+            "step": 16,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -0.7,
+                3.1896446609406723
+            ],
+            "frontier_candidate_count": 11,
+            "selected_frontier_id": "fx-70_fy319",
+            "selected_frontier_rank": 0,
+            "top_value": 0.15445503495122342,
+            "top_margin": 3.9427498830846286e-05,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 9
+        },
+        {
+            "step": 17,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -0.7,
+                3.1896446609406723
+            ],
+            "frontier_candidate_count": 11,
+            "selected_frontier_id": "fx-70_fy319",
+            "selected_frontier_rank": 0,
+            "top_value": 0.15445503495122342,
+            "top_margin": 3.9427498830846286e-05,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 10
+        },
+        {
+            "step": 19,
+            "event": "target_candidate",
+            "target_category": "tv",
+            "detector_confidence": 0.9033203125,
+            "bbox_xyxy": [
+                87.0,
+                138.00001525878906,
+                194.0,
+                226.00001525878906
+            ],
+            "track_id": "track_00001",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.5591509938240051,
+            "reason_codes": [
+                "learned_tristate_accept"
+            ],
+            "mask_area": 0.022867838541666668,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -1.1285390170240681,
+                4.8457794036823625,
+                1.517806910632438
+            ],
+            "extent_xyz": [
+                1.171347209231067,
+                0.5205463271778727,
+                0.723046099873883
+            ],
+            "point_count": 5000,
+            "camera_distance": 4.304579081272212,
+            "observation_count": 3,
+            "centroid_drift": 0.021350361317271263,
+            "detector_mean": 0.9072265625,
+            "detector_std": 0.0027621358640099515,
+            "distinct_yaw_bins": 2,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": false,
+            "gt_semantic_overlap": 0.0,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 11
+        },
+        {
+            "step": 19,
+            "event": "candidate_accepted",
+            "track_id": "track_00001",
+            "target_category": "tv",
+            "probability_true": 0.5591509938240051,
+            "reason_codes": [
+                "learned_tristate_accept"
+            ],
+            "observation_count": 3,
+            "schema_version": 1,
+            "event_id": 12
+        },
+        {
+            "step": 19,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00001",
+            "target_category": "tv",
+            "num_clouds": 3,
+            "schema_version": 1,
+            "event_id": 13
+        },
+        {
+            "step": 19,
+            "event": "target_navigation_enter",
+            "target_category": "tv",
+            "target_detected": true,
+            "schema_version": 1,
+            "event_id": 14
+        },
+        {
+            "step": 20,
+            "event": "target_candidate",
+            "target_category": "tv",
+            "detector_confidence": 0.90966796875,
+            "bbox_xyxy": [
+                75.0,
+                130.0,
+                186.0,
+                224.00001525878906
+            ],
+            "track_id": "track_00001",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.5867670774459839,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "mask_area": 0.025628255208333332,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -1.1363020773297312,
+                4.848615156725911,
+                1.5124097338152893
+            ],
+            "extent_xyz": [
+                1.173359818451747,
+                0.5191820967000451,
+                0.7663608293620894
+            ],
+            "point_count": 5000,
+            "camera_distance": 4.0650891232883755,
+            "observation_count": 4,
+            "centroid_drift": 0.013136245651309237,
+            "detector_mean": 0.9078369140625,
+            "detector_std": 0.002615269199905829,
+            "distinct_yaw_bins": 2,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": false,
+            "gt_semantic_overlap": 0.0,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 15
+        },
+        {
+            "step": 20,
+            "event": "candidate_accepted",
+            "track_id": "track_00001",
+            "target_category": "tv",
+            "probability_true": 0.5867670774459839,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "observation_count": 4,
+            "schema_version": 1,
+            "event_id": 16
+        },
+        {
+            "step": 20,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00001",
+            "target_category": "tv",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 17
+        },
+        {
+            "step": 21,
+            "event": "target_candidate",
+            "target_category": "tv",
+            "detector_confidence": 0.8486328125,
+            "bbox_xyxy": [
+                59.0,
+                123.00001525878906,
+                177.0,
+                222.00001525878906
+            ],
+            "track_id": "track_00001",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.8309116363525391,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "mask_area": 0.027718098958333333,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -1.1171367192938337,
+                4.841134886442216,
+                1.5220110906102315
+            ],
+            "extent_xyz": [
+                1.1921937999368235,
+                0.525798933438149,
+                0.7194063388531076
+            ],
+            "point_count": 5000,
+            "camera_distance": 3.82727133682068,
+            "observation_count": 5,
+            "centroid_drift": 0.03360289260859475,
+            "detector_mean": 0.89599609375,
+            "detector_std": 0.0237968865417733,
+            "distinct_yaw_bins": 2,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": false,
+            "gt_semantic_overlap": 0.0,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 18
+        },
+        {
+            "step": 21,
+            "event": "candidate_accepted",
+            "track_id": "track_00001",
+            "target_category": "tv",
+            "probability_true": 0.8309116363525391,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "observation_count": 5,
+            "schema_version": 1,
+            "event_id": 19
+        },
+        {
+            "step": 21,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00001",
+            "target_category": "tv",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 20
+        },
+        {
+            "step": 22,
+            "event": "target_candidate",
+            "target_category": "tv",
+            "detector_confidence": 0.86865234375,
+            "bbox_xyxy": [
+                42.000003814697266,
+                115.00000762939453,
+                165.0,
+                224.00001525878906
+            ],
+            "track_id": "track_00001",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.8132677674293518,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "mask_area": 0.033362630208333334,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -1.1229640577124704,
+                4.844077570127936,
+                1.4974234991270232
+            ],
+            "extent_xyz": [
+                1.1863508348444927,
+                0.5269011406951316,
+                0.8080077952990969
+            ],
+            "point_count": 5000,
+            "camera_distance": 3.5955617860360154,
+            "observation_count": 6,
+            "centroid_drift": 0.02717681995204076,
+            "detector_mean": 0.8914388020833334,
+            "detector_std": 0.023994882320549936,
+            "distinct_yaw_bins": 2,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": false,
+            "gt_semantic_overlap": 0.0,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 21
+        },
+        {
+            "step": 22,
+            "event": "candidate_accepted",
+            "track_id": "track_00001",
+            "target_category": "tv",
+            "probability_true": 0.8132677674293518,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "observation_count": 6,
+            "schema_version": 1,
+            "event_id": 22
+        },
+        {
+            "step": 22,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00001",
+            "target_category": "tv",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 23
+        },
+        {
+            "step": 23,
+            "event": "target_candidate",
+            "target_category": "tv",
+            "detector_confidence": 0.857421875,
+            "bbox_xyxy": [
+                23.0,
+                105.00000762939453,
+                153.0,
+                218.0
+            ],
+            "track_id": "track_00001",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.8198181986808777,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "mask_area": 0.03539388020833333,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -1.1193750896360228,
+                4.8418377439860105,
+                1.5147307124038967
+            ],
+            "extent_xyz": [
+                1.1972604822608501,
+                0.5321334782568128,
+                0.7333618500234458
+            ],
+            "point_count": 5000,
+            "camera_distance": 3.360239932344057,
+            "observation_count": 7,
+            "centroid_drift": 0.031256789044243415,
+            "detector_mean": 0.8865792410714286,
+            "detector_std": 0.02520309011965478,
+            "distinct_yaw_bins": 2,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": false,
+            "gt_semantic_overlap": 0.0,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 24
+        },
+        {
+            "step": 23,
+            "event": "candidate_accepted",
+            "track_id": "track_00001",
+            "target_category": "tv",
+            "probability_true": 0.8198181986808777,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "observation_count": 7,
+            "schema_version": 1,
+            "event_id": 25
+        },
+        {
+            "step": 23,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00001",
+            "target_category": "tv",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 26
+        },
+        {
+            "step": 26,
+            "event": "target_candidate",
+            "target_category": "tv",
+            "detector_confidence": 0.8828125,
+            "bbox_xyxy": [
+                249.0,
+                94.0,
+                352.0,
+                222.00001525878906
+            ],
+            "track_id": "track_00001",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.7964411377906799,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "mask_area": 0.029010416666666667,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -1.047413975734286,
+                4.810133941694701,
+                1.4883776292916369
+            ],
+            "extent_xyz": [
+                1.1588309819114297,
+                0.512260768156044,
+                0.7982049382181453
+            ],
+            "point_count": 5000,
+            "camera_distance": 2.9083686961610713,
+            "observation_count": 8,
+            "centroid_drift": 0.10976633176221103,
+            "detector_mean": 0.8861083984375,
+            "detector_std": 0.023608221706293,
+            "distinct_yaw_bins": 2,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": false,
+            "gt_semantic_overlap": 0.0,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 27
+        },
+        {
+            "step": 26,
+            "event": "candidate_accepted",
+            "track_id": "track_00001",
+            "target_category": "tv",
+            "probability_true": 0.7964411377906799,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "observation_count": 8,
+            "schema_version": 1,
+            "event_id": 28
+        },
+        {
+            "step": 26,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00001",
+            "target_category": "tv",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 29
+        },
+        {
+            "step": 27,
+            "event": "target_candidate",
+            "target_category": "tv",
+            "detector_confidence": 0.89306640625,
+            "bbox_xyxy": [
+                244.0,
+                80.0,
+                356.0000305175781,
+                219.0
+            ],
+            "track_id": "track_00001",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.8000192046165466,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "mask_area": 0.034020182291666666,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -1.0370726956893674,
+                4.805324943045614,
+                1.489291295306963
+            ],
+            "extent_xyz": [
+                1.1804716812449976,
+                0.515964184832379,
+                0.8104232351502845
+            ],
+            "point_count": 5000,
+            "camera_distance": 2.6495881779065673,
+            "observation_count": 9,
+            "centroid_drift": 0.12115793740314436,
+            "detector_mean": 0.8868815104166666,
+            "detector_std": 0.022365200176950754,
+            "distinct_yaw_bins": 2,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": false,
+            "gt_semantic_overlap": 0.0,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 30
+        },
+        {
+            "step": 27,
+            "event": "candidate_accepted",
+            "track_id": "track_00001",
+            "target_category": "tv",
+            "probability_true": 0.8000192046165466,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "observation_count": 9,
+            "schema_version": 1,
+            "event_id": 31
+        },
+        {
+            "step": 27,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00001",
+            "target_category": "tv",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 32
+        },
+        {
+            "step": 28,
+            "event": "target_candidate",
+            "target_category": "tv",
+            "detector_confidence": 0.89697265625,
+            "bbox_xyxy": [
+                239.0,
+                64.0,
+                359.0,
+                215.00001525878906
+            ],
+            "track_id": "track_00001",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.7980899214744568,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "mask_area": 0.037379557291666664,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -1.0081822161253078,
+                4.792979721858451,
+                1.5032569923201065
+            ],
+            "extent_xyz": [
+                1.1732680468544983,
+                0.5125545972889913,
+                0.7284103198744305
+            ],
+            "point_count": 5000,
+            "camera_distance": 2.404362522623229,
+            "observation_count": 10,
+            "centroid_drift": 0.15257297943649256,
+            "detector_mean": 0.887890625,
+            "detector_std": 0.021432376705354785,
+            "distinct_yaw_bins": 2,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": false,
+            "gt_semantic_overlap": 0.0,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 33
+        },
+        {
+            "step": 28,
+            "event": "candidate_accepted",
+            "track_id": "track_00001",
+            "target_category": "tv",
+            "probability_true": 0.7980899214744568,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "observation_count": 10,
+            "schema_version": 1,
+            "event_id": 34
+        },
+        {
+            "step": 28,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00001",
+            "target_category": "tv",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 35
+        },
+        {
+            "step": 29,
+            "event": "target_candidate",
+            "target_category": "tv",
+            "detector_confidence": 0.943359375,
+            "bbox_xyxy": [
+                233.00001525878906,
+                45.000003814697266,
+                363.0,
+                214.00001525878906
+            ],
+            "track_id": "track_00001",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.8281906247138977,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "mask_area": 0.04473958333333333,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -0.9777992002807641,
+                4.780651481554131,
+                1.5112858050297486
+            ],
+            "extent_xyz": [
+                1.2119884856883743,
+                0.5208770916570256,
+                0.7449996807435508
+            ],
+            "point_count": 5000,
+            "camera_distance": 2.1474668214422765,
+            "observation_count": 11,
+            "centroid_drift": 0.18536122923855314,
+            "detector_mean": 0.8929332386363636,
+            "detector_std": 0.025920406954968195,
+            "distinct_yaw_bins": 2,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": false,
+            "gt_semantic_overlap": 0.0,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 36
+        },
+        {
+            "step": 29,
+            "event": "candidate_accepted",
+            "track_id": "track_00001",
+            "target_category": "tv",
+            "probability_true": 0.8281906247138977,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "observation_count": 11,
+            "schema_version": 1,
+            "event_id": 37
+        },
+        {
+            "step": 29,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00001",
+            "target_category": "tv",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 38
+        },
+        {
+            "step": 30,
+            "event": "target_candidate",
+            "target_category": "tv",
+            "detector_confidence": 0.90966796875,
+            "bbox_xyxy": [
+                457.0,
+                3.000000238418579,
+                617.0,
+                212.00001525878906
+            ],
+            "track_id": "track_00001",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.8444430828094482,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "mask_area": 0.06372395833333333,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -0.9227626531567044,
+                4.756571188588337,
+                1.5022629724145242
+            ],
+            "extent_xyz": [
+                1.201347410212827,
+                0.5222042209899884,
+                0.7429575827861552
+            ],
+            "point_count": 5000,
+            "camera_distance": 2.1397847681163618,
+            "observation_count": 12,
+            "centroid_drift": 0.24542502253380383,
+            "detector_mean": 0.8943277994791666,
+            "detector_std": 0.025244233758206534,
+            "distinct_yaw_bins": 3,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": false,
+            "gt_semantic_overlap": 0.0,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 39
+        },
+        {
+            "step": 30,
+            "event": "candidate_accepted",
+            "track_id": "track_00001",
+            "target_category": "tv",
+            "probability_true": 0.8444430828094482,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "observation_count": 12,
+            "schema_version": 1,
+            "event_id": 40
+        },
+        {
+            "step": 30,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00001",
+            "target_category": "tv",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 41
+        },
+        {
+            "step": 31,
+            "event": "target_candidate",
+            "target_category": "tv",
+            "detector_confidence": 0.8935546875,
+            "bbox_xyxy": [
+                468.0,
+                0.0,
+                640.0,
+                212.00001525878906
+            ],
+            "track_id": "track_00001",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.8775666952133179,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "mask_area": 0.08616861979166666,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -0.9096830488363841,
+                4.752172948170399,
+                1.5001263057133167
+            ],
+            "extent_xyz": [
+                1.2059738112526097,
+                0.5263697500817957,
+                0.7434519325784561
+            ],
+            "point_count": 5000,
+            "camera_distance": 1.9389761813160398,
+            "observation_count": 13,
+            "centroid_drift": 0.25919041837101037,
+            "detector_mean": 0.8942683293269231,
+            "detector_std": 0.024254750179505555,
+            "distinct_yaw_bins": 3,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": false,
+            "gt_semantic_overlap": 0.0,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 42
+        },
+        {
+            "step": 31,
+            "event": "candidate_accepted",
+            "track_id": "track_00001",
+            "target_category": "tv",
+            "probability_true": 0.8775666952133179,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "observation_count": 13,
+            "schema_version": 1,
+            "event_id": 43
+        },
+        {
+            "step": 31,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00001",
+            "target_category": "tv",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 44
+        },
+        {
+            "step": 33,
+            "event": "target_candidate",
+            "target_category": "tv",
+            "detector_confidence": 0.95068359375,
+            "bbox_xyxy": [
+                256.0,
+                0.0,
+                432.0,
+                208.00001525878906
+            ],
+            "track_id": "track_00001",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.856334388256073,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "mask_area": 0.074375,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -0.9659564811523703,
+                4.775726809865299,
+                1.497837784614216
+            ],
+            "extent_xyz": [
+                1.1952048321916755,
+                0.5272828366751954,
+                0.7388308243035215
+            ],
+            "point_count": 5000,
+            "camera_distance": 1.7544261139756767,
+            "observation_count": 14,
+            "centroid_drift": 0.19818702961135967,
+            "detector_mean": 0.8982979910714286,
+            "detector_std": 0.027520324189051332,
+            "distinct_yaw_bins": 3,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": false,
+            "gt_semantic_overlap": 0.0,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 45
+        },
+        {
+            "step": 33,
+            "event": "candidate_accepted",
+            "track_id": "track_00001",
+            "target_category": "tv",
+            "probability_true": 0.856334388256073,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "observation_count": 14,
+            "schema_version": 1,
+            "event_id": 46
+        },
+        {
+            "step": 33,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00001",
+            "target_category": "tv",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 47
+        },
+        {
+            "step": 34,
+            "event": "target_candidate",
+            "target_category": "tv",
+            "detector_confidence": 0.93359375,
+            "bbox_xyxy": [
+                251.0,
+                0.0,
+                448.0,
+                209.00001525878906
+            ],
+            "track_id": "track_00001",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.8766300678253174,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "mask_area": 0.09385416666666667,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -0.9443966293507937,
+                4.767033728291936,
+                1.4885512254537583
+            ],
+            "extent_xyz": [
+                1.1990573491095686,
+                0.52782572483446,
+                0.7412469065853866
+            ],
+            "point_count": 5000,
+            "camera_distance": 1.515399066862652,
+            "observation_count": 15,
+            "centroid_drift": 0.2214327729542075,
+            "detector_mean": 0.9006510416666667,
+            "detector_std": 0.028007014955036234,
+            "distinct_yaw_bins": 3,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": false,
+            "gt_semantic_overlap": 0.0,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 48
+        },
+        {
+            "step": 34,
+            "event": "candidate_accepted",
+            "track_id": "track_00001",
+            "target_category": "tv",
+            "probability_true": 0.8766300678253174,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "observation_count": 15,
+            "schema_version": 1,
+            "event_id": 49
+        },
+        {
+            "step": 34,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00001",
+            "target_category": "tv",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 50
+        },
+        {
+            "step": 35,
+            "event": "target_candidate",
+            "target_category": "tv",
+            "detector_confidence": 0.93408203125,
+            "bbox_xyxy": [
+                244.0,
+                0.0,
+                475.0,
+                208.00001525878906
+            ],
+            "track_id": "track_00001",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.8947440981864929,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "mask_area": 0.11499674479166666,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -0.9702254723704231,
+                4.778006241207013,
+                1.450773080393303
+            ],
+            "extent_xyz": [
+                1.2176612858582772,
+                0.5277834809989628,
+                0.7309460548700146
+            ],
+            "point_count": 5000,
+            "camera_distance": 1.2801351990415213,
+            "observation_count": 16,
+            "centroid_drift": 0.19337188577998302,
+            "detector_mean": 0.902740478515625,
+            "detector_std": 0.02829937325207346,
+            "distinct_yaw_bins": 3,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": false,
+            "gt_semantic_overlap": 0.0,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 51
+        },
+        {
+            "step": 35,
+            "event": "candidate_accepted",
+            "track_id": "track_00001",
+            "target_category": "tv",
+            "probability_true": 0.8947440981864929,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "observation_count": 16,
+            "schema_version": 1,
+            "event_id": 52
+        },
+        {
+            "step": 35,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00001",
+            "target_category": "tv",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 53
+        },
+        {
+            "step": 38,
+            "event": "target_candidate",
+            "target_category": "tv",
+            "detector_confidence": 0.89501953125,
+            "bbox_xyxy": [
+                260.0,
+                0.0,
+                565.0,
+                203.0
+            ],
+            "track_id": "track_00001",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.9074942469596863,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "mask_area": 0.14709309895833333,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -0.9799237648304113,
+                4.783658171649362,
+                1.3974336316026084
+            ],
+            "extent_xyz": [
+                1.2198736852141323,
+                0.5296473871486977,
+                0.7294623277471723
+            ],
+            "point_count": 5000,
+            "camera_distance": 1.1348881012683243,
+            "observation_count": 17,
+            "centroid_drift": 0.18226125463904422,
+            "detector_mean": 0.9022863051470589,
+            "detector_std": 0.027514465501765287,
+            "distinct_yaw_bins": 3,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": false,
+            "gt_semantic_overlap": 0.0,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 54
+        },
+        {
+            "step": 38,
+            "event": "candidate_accepted",
+            "track_id": "track_00001",
+            "target_category": "tv",
+            "probability_true": 0.9074942469596863,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "observation_count": 17,
+            "schema_version": 1,
+            "event_id": 55
+        },
+        {
+            "step": 38,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00001",
+            "target_category": "tv",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 56
+        },
+        {
+            "step": 40,
+            "event": "target_candidate",
+            "target_category": "tv",
+            "detector_confidence": 0.89453125,
+            "bbox_xyxy": [
+                260.0,
+                0.0,
+                565.0,
+                203.0
+            ],
+            "track_id": "track_00001",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.9060717821121216,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "mask_area": 0.14710286458333333,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -0.9856077944546133,
+                4.786513988033331,
+                1.4014059341041298
+            ],
+            "extent_xyz": [
+                1.223282537657166,
+                0.5314483743836806,
+                0.7235261973477409
+            ],
+            "point_count": 5000,
+            "camera_distance": 1.1348881012683245,
+            "observation_count": 18,
+            "centroid_drift": 0.17592400350617984,
+            "detector_mean": 0.90185546875,
+            "detector_std": 0.026798194924418692,
+            "distinct_yaw_bins": 3,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": false,
+            "gt_semantic_overlap": 0.0,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 57
+        },
+        {
+            "step": 40,
+            "event": "candidate_accepted",
+            "track_id": "track_00001",
+            "target_category": "tv",
+            "probability_true": 0.9060717821121216,
+            "reason_codes": [
+                "learned_tristate_keep"
+            ],
+            "observation_count": 18,
+            "schema_version": 1,
+            "event_id": 58
+        },
+        {
+            "step": 40,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00001",
+            "target_category": "tv",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 59
+        },
+        {
+            "step": 56,
+            "event": "stop_attempt",
+            "action_source": "policy_or_pointnav",
+            "commit_state": "none",
+            "success_if_stop_now": null,
+            "distance_to_goal": null,
+            "geodesic_to_goal": null,
+            "target_visible": true,
+            "candidate_semantic_correct": null,
+            "candidate_location_correct": null,
+            "schema_version": 1,
+            "event_id": 60
+        }
+    ],
+    "candidate_admission": {
+        "enabled": true,
+        "mode": "learned",
+        "track_id": "track_00001",
+        "verdict": "accept",
+        "probability_true": 0.9060717821121216,
+        "reason_codes": [
+            "learned_tristate_keep"
+        ]
+    },
+    "active_candidate_track": "track_00001",
+    "candidate_admission_summary": {
+        "candidate_track_count": 1,
+        "accepted_track_count": 1,
+        "rejected_track_count": 0,
+        "revoked_track_count": 0,
+        "deferred_observation_count": 2,
+        "timeout_fallback_accept_count": 0,
+        "first_candidate_step": 3,
+        "first_accept_step": 19,
+        "first_revoke_step": null,
+        "candidate_navigation_hijack_count": 38
+    },
+    "nav_mode": "navigate",
+    "step_id": 56
+}

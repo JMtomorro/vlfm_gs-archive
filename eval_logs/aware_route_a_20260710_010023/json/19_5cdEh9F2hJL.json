@@ -1,0 +1,3407 @@
+{
+    "episode_id": "19",
+    "scene_id": "5cdEh9F2hJL",
+    "failure_cause": "did_not_fail",
+    "aware_suggested_route": "route_b_frontier_priority",
+    "distance_to_goal": 0.012312419712543488,
+    "success": 1.0,
+    "spl": 0.15600499725050757,
+    "soft_spl": 0.15562303898729427,
+    "distance_to_goal_reward": -0.0,
+    "traveled_stairs": 0,
+    "target_object": "chair",
+    "gps": "[     7.9029     -1.6876]",
+    "yaw": -29.99998375935313,
+    "target_detected": true,
+    "stop_called": true,
+    "phase0_diagnosis": {
+        "step_count": 249,
+        "mode_counts": {
+            "initialize": 12,
+            "explore": 223,
+            "navigate": 14
+        },
+        "frontier_switch_count": 16,
+        "sticking_to_last_count": 0,
+        "cyclic_suppressed_count": 0,
+        "slow_think_rerank_count": 0,
+        "navigate_enter_step": 81,
+        "stop_called_step": 248,
+        "mean_top_margin": 0.02492740026501164,
+        "min_top_margin": 0.0,
+        "mean_top_value": 0.11610958177797166,
+        "low_margin_step_ratio": 0.7937219730941704
+    },
+    "route_a_enabled": 1.0,
+    "route_a_navigate_allowed": 1.0,
+    "route_a_blocked_fp_candidate": 0.0,
+    "route_a_hypothesis_count": 103.0,
+    "route_a_impact_change_rate": 0.6385542168674698,
+    "route_a_blocked_legacy_navigate": 159.0,
+    "route_a_queue_pending": 3.0,
+    "route_a_queue_delivered": 170.0,
+    "route_a_tcp_delay_steps": 3.0,
+    "route_a_semantic_score": 0.1939834105345469,
+    "route_a_semantic_consistency": 0.805549384056029,
+    "route_a_hypothesis_confidence": 0.7924941795148791,
+    "route_a_hypothesis_state": "soft_commit",
+    "route_a_detection_count": 22.0,
+    "route_a_last_tcp_conf": 0.4904003592843577,
+    "route_a_last_tcp_transition": "weak_hint",
+    "route_a_last_tcp_arb": "accept",
+    "route_a_last_tcp_delay_age": 3.0,
+    "target_hypothesis_summary": {
+        "active_id": "hyp_260c602d",
+        "count": 103,
+        "hypotheses": [
+            {
+                "hypothesis_id": "hyp_c8905044",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -2.0965415205195312,
+                    4.040792321490496
+                ],
+                "created_step": 76,
+                "state": "rejected",
+                "confidence": 0.428069896109795,
+                "detector_confidence": 0.91552734375,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 1.0,
+                "verification_score": 0.5771843350736396,
+                "negative_score": 0.8800732661957107,
+                "detection_count": 13,
+                "last_seen_step": 88,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.15808505330320038,
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "multi_frame_ok",
+                        "stable_track",
+                        "semantic_uncertain",
+                        "multi_frame_semantic_consistent",
+                        "keep_pending"
+                    ],
+                    "reject_reason": "geometry_ok,multi_frame_ok,stable_track,semantic_uncertain,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp"
+                }
+            },
+            {
+                "hypothesis_id": "hyp_b7d36d8d",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -2.179964627206245,
+                    3.868766823510196
+                ],
+                "created_step": 89,
+                "state": "rejected",
+                "confidence": 0.2976132346280659,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 1.0,
+                "verification_score": 0.0,
+                "negative_score": 0.8916322014894118,
+                "detection_count": 6,
+                "last_seen_step": 94,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10836779851058818,
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "multi_frame_ok",
+                        "stable_track",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ],
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,multi_frame_ok,stable_track,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp"
+                }
+            },
+            {
+                "hypothesis_id": "hyp_fe09161b",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -2.203257693566442,
+                    3.7341044644430363
+                ],
+                "created_step": 95,
+                "state": "rejected",
+                "confidence": 0.2048858288020824,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8905839818102941,
+                "detection_count": 1,
+                "last_seen_step": 95,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10941601818970592,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_57c615a9",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -2.203257693566442,
+                    3.7341044644430363
+                ],
+                "created_step": 96,
+                "state": "rejected",
+                "confidence": 0.20500247408585012,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8901421436142041,
+                "detection_count": 1,
+                "last_seen_step": 96,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10985785638579587,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_bf781a48",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -2.203257693566442,
+                    3.7341044644430363
+                ],
+                "created_step": 97,
+                "state": "rejected",
+                "confidence": 0.2055534364162739,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8880551650898716,
+                "detection_count": 1,
+                "last_seen_step": 97,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11194483491012841,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_720adea6",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -2.203257693566442,
+                    3.7341044644430363
+                ],
+                "created_step": 98,
+                "state": "rejected",
+                "confidence": 0.20230079082336525,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.9003757923357377,
+                "detection_count": 1,
+                "last_seen_step": 98,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.09962420766426228,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_167329b5",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -2.203257693566442,
+                    3.7341044644430363
+                ],
+                "created_step": 99,
+                "state": "rejected",
+                "confidence": 0.20435073994210612,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8926108335526284,
+                "detection_count": 1,
+                "last_seen_step": 99,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10738916644737163,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_05dfad1d",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -2.203257693566442,
+                    3.7341044644430363
+                ],
+                "created_step": 100,
+                "state": "rejected",
+                "confidence": 0.2058569275177255,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8869055775843732,
+                "detection_count": 1,
+                "last_seen_step": 100,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11309442241562687,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_c523b5de",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -1.8400795877061509,
+                    3.6170987323594908
+                ],
+                "created_step": 101,
+                "state": "rejected",
+                "confidence": 0.3691959324265338,
+                "detector_confidence": 0.8447265625,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 1.0,
+                "verification_score": 0.0,
+                "negative_score": 0.8933074873585545,
+                "detection_count": 8,
+                "last_seen_step": 108,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.12267758135044715,
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "multi_frame_ok",
+                        "stable_track",
+                        "semantic_uncertain",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "evidence_weak_downgrade",
+                        "weak_merge"
+                    ],
+                    "reject_reason": "geometry_ok,multi_frame_ok,stable_track,semantic_uncertain,multi_frame_semantic_unstable,semantic_geometry_conflict,semantic_reject_tcp"
+                }
+            },
+            {
+                "hypothesis_id": "hyp_d60ed26b",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -1.716063491824918,
+                    3.6237841079581714
+                ],
+                "created_step": 109,
+                "state": "rejected",
+                "confidence": 0.23320041896049812,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.42000000000000004,
+                "verification_score": 0.0,
+                "negative_score": 0.8814800708400736,
+                "detection_count": 2,
+                "last_seen_step": 110,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11851992915992639,
+                    "last_negative_reason": "semantic_reject",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "multi_frame_ok",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ],
+                    "reject_reason": "geometry_ok,multi_frame_ok,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp"
+                }
+            },
+            {
+                "hypothesis_id": "hyp_77510a83",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -1.7160634918249182,
+                    3.623784107958172
+                ],
+                "created_step": 111,
+                "state": "rejected",
+                "confidence": 0.2066703656439835,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8838243725606686,
+                "detection_count": 1,
+                "last_seen_step": 111,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11617562743933138,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_0bfaf43a",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -1.7160634918249182,
+                    3.623784107958172
+                ],
+                "created_step": 112,
+                "state": "rejected",
+                "confidence": 0.20584551276394727,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8869488152880786,
+                "detection_count": 1,
+                "last_seen_step": 112,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11305118471192147,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_1b785d57",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -1.7160634918249182,
+                    3.623784107958172
+                ],
+                "created_step": 113,
+                "state": "rejected",
+                "confidence": 0.20575995424585208,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8872729005838936,
+                "detection_count": 1,
+                "last_seen_step": 113,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11272709941610634,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_011543af",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -1.7160634918249182,
+                    3.623784107958172
+                ],
+                "created_step": 114,
+                "state": "rejected",
+                "confidence": 0.20498806811458686,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8901967116871711,
+                "detection_count": 1,
+                "last_seen_step": 114,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.1098032883128289,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_6c86de01",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -1.7160634918249182,
+                    3.623784107958172
+                ],
+                "created_step": 115,
+                "state": "rejected",
+                "confidence": 0.20481667723989508,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.890845919545852,
+                "detection_count": 1,
+                "last_seen_step": 115,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10915408045414793,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_bb6dee38",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -1.7160634918249182,
+                    3.623784107958172
+                ],
+                "created_step": 116,
+                "state": "rejected",
+                "confidence": 0.20512080031393162,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8896939382048045,
+                "detection_count": 1,
+                "last_seen_step": 116,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11030606179519556,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_6fb501bd",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -1.7160634918249182,
+                    3.623784107958172
+                ],
+                "created_step": 117,
+                "state": "rejected",
+                "confidence": 0.20533218589059843,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8888932352628849,
+                "detection_count": 1,
+                "last_seen_step": 117,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11110676473711509,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_051b24c1",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -1.7160634918249182,
+                    3.623784107958172
+                ],
+                "created_step": 118,
+                "state": "rejected",
+                "confidence": 0.2066569048539656,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8838753604016455,
+                "detection_count": 1,
+                "last_seen_step": 118,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11612463959835448,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_d4490654",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -1.7160634918249182,
+                    3.623784107958172
+                ],
+                "created_step": 119,
+                "state": "rejected",
+                "confidence": 0.20677147323826975,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8834413892489782,
+                "detection_count": 1,
+                "last_seen_step": 119,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11655861075102183,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_8ace1120",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -1.7160634918249182,
+                    3.623784107958172
+                ],
+                "created_step": 120,
+                "state": "rejected",
+                "confidence": 0.2067151299467854,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8836548108076311,
+                "detection_count": 1,
+                "last_seen_step": 120,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11634518919236893,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_01bffe86",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -1.7160634918249182,
+                    3.623784107958172
+                ],
+                "created_step": 121,
+                "state": "rejected",
+                "confidence": 0.2050703744538782,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8898849452504612,
+                "detection_count": 1,
+                "last_seen_step": 121,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11011505474953871,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_2c71d551",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -1.7160634918249182,
+                    3.623784107958172
+                ],
+                "created_step": 122,
+                "state": "rejected",
+                "confidence": 0.20582339073328162,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8870326108587817,
+                "detection_count": 1,
+                "last_seen_step": 122,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11296738914121826,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_92f4e45d",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -1.716063491824918,
+                    3.6237841079581714
+                ],
+                "created_step": 123,
+                "state": "rejected",
+                "confidence": 0.27045154834330726,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.76595,
+                "verification_score": 0.0,
+                "negative_score": 0.8914950927769809,
+                "detection_count": 4,
+                "last_seen_step": 126,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10850490722301905,
+                    "last_negative_reason": "semantic_reject",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "multi_frame_ok",
+                        "stable_track",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ],
+                    "reject_reason": "geometry_ok,multi_frame_ok,stable_track,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp"
+                }
+            },
+            {
+                "hypothesis_id": "hyp_dea4f28f",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -1.7160634918249182,
+                    3.623784107958172
+                ],
+                "created_step": 127,
+                "state": "rejected",
+                "confidence": 0.20452411291322053,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8919541177529526,
+                "detection_count": 1,
+                "last_seen_step": 127,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.1080458822470474,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_b6fb20f0",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -1.7160634918249182,
+                    3.623784107958172
+                ],
+                "created_step": 128,
+                "state": "rejected",
+                "confidence": 0.2046738808156943,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8913868150920671,
+                "detection_count": 1,
+                "last_seen_step": 128,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10861318490793295,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_e58f40f7",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -1.7160634918249182,
+                    3.623784107958172
+                ],
+                "created_step": 129,
+                "state": "rejected",
+                "confidence": 0.20446402838687472,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8921817106557777,
+                "detection_count": 1,
+                "last_seen_step": 129,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10781828934422234,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_f7f75f1f",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -1.7160634918249182,
+                    3.623784107958172
+                ],
+                "created_step": 130,
+                "state": "rejected",
+                "confidence": 0.20331854403694347,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8965206665267293,
+                "detection_count": 1,
+                "last_seen_step": 130,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10347933347327071,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_b106b4ef",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -1.7160634918249182,
+                    3.623784107958172
+                ],
+                "created_step": 131,
+                "state": "rejected",
+                "confidence": 0.2036293053341216,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8953435404010547,
+                "detection_count": 1,
+                "last_seen_step": 131,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10465645959894528,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_e54fef97",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -1.7160634918249182,
+                    3.623784107958172
+                ],
+                "created_step": 132,
+                "state": "rejected",
+                "confidence": 0.20429834761763466,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8928092893271415,
+                "detection_count": 1,
+                "last_seen_step": 132,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10719071067285851,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_c542c51b",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -1.7160634918249182,
+                    3.623784107958172
+                ],
+                "created_step": 133,
+                "state": "rejected",
+                "confidence": 0.20517132863950152,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8895025430321912,
+                "detection_count": 1,
+                "last_seen_step": 133,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.1104974569678088,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_f27ef40c",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -1.7160634918249182,
+                    3.623784107958172
+                ],
+                "created_step": 134,
+                "state": "rejected",
+                "confidence": 0.20262456909562446,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.899149359486271,
+                "detection_count": 1,
+                "last_seen_step": 134,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10085064051372901,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_b721f923",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -1.7160634918249182,
+                    3.623784107958172
+                ],
+                "created_step": 135,
+                "state": "rejected",
+                "confidence": 0.20264574740160127,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8990691386302982,
+                "detection_count": 1,
+                "last_seen_step": 135,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10093086136970174,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_7b20a834",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -1.7160634918249182,
+                    3.623784107958172
+                ],
+                "created_step": 136,
+                "state": "rejected",
+                "confidence": 0.20262456909562446,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.899149359486271,
+                "detection_count": 1,
+                "last_seen_step": 136,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10085064051372901,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_d61342a9",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -1.7160634918249182,
+                    3.623784107958172
+                ],
+                "created_step": 137,
+                "state": "rejected",
+                "confidence": 0.20449482735917104,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.892065047881928,
+                "detection_count": 1,
+                "last_seen_step": 137,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.107934952118072,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_37482473",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -1.7160634918249182,
+                    3.623784107958172
+                ],
+                "created_step": 138,
+                "state": "rejected",
+                "confidence": 0.2044634879509188,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8921837577616712,
+                "detection_count": 1,
+                "last_seen_step": 138,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10781624223832877,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_a96c9945",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -1.7160634918249182,
+                    3.623784107958172
+                ],
+                "created_step": 139,
+                "state": "rejected",
+                "confidence": 0.20433307596410114,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.892677742560223,
+                "detection_count": 1,
+                "last_seen_step": 139,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.107322257439777,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_c1f2f048",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -1.7160634918249182,
+                    3.623784107958172
+                ],
+                "created_step": 140,
+                "state": "rejected",
+                "confidence": 0.20437293817738905,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8925267493280717,
+                "detection_count": 1,
+                "last_seen_step": 140,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10747325067192826,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_9cbf2f19",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -1.7160634918249182,
+                    3.623784107958172
+                ],
+                "created_step": 141,
+                "state": "rejected",
+                "confidence": 0.2041122021370935,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.893514385844343,
+                "detection_count": 1,
+                "last_seen_step": 141,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10648561415565708,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_f4700288",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -1.7160634918249182,
+                    3.623784107958172
+                ],
+                "created_step": 142,
+                "state": "rejected",
+                "confidence": 0.20257959685746155,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8993197088732517,
+                "detection_count": 1,
+                "last_seen_step": 142,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10068029112674821,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_ebc360f7",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -1.7160634918249182,
+                    3.623784107958172
+                ],
+                "created_step": 143,
+                "state": "rejected",
+                "confidence": 0.20154010628323135,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.9032571731695783,
+                "detection_count": 1,
+                "last_seen_step": 143,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.0967428268304217,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_406ee7a2",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -1.7160634918249182,
+                    3.623784107958172
+                ],
+                "created_step": 144,
+                "state": "rejected",
+                "confidence": 0.20080042897054454,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.9060589811721799,
+                "detection_count": 1,
+                "last_seen_step": 144,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.09394101882782013,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_e41d6872",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -1.7160634918249182,
+                    3.623784107958172
+                ],
+                "created_step": 145,
+                "state": "rejected",
+                "confidence": 0.20176142421563437,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.9024188476680518,
+                "detection_count": 1,
+                "last_seen_step": 145,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.09758115233194815,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_ab89e86c",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -1.7160634918249182,
+                    3.623784107958172
+                ],
+                "created_step": 146,
+                "state": "rejected",
+                "confidence": 0.20195444373231056,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.9016877131351873,
+                "detection_count": 1,
+                "last_seen_step": 146,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.0983122868648127,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_42384084",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -1.7160634918249182,
+                    3.623784107958172
+                ],
+                "created_step": 147,
+                "state": "rejected",
+                "confidence": 0.20295335800633899,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8979039469456856,
+                "detection_count": 1,
+                "last_seen_step": 147,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10209605305431431,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_c55f2b48",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -1.716063491824918,
+                    3.6237841079581714
+                ],
+                "created_step": 148,
+                "state": "rejected",
+                "confidence": 0.26861744307918356,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.76595,
+                "verification_score": 0.0,
+                "negative_score": 0.8967520279765728,
+                "detection_count": 4,
+                "last_seen_step": 151,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10324797202342714,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,multi_frame_ok,stable_track,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "multi_frame_ok",
+                        "stable_track",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_166329c4",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -1.7160634918249182,
+                    3.623784107958172
+                ],
+                "created_step": 152,
+                "state": "rejected",
+                "confidence": 0.2018813042286389,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.9019647567097011,
+                "detection_count": 1,
+                "last_seen_step": 152,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.09803524329029886,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_5d0cc10c",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -1.7160634918249182,
+                    3.623784107958172
+                ],
+                "created_step": 153,
+                "state": "rejected",
+                "confidence": 0.20416007467552397,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8933330504715001,
+                "detection_count": 1,
+                "last_seen_step": 153,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10666694952849987,
+                    "last_negative_reason": "semantic_reject"
+                }
+            },
+            {
+                "hypothesis_id": "hyp_285684d0",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -1.716063491824918,
+                    3.6237841079581714
+                ],
+                "created_step": 154,
+                "state": "rejected",
+                "confidence": 0.3901577416312386,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.000630966524954402,
+                "verification_score": 0.0,
+                "negative_score": 0.0,
+                "detection_count": 2,
+                "last_seen_step": 155,
+                "pending_steps": 40,
+                "metadata": {
+                    "semantic_score": 0.12722203788812364,
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "multi_frame_ok",
+                        "semantic_uncertain",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "evidence_weak_downgrade",
+                        "weak_merge"
+                    ],
+                    "reject_reason": "pending_timeout"
+                }
+            },
+            {
+                "hypothesis_id": "hyp_05c7d018",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -0.7048987987004032,
+                    2.8694420351855188
+                ],
+                "created_step": 156,
+                "state": "rejected",
+                "confidence": 0.35964586852173364,
+                "detector_confidence": 0.81689453125,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 1.0,
+                "verification_score": 0.0,
+                "negative_score": 0.903974466225021,
+                "detection_count": 7,
+                "last_seen_step": 162,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.09612365181795987,
+                    "last_negative_reason": "semantic_reject|damped_by_strong_positive",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "multi_frame_ok",
+                        "stable_track",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ],
+                    "reject_reason": "geometry_ok,multi_frame_ok,stable_track,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp"
+                }
+            },
+            {
+                "hypothesis_id": "hyp_6ec03715",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -0.7048987987004032,
+                    2.869442035185519
+                ],
+                "created_step": 163,
+                "state": "rejected",
+                "confidence": 0.20100991728751721,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.9052654648200106,
+                "detection_count": 1,
+                "last_seen_step": 163,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.09473453517998938,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_83825332",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -0.7048987987004032,
+                    2.869442035185519
+                ],
+                "created_step": 164,
+                "state": "rejected",
+                "confidence": 0.20061145677928635,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.9067747849269456,
+                "detection_count": 1,
+                "last_seen_step": 164,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.09322521507305431,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_843e9878",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -0.7048987987004032,
+                    2.869442035185519
+                ],
+                "created_step": 165,
+                "state": "rejected",
+                "confidence": 0.20026850154611278,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.9080738577798759,
+                "detection_count": 1,
+                "last_seen_step": 165,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.09192614222012403,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_7c8a51ea",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -0.7048987987004032,
+                    2.869442035185519
+                ],
+                "created_step": 166,
+                "state": "rejected",
+                "confidence": 0.19943982325484944,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.9112127907013279,
+                "detection_count": 1,
+                "last_seen_step": 166,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.08878720929867216,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_9ddd6a62",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -0.7048987987004032,
+                    2.869442035185519
+                ],
+                "created_step": 167,
+                "state": "rejected",
+                "confidence": 0.19913549002601763,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.9123655680832665,
+                "detection_count": 1,
+                "last_seen_step": 167,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.08763443191673342,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_7a8ea23b",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -0.7048987987004032,
+                    2.869442035185519
+                ],
+                "created_step": 168,
+                "state": "rejected",
+                "confidence": 0.19944347912876598,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.9111989426940683,
+                "detection_count": 1,
+                "last_seen_step": 168,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.08880105730593163,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_d72ab8d2",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -0.7048987987004032,
+                    2.869442035185519
+                ],
+                "created_step": 169,
+                "state": "rejected",
+                "confidence": 0.2010140297692516,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.9052498872376833,
+                "detection_count": 1,
+                "last_seen_step": 169,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.09475011276231671,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_7264bb2c",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -0.7048987987004032,
+                    2.869442035185519
+                ],
+                "created_step": 170,
+                "state": "rejected",
+                "confidence": 0.20351679951559656,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8957696988045585,
+                "detection_count": 1,
+                "last_seen_step": 170,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10423030119544151,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_aa970838",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -0.7048987987004032,
+                    2.8694420351855188
+                ],
+                "created_step": 171,
+                "state": "rejected",
+                "confidence": 0.2741804217349175,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.76595,
+                "verification_score": 0.0,
+                "negative_score": 0.8808073497283047,
+                "detection_count": 4,
+                "last_seen_step": 174,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.12235298485119064,
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_uncertain,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "multi_frame_ok",
+                        "stable_track",
+                        "semantic_uncertain",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "evidence_weak_downgrade",
+                        "weak_merge"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_a1254e36",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -0.7048987987004032,
+                    2.869442035185519
+                ],
+                "created_step": 175,
+                "state": "rejected",
+                "confidence": 0.20724696636572434,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8816402789177109,
+                "detection_count": 1,
+                "last_seen_step": 175,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11835972108228915,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_c79f5672",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -0.7048987987004032,
+                    2.8694420351855188
+                ],
+                "created_step": 176,
+                "state": "rejected",
+                "confidence": 0.274199259927423,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.76595,
+                "verification_score": 0.0,
+                "negative_score": 0.8807533554678791,
+                "detection_count": 4,
+                "last_seen_step": 179,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11958546019911245,
+                    "reject_reason": "geometry_ok,multi_frame_ok,stable_track,semantic_uncertain,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "multi_frame_ok",
+                        "stable_track",
+                        "semantic_uncertain",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_9e6d6d23",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -0.7048987987004032,
+                    2.8694420351855188
+                ],
+                "created_step": 180,
+                "state": "rejected",
+                "confidence": 0.23189589990538748,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.42000000000000004,
+                "verification_score": 0.0,
+                "negative_score": 0.8858723908909513,
+                "detection_count": 2,
+                "last_seen_step": 181,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.1141276091090487,
+                    "last_negative_reason": "semantic_reject",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "multi_frame_ok",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ],
+                    "reject_reason": "geometry_ok,multi_frame_ok,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp"
+                }
+            },
+            {
+                "hypothesis_id": "hyp_e9ebecb1",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -0.7048987987004032,
+                    2.869442035185519
+                ],
+                "created_step": 182,
+                "state": "rejected",
+                "confidence": 0.20544471942226028,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8884669718853778,
+                "detection_count": 1,
+                "last_seen_step": 182,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.1115330281146222,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_9ba53525",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -0.7048987987004032,
+                    2.869442035185519
+                ],
+                "created_step": 183,
+                "state": "rejected",
+                "confidence": 0.2046501596466019,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8914766680052959,
+                "detection_count": 1,
+                "last_seen_step": 183,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10852333199470413,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_6cd0dbb2",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -0.7048987987004032,
+                    2.869442035185519
+                ],
+                "created_step": 184,
+                "state": "rejected",
+                "confidence": 0.203545755860555,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8956600156797159,
+                "detection_count": 1,
+                "last_seen_step": 184,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10433998432028414,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_194f2a28",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -0.7048987987004032,
+                    2.869442035185519
+                ],
+                "created_step": 185,
+                "state": "rejected",
+                "confidence": 0.20285397923631343,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.898280381680631,
+                "detection_count": 1,
+                "last_seen_step": 185,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10171961831936902,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_3c228649",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -0.7048987987004032,
+                    2.869442035185519
+                ],
+                "created_step": 186,
+                "state": "rejected",
+                "confidence": 0.2014709430744159,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.9035191550211519,
+                "detection_count": 1,
+                "last_seen_step": 186,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.09648084497884807,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_b3c1fb64",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -0.7048987987004032,
+                    2.869442035185519
+                ],
+                "created_step": 187,
+                "state": "rejected",
+                "confidence": 0.20233295968532317,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.9002539405858971,
+                "detection_count": 1,
+                "last_seen_step": 187,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.09974605941410289,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_383f3900",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -0.7048987987004032,
+                    2.869442035185519
+                ],
+                "created_step": 188,
+                "state": "rejected",
+                "confidence": 0.20420230904109,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8931730718140531,
+                "detection_count": 1,
+                "last_seen_step": 188,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10682692818594682,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_a97fed9b",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -0.7048987987004032,
+                    2.869442035185519
+                ],
+                "created_step": 189,
+                "state": "rejected",
+                "confidence": 0.2059501764252594,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8865523620255326,
+                "detection_count": 1,
+                "last_seen_step": 189,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11344763797446747,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_3f001284",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -0.7048987987004032,
+                    2.869442035185519
+                ],
+                "created_step": 190,
+                "state": "rejected",
+                "confidence": 0.20473105022356408,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8911702643046815,
+                "detection_count": 1,
+                "last_seen_step": 190,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10882973569531845,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_46ed0d16",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -0.7048987987004032,
+                    2.869442035185519
+                ],
+                "created_step": 191,
+                "state": "rejected",
+                "confidence": 0.2021237038745038,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.9010465762329403,
+                "detection_count": 1,
+                "last_seen_step": 191,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.09895342376705969,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_0d3d8989",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -0.7048987987004032,
+                    2.869442035185519
+                ],
+                "created_step": 192,
+                "state": "rejected",
+                "confidence": 0.20112713980716745,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.9048214401243657,
+                "detection_count": 1,
+                "last_seen_step": 192,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.09517855987563434,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_39ca8492",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -0.7048987987004032,
+                    2.869442035185519
+                ],
+                "created_step": 193,
+                "state": "rejected",
+                "confidence": 0.2012210500799081,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.9044657193942875,
+                "detection_count": 1,
+                "last_seen_step": 193,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.09553428060571242,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_7b4e45a6",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -0.7048987987004032,
+                    2.869442035185519
+                ],
+                "created_step": 194,
+                "state": "rejected",
+                "confidence": 0.20143545223641252,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.9036535900135889,
+                "detection_count": 1,
+                "last_seen_step": 194,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.09634640998641103,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_69372fad",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -0.7048987987004032,
+                    2.869442035185519
+                ],
+                "created_step": 195,
+                "state": "rejected",
+                "confidence": 0.201690572974936,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.9026872235797878,
+                "detection_count": 1,
+                "last_seen_step": 195,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.0973127764202122,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_12484e11",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -0.7048987987004032,
+                    2.869442035185519
+                ],
+                "created_step": 196,
+                "state": "rejected",
+                "confidence": 0.20291981705821946,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.898030995991593,
+                "detection_count": 1,
+                "last_seen_step": 196,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10196900400840705,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_ddc5e207",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -0.7048987987004032,
+                    2.869442035185519
+                ],
+                "created_step": 197,
+                "state": "rejected",
+                "confidence": 0.20414725789051136,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8933815988995782,
+                "detection_count": 1,
+                "last_seen_step": 197,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10661840110042171,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_1d827cfd",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -0.7048987987004032,
+                    2.869442035185519
+                ],
+                "created_step": 198,
+                "state": "rejected",
+                "confidence": 0.20559604861904146,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8878937552309035,
+                "detection_count": 1,
+                "last_seen_step": 198,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11210624476909645,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_6011e171",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -0.7048987987004032,
+                    2.869442035185519
+                ],
+                "created_step": 199,
+                "state": "rejected",
+                "confidence": 0.20629113935635354,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8852608357713883,
+                "detection_count": 1,
+                "last_seen_step": 199,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11473916422861179,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_6a2e3f3a",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -0.7048987987004032,
+                    2.8694420351855188
+                ],
+                "created_step": 200,
+                "state": "rejected",
+                "confidence": 0.26789054768404774,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.76595,
+                "verification_score": 0.0,
+                "negative_score": 0.8988354645512651,
+                "detection_count": 4,
+                "last_seen_step": 203,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10116453544873488,
+                    "last_negative_reason": "semantic_reject",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "multi_frame_ok",
+                        "stable_track",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ],
+                    "reject_reason": "geometry_ok,multi_frame_ok,stable_track,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp"
+                }
+            },
+            {
+                "hypothesis_id": "hyp_9d7adb91",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -0.7048987987004032,
+                    2.869442035185519
+                ],
+                "created_step": 204,
+                "state": "rejected",
+                "confidence": 0.20249101832850194,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8996552336041593,
+                "detection_count": 1,
+                "last_seen_step": 204,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10034476639584064,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_8af890f9",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -0.7048987987004032,
+                    2.869442035185519
+                ],
+                "created_step": 205,
+                "state": "rejected",
+                "confidence": 0.20218292879047153,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.9008222394300321,
+                "detection_count": 1,
+                "last_seen_step": 205,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.09917776056996781,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_9de95934",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -0.7048987987004032,
+                    2.869442035185519
+                ],
+                "created_step": 206,
+                "state": "rejected",
+                "confidence": 0.20348613878100896,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8958858379507236,
+                "detection_count": 1,
+                "last_seen_step": 206,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10411416204927638,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_5df2cb92",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -0.7048987987004032,
+                    2.869442035185519
+                ],
+                "created_step": 207,
+                "state": "rejected",
+                "confidence": 0.2029050203626356,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8980870440809258,
+                "detection_count": 1,
+                "last_seen_step": 207,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10191295591907422,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_c6f83ae3",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -0.7048987987004032,
+                    2.869442035185519
+                ],
+                "created_step": 208,
+                "state": "rejected",
+                "confidence": 0.20244500020194173,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8998295446896147,
+                "detection_count": 1,
+                "last_seen_step": 208,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10017045531038521,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_0c6295d0",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -0.7048987987004032,
+                    2.869442035185519
+                ],
+                "created_step": 209,
+                "state": "rejected",
+                "confidence": 0.20155496687012428,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.9032008830677111,
+                "detection_count": 1,
+                "last_seen_step": 209,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.09679911693228894,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_173aa824",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -0.7048987987004032,
+                    2.869442035185519
+                ],
+                "created_step": 210,
+                "state": "rejected",
+                "confidence": 0.20254676676098415,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8994440652993024,
+                "detection_count": 1,
+                "last_seen_step": 210,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10055593470069758,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_15d21e2e",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -0.7048987987004032,
+                    2.869442035185519
+                ],
+                "created_step": 211,
+                "state": "rejected",
+                "confidence": 0.20331564700106405,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8965316401474847,
+                "detection_count": 1,
+                "last_seen_step": 211,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10346835985251536,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_6e02158f",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -0.7048987987004032,
+                    2.869442035185519
+                ],
+                "created_step": 212,
+                "state": "rejected",
+                "confidence": 0.20326600009746865,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8967196966004976,
+                "detection_count": 1,
+                "last_seen_step": 212,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10328030339950245,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_63df2e99",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -0.7048987987004032,
+                    2.869442035185519
+                ],
+                "created_step": 213,
+                "state": "rejected",
+                "confidence": 0.2052601952879585,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8891659269395511,
+                "detection_count": 1,
+                "last_seen_step": 213,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11083407306044893,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_79ace50b",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -0.7048987987004032,
+                    2.8694420351855188
+                ],
+                "created_step": 214,
+                "state": "rejected",
+                "confidence": 0.23227265678252518,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.42000000000000004,
+                "verification_score": 0.0,
+                "negative_score": 0.8846038492170869,
+                "detection_count": 2,
+                "last_seen_step": 215,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.1153961507829131,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,multi_frame_ok,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "multi_frame_ok",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_6e65ad81",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -0.7048987987004032,
+                    2.869442035185519
+                ],
+                "created_step": 216,
+                "state": "rejected",
+                "confidence": 0.20378081373836793,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8947696449304245,
+                "detection_count": 1,
+                "last_seen_step": 216,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.1052303550695755,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_931aa7b8",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -0.7048987987004032,
+                    2.869442035185519
+                ],
+                "created_step": 217,
+                "state": "rejected",
+                "confidence": 0.20210911590612596,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.9011018336889169,
+                "detection_count": 1,
+                "last_seen_step": 217,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.09889816631108311,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_d83e71a1",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -0.7048987987004032,
+                    2.869442035185519
+                ],
+                "created_step": 218,
+                "state": "rejected",
+                "confidence": 0.20221858059482295,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.9006871947165798,
+                "detection_count": 1,
+                "last_seen_step": 218,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.09931280528342018,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_5c7ad071",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -0.7048987987004032,
+                    2.869442035185519
+                ],
+                "created_step": 219,
+                "state": "rejected",
+                "confidence": 0.20226278135067927,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.9005197676110634,
+                "detection_count": 1,
+                "last_seen_step": 219,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.0994802323889366,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_a6d55816",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -0.7048987987004032,
+                    2.869442035185519
+                ],
+                "created_step": 220,
+                "state": "rejected",
+                "confidence": 0.20271372761449102,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8988116378238977,
+                "detection_count": 1,
+                "last_seen_step": 220,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10118836217610233,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_bff2f19c",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -0.7048987987004032,
+                    2.869442035185519
+                ],
+                "created_step": 221,
+                "state": "rejected",
+                "confidence": 0.2039657880944239,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8940689844908186,
+                "detection_count": 1,
+                "last_seen_step": 221,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10593101550918135,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_43849a07",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -0.7048987987004032,
+                    2.869442035185519
+                ],
+                "created_step": 222,
+                "state": "rejected",
+                "confidence": 0.2063861637681114,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8849008948177599,
+                "detection_count": 1,
+                "last_seen_step": 222,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11509910518224015,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_0a8f2633",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -0.7048987987004032,
+                    2.869442035185519
+                ],
+                "created_step": 223,
+                "state": "rejected",
+                "confidence": 0.20514792836056953,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8895911804523882,
+                "detection_count": 1,
+                "last_seen_step": 223,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11040881954761185,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_37db45e1",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -0.7048987987004032,
+                    2.869442035185519
+                ],
+                "created_step": 224,
+                "state": "rejected",
+                "confidence": 0.20404719914727043,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8937606092906424,
+                "detection_count": 1,
+                "last_seen_step": 224,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10623939070935765,
+                    "last_negative_reason": "semantic_reject"
+                }
+            },
+            {
+                "hypothesis_id": "hyp_83c4eb6f",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -0.7048987987004032,
+                    2.869442035185519
+                ],
+                "created_step": 225,
+                "state": "rejected",
+                "confidence": 0.2030066752052071,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.897701987859064,
+                "detection_count": 1,
+                "last_seen_step": 225,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10229801214093609,
+                    "last_negative_reason": "semantic_reject"
+                }
+            },
+            {
+                "hypothesis_id": "hyp_0eee2dfc",
+                "target_class": "chair",
+                "centroid_xy": [
+                    -0.7048987987004032,
+                    2.869442035185519
+                ],
+                "created_step": 226,
+                "state": "rejected",
+                "confidence": 0.2034344615245347,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8960815851343383,
+                "detection_count": 1,
+                "last_seen_step": 226,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10391841486566171,
+                    "last_negative_reason": "semantic_reject"
+                }
+            },
+            {
+                "hypothesis_id": "hyp_260c602d",
+                "target_class": "chair",
+                "centroid_xy": [
+                    8.234661399782112,
+                    1.2449835913066267
+                ],
+                "created_step": 227,
+                "state": "soft_commit",
+                "confidence": 0.7924941795148791,
+                "detector_confidence": 0.94189453125,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 1.0,
+                "verification_score": 0.5855406238491938,
+                "negative_score": 0.0,
+                "detection_count": 22,
+                "last_seen_step": 248,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.1939834105345469,
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "multi_frame_ok",
+                        "stable_track",
+                        "semantic_support",
+                        "keep_pending"
+                    ]
+                }
+            }
+        ],
+        "recent_events": [
+            {
+                "event": "tcp:soft_commit->soft_commit",
+                "hypothesis_id": "hyp_260c602d",
+                "state": "soft_commit",
+                "confidence": 0.7890762107648791,
+                "step": 239
+            },
+            {
+                "event": "tcp:soft_commit->soft_commit",
+                "hypothesis_id": "hyp_260c602d",
+                "state": "soft_commit",
+                "confidence": 0.7924941795148791,
+                "step": 240
+            },
+            {
+                "event": "tcp:soft_commit->pending",
+                "hypothesis_id": "hyp_260c602d",
+                "state": "pending",
+                "confidence": 0.7924941795148791,
+                "step": 241
+            },
+            {
+                "event": "tcp:pending->pending",
+                "hypothesis_id": "hyp_260c602d",
+                "state": "pending",
+                "confidence": 0.7924941795148791,
+                "step": 242
+            },
+            {
+                "event": "tcp:pending->pending",
+                "hypothesis_id": "hyp_260c602d",
+                "state": "pending",
+                "confidence": 0.7924941795148791,
+                "step": 243
+            },
+            {
+                "event": "tcp:pending->soft_commit",
+                "hypothesis_id": "hyp_260c602d",
+                "state": "soft_commit",
+                "confidence": 0.7924941795148791,
+                "step": 244
+            },
+            {
+                "event": "tcp:soft_commit->soft_commit",
+                "hypothesis_id": "hyp_260c602d",
+                "state": "soft_commit",
+                "confidence": 0.7924941795148791,
+                "step": 245
+            },
+            {
+                "event": "tcp:soft_commit->soft_commit",
+                "hypothesis_id": "hyp_260c602d",
+                "state": "soft_commit",
+                "confidence": 0.7924941795148791,
+                "step": 246
+            },
+            {
+                "event": "tcp:soft_commit->soft_commit",
+                "hypothesis_id": "hyp_260c602d",
+                "state": "soft_commit",
+                "confidence": 0.7924941795148791,
+                "step": 247
+            },
+            {
+                "event": "tcp:soft_commit->soft_commit",
+                "hypothesis_id": "hyp_260c602d",
+                "state": "soft_commit",
+                "confidence": 0.7924941795148791,
+                "step": 248
+            }
+        ]
+    },
+    "route_a": {
+        "route_a": true,
+        "navigate_allowed": true,
+        "legacy_would_navigate": true,
+        "blocked_false_positive_candidate": false,
+        "hypothesis_state": "soft_commit",
+        "hypothesis_confidence": 0.7924941795148791,
+        "queue_pending": 3,
+        "semantic_score": 0.1939834105345469,
+        "stop_allowed": true
+    },
+    "nav_mode": "navigate",
+    "step_id": 248
+}

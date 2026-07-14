@@ -76,6 +76,14 @@ def main() -> None:
     spl_values = [float(ep.get("spl", 0.0)) for ep in ordered_records]
     soft_spl_values = [float(ep.get("soft_spl", 0.0)) for ep in ordered_records if ep.get("soft_spl") is not None]
     failure_counts = Counter(str(ep.get("failure_cause", "unknown")) for ep in ordered_records)
+    candidate_counts = Counter()
+    observations_before_accept: List[float] = []
+    for event in event_records:
+        name = str(event.get("event", ""))
+        if name.startswith("candidate_"):
+            candidate_counts[name] += 1
+            if name == "candidate_accepted" and event.get("observation_count") is not None:
+                observations_before_accept.append(float(event["observation_count"]))
 
     summary = {
         "num_expected": int(manifest["num_episodes"]),
@@ -86,6 +94,27 @@ def main() -> None:
         "spl": mean(spl_values) if spl_values else 0.0,
         "soft_spl": mean(soft_spl_values) if soft_spl_values else None,
         "failure_counts": dict(failure_counts),
+        "candidate_event_counts": dict(candidate_counts),
+        "candidate_accept_rate": (
+            candidate_counts.get("candidate_accepted", 0)
+            / max(
+                candidate_counts.get("candidate_accepted", 0)
+                + candidate_counts.get("candidate_rejected", 0)
+                + candidate_counts.get("candidate_deferred", 0),
+                1,
+            )
+        ),
+        "candidate_reject_rate": (
+            candidate_counts.get("candidate_rejected", 0)
+            / max(
+                candidate_counts.get("candidate_accepted", 0)
+                + candidate_counts.get("candidate_rejected", 0)
+                + candidate_counts.get("candidate_deferred", 0),
+                1,
+            )
+        ),
+        "candidate_revoke_count": candidate_counts.get("candidate_revoked", 0),
+        "mean_observations_before_accept": mean(observations_before_accept) if observations_before_accept else None,
     }
 
     summary_path = run_dir / "summary.json"

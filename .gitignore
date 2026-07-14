@@ -188,9 +188,25 @@ __pycache__/
 *.pyc
 
 *.pt
-outputs/
-tb/
 video_dir/
 lockfiles/
-eval_logs/
 *.bundle
+
+# === SJM archive: keep result logs, exclude process noise ===
+
+# Outputs: keep logs and hydra configs, exclude debug images
+!outputs/
+outputs/**/gs_active_debug/
+!outputs/**/*.log
+!outputs/**/*.yaml
+
+# Eval logs: keep everything EXCEPT oversized run.log (>100MB)
+!eval_logs/
+!eval_logs/**
+eval_logs/**/ca_passthrough_smoke6_fix2__hm3d_val_smoke6__seed100__20260712_201832/run.log
+
+# Keep trained model weights in eval_logs (override global *.pt)
+!eval_logs/**/*.pt
+
+# Tensorboard
+tb/

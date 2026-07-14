@@ -1,0 +1,40 @@
+{
+  "dataset_jsonl": "/workspace/project/vlfm_gs/eval_logs/candidate_learning_round2_temporal_base/candidate_dataset.jsonl",
+  "dataset_sha256": "5455576872180602c3dcb63cfd75f8d99e5a4e480b07b438c8e628b0b7814d4c",
+  "checkpoint": "/workspace/project/vlfm_gs/eval_logs/candidate_sequence_aux_tristate_moa2_pos3/candidate_sequence_gru.pt",
+  "task_type": "tristate",
+  "model_type": "candidate_sequence_gru_aux",
+  "split": "val",
+  "num_rows": 710,
+  "num_scenes": 2,
+  "thresholds": {
+    "accept_threshold": 0.7204539245507848,
+    "reject_threshold": 0.9336867928504944,
+    "revoke_threshold": 0.9336867928504944,
+    "min_observations_for_accept": 2,
+    "accept_streak_required": 1,
+    "reject_streak_required": 1
+  },
+  "selected_metrics": {
+    "num_tracks": 237,
+    "num_positive_tracks": 89,
+    "num_negative_tracks": 148,
+    "accepted_tracks": 62,
+    "rejected_tracks": 1,
+    "deferred_tracks": 174,
+    "recall": 0.5955056179775281,
+    "false_admission_rate": 0.060810810810810814,
+    "false_reject_rate": 0.011235955056179775,
+    "accept_precision": 0.8548387096774194,
+    "defer_rate": 0.7341772151898734,
+    "mean_observations_before_decision": 2.507936507936508,
+    "true_candidate_reject_count": 1,
+    "accept_threshold": 0.7204539245507848,
+    "reject_threshold": 0.9336867928504944,
+    "decision_mode": "tristate_threshold",
+    "accept_streak_required": 1,
+    "reject_streak_required": 1
+  },
+  "recall_at_97": null,
+  "recall_at_99": null
+}

@@ -1,0 +1,15 @@
+- habitat.dataset.data_path=eval_manifests/learned_main100/datasets/hm3d_val_learned_main100_scene01.json.gz
+- habitat.environment.iterator_options.cycle=False
+- habitat.environment.iterator_options.shuffle=False
+- habitat.environment.iterator_options.group_by_scene=False
+- habitat.seed=100
+- habitat_baselines.evaluate=True
+- habitat_baselines.eval.split=val
+- habitat_baselines.test_episode_count=25
+- habitat_baselines.num_environments=1
+- habitat_baselines.load_resume_state_config=False
+- habitat_baselines.torch_gpu_id=3
+- habitat.simulator.habitat_sim_v0.gpu_device_id=3
+- habitat_baselines.eval.video_option=[]
+- candidate_admission.verifier.model_path=/workspace/project/vlfm_gs/eval_logs/candidate_learning_round2_tristate/candidate_mlp_thresholded.pt
+- candidate_admission.verifier.min_observations_for_accept=1

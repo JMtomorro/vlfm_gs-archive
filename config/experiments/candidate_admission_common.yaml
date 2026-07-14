@@ -1,0 +1,48 @@
+# @package _global_
+
+defaults:
+  - diagnosis_common
+  - _self_
+
+habitat_baselines:
+  rl:
+    policy:
+      name: "HabitatITMPolicyV2CandidateAdmission"
+
+aware:
+  route_a_enabled: false
+
+target_hypothesis:
+  enabled: false
+
+candidate_admission:
+  enabled: true
+  mode: "passthrough"
+  detector_backend: "auto"
+  tracking:
+    match_distance_m: 0.75
+    hard_separation_m: 1.2
+    max_track_age_steps: 15
+    max_observations: 5
+    max_defer_steps: 5
+    rejected_cooldown_steps: 30
+    rejected_region_radius_m: 0.5
+    reopen_yaw_delta_deg: 45.0
+    reopen_confidence_delta: 0.15
+  verifier:
+    model_path: ""
+    accept_threshold: 0.9
+    reject_threshold: 0.05
+    revoke_threshold: 0.15
+    min_observations_for_accept: 1
+    min_observations_for_reject: 2
+    min_observations_for_revoke: 2
+    fallback_accept_after_timeout: true
+    positive_threshold: 0.01
+    negative_threshold: 0.01
+    oracle_min_observations: 2
+  logging:
+    enabled: true
+    save_rgb_crops: false
+    save_depth_crops: false
+    output_dir: "eval_logs/candidate_admission"

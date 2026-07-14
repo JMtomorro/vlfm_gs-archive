@@ -8,6 +8,8 @@ fi
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
+# shellcheck source=lib_require_sjm.sh
+source "$ROOT/scripts/lib_require_sjm.sh"
 
 # Compose relies on these host paths for cache and datasets. On this machine they are
 # usually injected by an interactive shell; for unattended queue runs we provide
@@ -113,6 +115,7 @@ fi
 
 CONTAINER_RAW_JSON_DIR="/workspace/project/vlfm_gs/${RAW_JSON_DIR}"
 CONTAINER_ACTION_DIR="/workspace/project/vlfm_gs/${ACTION_DIR}"
+CONTAINER_HYDRA_RUN_DIR="/workspace/project/vlfm_gs/${RUN_DIR}/hydra"
 COMMON_OVERRIDES=(
   "habitat.dataset.data_path=${DATASET_PATH}"
   "habitat.environment.iterator_options.cycle=False"
@@ -127,13 +130,21 @@ COMMON_OVERRIDES=(
   "habitat_baselines.torch_gpu_id=${GPU}"
   "habitat.simulator.habitat_sim_v0.gpu_device_id=${GPU}"
   "habitat_baselines.eval.video_option=[]"
+  "hydra.run.dir=${CONTAINER_HYDRA_RUN_DIR}"
+  "hydra.sweep.dir=${CONTAINER_HYDRA_RUN_DIR}"
 )
+if [[ -n "${EXTRA_HYDRA_OVERRIDES:-}" ]]; then
+  # shellcheck disable=SC2206
+  EXTRA_ARR=(${EXTRA_HYDRA_OVERRIDES})
+  COMMON_OVERRIDES+=("${EXTRA_ARR[@]}")
+fi
 
 set +e
 docker compose -f docker/docker-compose.yml -f docker/docker-compose.gpu.yml run --rm --entrypoint bash \
   -e ZSOS_LOG_DIR="${CONTAINER_RAW_JSON_DIR}" \
   -e PHASE0_LOG_DIR="${CONTAINER_RAW_JSON_DIR}" \
   -e VLFM_WORKDIR=/workspace/project/vlfm_gs \
+  -e VLFM_LOCKFILES_DIR=/tmp/vlfm_lockfiles \
   -e PYTHONPATH=/workspace/project/vlfm_gs \
   -e VLFM_RECORD_ACTIONS_DIR="${CONTAINER_ACTION_DIR}" \
   -e NUMBA_DISABLE_JIT=1 \
@@ -153,6 +164,7 @@ docker compose -f docker/docker-compose.yml -f docker/docker-compose.gpu.yml run
   -e ZSOS_LOG_DIR="${CONTAINER_RAW_JSON_DIR}" \
   -e PHASE0_LOG_DIR="${CONTAINER_RAW_JSON_DIR}" \
   -e VLFM_WORKDIR=/workspace/project/vlfm_gs \
+  -e VLFM_LOCKFILES_DIR=/tmp/vlfm_lockfiles \
   -e PYTHONPATH=/workspace/project/vlfm_gs \
   -e VLFM_RECORD_ACTIONS_DIR="${CONTAINER_ACTION_DIR}" \
   -e NUMBA_DISABLE_JIT=1 \

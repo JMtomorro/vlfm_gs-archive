@@ -1,0 +1,4480 @@
+{
+    "episode_id": "38",
+    "scene_id": "5cdEh9F2hJL",
+    "failure_cause": "false_positive",
+    "aware_suggested_route": "route_a_target_commitment",
+    "distance_to_goal": 3.532897472381592,
+    "success": 0.0,
+    "spl": 0.0,
+    "soft_spl": 0.02900395988889676,
+    "distance_to_goal_reward": -0.23981165885925293,
+    "traveled_stairs": 0,
+    "target_object": "bed",
+    "gps": "[    -1.8759      5.0248]",
+    "yaw": 89.99991371201895,
+    "target_detected": true,
+    "stop_called": false,
+    "phase0_diagnosis": {
+        "step_count": 500,
+        "mode_counts": {
+            "initialize": 12,
+            "explore": 456,
+            "navigate": 32
+        },
+        "frontier_switch_count": 26,
+        "sticking_to_last_count": 0,
+        "cyclic_suppressed_count": 0,
+        "slow_think_rerank_count": 0,
+        "navigate_enter_step": 81,
+        "stop_called_step": null,
+        "mean_top_margin": 0.022114480127280928,
+        "min_top_margin": 0.0,
+        "mean_top_value": 0.1550234901848249,
+        "low_margin_step_ratio": 0.8793859649122807
+    },
+    "route_a_enabled": 1.0,
+    "route_a_navigate_allowed": 0.0,
+    "route_a_blocked_fp_candidate": 1.0,
+    "route_a_hypothesis_count": 139.0,
+    "route_a_impact_change_rate": 0.884,
+    "route_a_blocked_legacy_navigate": 442.0,
+    "route_a_queue_pending": 3.0,
+    "route_a_queue_delivered": 471.0,
+    "route_a_tcp_delay_steps": 3.0,
+    "route_a_semantic_score": 0.11862243100451156,
+    "route_a_semantic_consistency": 0.8545398270263519,
+    "route_a_hypothesis_confidence": 0.37,
+    "route_a_hypothesis_state": "pending",
+    "route_a_detection_count": 2.0,
+    "route_a_last_tcp_conf": 0.0,
+    "route_a_last_tcp_transition": "pending_to_rejected",
+    "route_a_last_tcp_arb": "accept",
+    "route_a_last_tcp_delay_age": 3.0,
+    "target_hypothesis_summary": {
+        "active_id": "hyp_7203f121",
+        "count": 139,
+        "hypotheses": [
+            {
+                "hypothesis_id": "hyp_4ece0462",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -0.8060728600494308,
+                    1.7659512063384903
+                ],
+                "created_step": 26,
+                "state": "rejected",
+                "confidence": 0.36055718635709527,
+                "detector_confidence": 0.8037109375,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 1.0,
+                "verification_score": 0.0,
+                "negative_score": 0.8975260737252555,
+                "detection_count": 7,
+                "last_seen_step": 32,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10650014723819684,
+                    "last_negative_reason": "semantic_reject|damped_by_strong_positive",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "multi_frame_ok",
+                        "stable_track",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ],
+                    "reject_reason": "geometry_ok,multi_frame_ok,stable_track,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp"
+                }
+            },
+            {
+                "hypothesis_id": "hyp_8b95b30c",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -0.8060728600494309,
+                    1.7659512063384903
+                ],
+                "created_step": 33,
+                "state": "rejected",
+                "confidence": 0.2038981852578392,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8943250558415181,
+                "detection_count": 1,
+                "last_seen_step": 33,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10567494415848193,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_9ed24689",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -0.8060728600494309,
+                    1.7659512063384903
+                ],
+                "created_step": 34,
+                "state": "rejected",
+                "confidence": 0.20583244353015887,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8869983199615195,
+                "detection_count": 1,
+                "last_seen_step": 34,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11300168003848057,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_fdeb392d",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -0.8060728600494309,
+                    1.7659512063384903
+                ],
+                "created_step": 35,
+                "state": "rejected",
+                "confidence": 0.20552269245374774,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8881716194933797,
+                "detection_count": 1,
+                "last_seen_step": 35,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11182838050662025,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_72096aeb",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -0.8060728600494309,
+                    1.7659512063384903
+                ],
+                "created_step": 36,
+                "state": "rejected",
+                "confidence": 0.20545055991287034,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8884448488148852,
+                "detection_count": 1,
+                "last_seen_step": 36,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11155515118511483,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_968514d0",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -0.8060728600494309,
+                    1.7659512063384903
+                ],
+                "created_step": 37,
+                "state": "rejected",
+                "confidence": 0.2042759604147532,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8928940893380561,
+                "detection_count": 1,
+                "last_seen_step": 37,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10710591066194383,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_91eb8678",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -0.8060728600494309,
+                    1.7659512063384903
+                ],
+                "created_step": 38,
+                "state": "rejected",
+                "confidence": 0.2042434566989393,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8930172094737148,
+                "detection_count": 1,
+                "last_seen_step": 38,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10698279052628523,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_17484f7d",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -0.8060728600494309,
+                    1.7659512063384903
+                ],
+                "created_step": 39,
+                "state": "rejected",
+                "confidence": 0.20399536420073933,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8939569537850783,
+                "detection_count": 1,
+                "last_seen_step": 39,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10604304621492164,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_353a42ca",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -0.8060728600494309,
+                    1.7659512063384903
+                ],
+                "created_step": 40,
+                "state": "rejected",
+                "confidence": 0.20325295434298585,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8967691123371748,
+                "detection_count": 1,
+                "last_seen_step": 40,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10323088766282523,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_ea81982e",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -0.8961654420436744,
+                    1.6431071510027857
+                ],
+                "created_step": 41,
+                "state": "rejected",
+                "confidence": 0.20269794234610128,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8988714305071922,
+                "detection_count": 1,
+                "last_seen_step": 41,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10112856949280782,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_d06d81f7",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -0.8961654420436744,
+                    1.6431071510027857
+                ],
+                "created_step": 42,
+                "state": "rejected",
+                "confidence": 0.20290286174736982,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8980952206539022,
+                "detection_count": 1,
+                "last_seen_step": 42,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10190477934609775,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_7c1ebe8d",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -0.8961654420436744,
+                    1.6431071510027857
+                ],
+                "created_step": 43,
+                "state": "rejected",
+                "confidence": 0.20390266653253858,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8943080813161417,
+                "detection_count": 1,
+                "last_seen_step": 43,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10569191868385833,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_cd6b6479",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -0.8961654420436744,
+                    1.6431071510027857
+                ],
+                "created_step": 44,
+                "state": "rejected",
+                "confidence": 0.20479826337135779,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8909156690478872,
+                "detection_count": 1,
+                "last_seen_step": 44,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10908433095211273,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_b626e189",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -0.8961654420436744,
+                    1.6431071510027857
+                ],
+                "created_step": 45,
+                "state": "rejected",
+                "confidence": 0.2539498928309632,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.607,
+                "verification_score": 0.0,
+                "negative_score": 0.8854025755084967,
+                "detection_count": 3,
+                "last_seen_step": 47,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.1145974244915034,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,multi_frame_ok,stable_track,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "multi_frame_ok",
+                        "stable_track",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_55fd75c3",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -0.8961654420436744,
+                    1.6431071510027857
+                ],
+                "created_step": 48,
+                "state": "rejected",
+                "confidence": 0.2043372637893656,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8926618795857365,
+                "detection_count": 1,
+                "last_seen_step": 48,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10733812041426352,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_4ed2f7f0",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -0.8961654420436744,
+                    1.6431071510027857
+                ],
+                "created_step": 49,
+                "state": "rejected",
+                "confidence": 0.20399308647045936,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8939655815512905,
+                "detection_count": 1,
+                "last_seen_step": 49,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10603441844870953,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_badf0b76",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -0.8961654420436744,
+                    1.6431071510027857
+                ],
+                "created_step": 50,
+                "state": "rejected",
+                "confidence": 0.2048608759221764,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8906785002947866,
+                "detection_count": 1,
+                "last_seen_step": 50,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10932149970521343,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_66bd11ea",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -1.4857292793069383,
+                    1.5273776196871873
+                ],
+                "created_step": 51,
+                "state": "rejected",
+                "confidence": 0.20575884044170345,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8872771195390021,
+                "detection_count": 1,
+                "last_seen_step": 51,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11272288046099789,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_2445bf6e",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -1.4857292793069383,
+                    1.5273776196871873
+                ],
+                "created_step": 52,
+                "state": "rejected",
+                "confidence": 0.30022940543626514,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 1.0,
+                "verification_score": 0.0,
+                "negative_score": 0.8848192566763929,
+                "detection_count": 9,
+                "last_seen_step": 60,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11518074332360705,
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "multi_frame_ok",
+                        "stable_track",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ],
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,multi_frame_ok,stable_track,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp"
+                }
+            },
+            {
+                "hypothesis_id": "hyp_576cdebc",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -1.4857292793069383,
+                    1.5273776196871873
+                ],
+                "created_step": 61,
+                "state": "rejected",
+                "confidence": 0.2044977432207983,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8920540029515215,
+                "detection_count": 1,
+                "last_seen_step": 61,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.1079459970484785,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_1b577c48",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -1.4857292793069383,
+                    1.5273776196871873
+                ],
+                "created_step": 62,
+                "state": "rejected",
+                "confidence": 0.20579646920769723,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8871345863344803,
+                "detection_count": 1,
+                "last_seen_step": 62,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11286541366551975,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_9244c2a9",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -1.4857292793069383,
+                    1.5273776196871873
+                ],
+                "created_step": 63,
+                "state": "rejected",
+                "confidence": 0.206290821358961,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8852620403069659,
+                "detection_count": 1,
+                "last_seen_step": 63,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.1147379596930341,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_dbdec313",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -1.4857292793069383,
+                    1.5273776196871873
+                ],
+                "created_step": 64,
+                "state": "rejected",
+                "confidence": 0.2976715360639983,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 1.0,
+                "verification_score": 0.0,
+                "negative_score": 0.8914803748333379,
+                "detection_count": 6,
+                "last_seen_step": 69,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10851962516666216,
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "multi_frame_ok",
+                        "stable_track",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ],
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,multi_frame_ok,stable_track,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp"
+                }
+            },
+            {
+                "hypothesis_id": "hyp_636ed97d",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -1.4857292793069383,
+                    1.5273776196871873
+                ],
+                "created_step": 70,
+                "state": "rejected",
+                "confidence": 0.27320737932798655,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.76595,
+                "verification_score": 0.0,
+                "negative_score": 0.8835962959135364,
+                "detection_count": 4,
+                "last_seen_step": 73,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.12493047387540211,
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_uncertain,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "multi_frame_ok",
+                        "stable_track",
+                        "semantic_uncertain",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "evidence_weak_downgrade",
+                        "weak_merge"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_2ab32690",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -1.4857292793069383,
+                    1.5273776196871873
+                ],
+                "created_step": 74,
+                "state": "rejected",
+                "confidence": 0.3422371086879181,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 1.0,
+                "verification_score": 0.578912048170045,
+                "negative_score": 0.8819029129929199,
+                "detection_count": 31,
+                "last_seen_step": 104,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.1306648505451341,
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "multi_frame_ok",
+                        "stable_track",
+                        "semantic_uncertain",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "evidence_weak_downgrade",
+                        "weak_merge"
+                    ],
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,multi_frame_ok,stable_track,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp"
+                }
+            },
+            {
+                "hypothesis_id": "hyp_cb7a903f",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -1.4857292793069383,
+                    1.5273776196871873
+                ],
+                "created_step": 105,
+                "state": "rejected",
+                "confidence": 0.34189329851644873,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 1.0,
+                "verification_score": 0.5778970878757269,
+                "negative_score": 0.8825270370872911,
+                "detection_count": 18,
+                "last_seen_step": 122,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11747296291270887,
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "multi_frame_ok",
+                        "stable_track",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ],
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,multi_frame_ok,stable_track,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp"
+                }
+            },
+            {
+                "hypothesis_id": "hyp_2521f45b",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -1.4857292793069383,
+                    1.5273776196871873
+                ],
+                "created_step": 123,
+                "state": "rejected",
+                "confidence": 0.2736505822204809,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.76595,
+                "verification_score": 0.0,
+                "negative_score": 0.8823259822997604,
+                "detection_count": 4,
+                "last_seen_step": 126,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11767401770023958,
+                    "last_negative_reason": "semantic_reject",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "multi_frame_ok",
+                        "stable_track",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ],
+                    "reject_reason": "geometry_ok,multi_frame_ok,stable_track,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp"
+                }
+            },
+            {
+                "hypothesis_id": "hyp_9a8067d8",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -1.4857292793069383,
+                    1.5273776196871873
+                ],
+                "created_step": 127,
+                "state": "rejected",
+                "confidence": 0.28896404980841695,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.9010575,
+                "verification_score": 0.0,
+                "negative_score": 0.8839027537053564,
+                "detection_count": 5,
+                "last_seen_step": 131,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11609724629464356,
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "multi_frame_ok",
+                        "stable_track",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ],
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,multi_frame_ok,stable_track,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp"
+                }
+            },
+            {
+                "hypothesis_id": "hyp_54e8d6fb",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -1.4857292793069383,
+                    1.5273776196871873
+                ],
+                "created_step": 132,
+                "state": "rejected",
+                "confidence": 0.2038386258484877,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8945506596648193,
+                "detection_count": 1,
+                "last_seen_step": 132,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10544934033518073,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_232440d3",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -1.4857292793069383,
+                    1.5273776196871873
+                ],
+                "created_step": 133,
+                "state": "rejected",
+                "confidence": 0.20144129256285082,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.9036314675649592,
+                "detection_count": 1,
+                "last_seen_step": 133,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.09636853243504082,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_8cb3e949",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -1.4857292793069383,
+                    1.5273776196871873
+                ],
+                "created_step": 134,
+                "state": "rejected",
+                "confidence": 0.2021703936345058,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.9008697210814175,
+                "detection_count": 1,
+                "last_seen_step": 134,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.09913027891858246,
+                    "last_negative_reason": "semantic_reject"
+                }
+            },
+            {
+                "hypothesis_id": "hyp_57b66097",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -1.4857292793069383,
+                    1.5273776196871873
+                ],
+                "created_step": 135,
+                "state": "rejected",
+                "confidence": 0.20495509949538473,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8903215928205124,
+                "detection_count": 1,
+                "last_seen_step": 135,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10967840717948761,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_cf591f54",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -1.0171044482510578,
+                    1.605798499264039
+                ],
+                "created_step": 136,
+                "state": "rejected",
+                "confidence": 0.3595848950311474,
+                "detector_confidence": 0.82470703125,
+                "geometry_confidence": 0.53888,
+                "temporal_consistency": 1.0,
+                "verification_score": 0.6338835316188367,
+                "negative_score": 0.8867744607279756,
+                "detection_count": 13,
+                "last_seen_step": 344,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.22421953929801813,
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "multi_frame_ok",
+                        "stable_track",
+                        "semantic_support",
+                        "multi_frame_semantic_consistent",
+                        "keep_pending"
+                    ],
+                    "last_negative_reason": "semantic_reject|damped_by_strong_positive",
+                    "reject_reason": "span_too_large,multi_frame_ok,stable_track,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp"
+                }
+            },
+            {
+                "hypothesis_id": "hyp_ec4cda4d",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -5.438738695967953,
+                    -0.04323711349699525
+                ],
+                "created_step": 144,
+                "state": "rejected",
+                "confidence": 0.32519781647067303,
+                "detector_confidence": 0.93408203125,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 1.0,
+                "verification_score": 0.0,
+                "negative_score": 0.8945136654586643,
+                "detection_count": 74,
+                "last_seen_step": 217,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.2166678679360686,
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "multi_frame_ok",
+                        "stable_track",
+                        "semantic_support",
+                        "keep_pending"
+                    ],
+                    "last_negative_reason": "semantic_reject|damped_by_strong_positive",
+                    "reject_reason": "span_too_large,multi_frame_ok,stable_track,semantic_uncertain,multi_frame_semantic_unstable,semantic_reject_tcp"
+                }
+            },
+            {
+                "hypothesis_id": "hyp_740a0d75",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -4.568809319451877,
+                    -1.1664128956049091
+                ],
+                "created_step": 218,
+                "state": "rejected",
+                "confidence": 0.24291034959919547,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 1.0,
+                "verification_score": 0.0,
+                "negative_score": 0.8805490304233157,
+                "detection_count": 17,
+                "last_seen_step": 234,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.14560052208064903,
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "multi_frame_ok",
+                        "stable_track",
+                        "semantic_uncertain",
+                        "multi_frame_semantic_consistent",
+                        "keep_pending"
+                    ],
+                    "reject_reason": "span_too_large,multi_frame_ok,stable_track,semantic_uncertain,multi_frame_semantic_consistent,semantic_reject_tcp"
+                }
+            },
+            {
+                "hypothesis_id": "hyp_856465cb",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -4.661355664198789,
+                    -1.101236227770212
+                ],
+                "created_step": 235,
+                "state": "rejected",
+                "confidence": 0.24267410603956352,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 1.0,
+                "verification_score": 0.0,
+                "negative_score": 0.8813135726874968,
+                "detection_count": 59,
+                "last_seen_step": 293,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11868642731250317,
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "multi_frame_ok",
+                        "stable_track",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ],
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,multi_frame_ok,stable_track,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp"
+                }
+            },
+            {
+                "hypothesis_id": "hyp_bcb8f0bd",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -4.6612536327263285,
+                    -1.1013730677721876
+                ],
+                "created_step": 294,
+                "state": "rejected",
+                "confidence": 0.14805798494549718,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8832910849444594,
+                "detection_count": 1,
+                "last_seen_step": 294,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.1167089150555406,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_fed89214",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -4.6612536327263285,
+                    -1.1013730677721876
+                ],
+                "created_step": 295,
+                "state": "rejected",
+                "confidence": 0.1483630724698718,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8816768652387736,
+                "detection_count": 1,
+                "last_seen_step": 295,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11832313476122641,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_fb713184",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -4.6612536327263285,
+                    -1.1013730677721876
+                ],
+                "created_step": 296,
+                "state": "rejected",
+                "confidence": 0.1480331821750204,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8834223165342836,
+                "detection_count": 1,
+                "last_seen_step": 296,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11657768346571645,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_068f8a77",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -4.6612536327263285,
+                    -1.1013730677721876
+                ],
+                "created_step": 297,
+                "state": "rejected",
+                "confidence": 0.14807813623940558,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8831844643417696,
+                "detection_count": 1,
+                "last_seen_step": 297,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11681553565823047,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_360483f6",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -4.6612536327263285,
+                    -1.1013730677721876
+                ],
+                "created_step": 298,
+                "state": "rejected",
+                "confidence": 0.21516246273522827,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.76595,
+                "verification_score": 0.0,
+                "negative_score": 0.8810939958734604,
+                "detection_count": 4,
+                "last_seen_step": 301,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.13420625703767158,
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_uncertain,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "multi_frame_ok",
+                        "stable_track",
+                        "semantic_uncertain",
+                        "multi_frame_semantic_consistent",
+                        "evidence_weak_downgrade"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_4182295d",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -4.6612536327263285,
+                    -1.1013730677721876
+                ],
+                "created_step": 302,
+                "state": "rejected",
+                "confidence": 0.17252884531090618,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.42000000000000004,
+                "verification_score": 0.0,
+                "negative_score": 0.889509705806729,
+                "detection_count": 2,
+                "last_seen_step": 303,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11049029419327111,
+                    "last_negative_reason": "semantic_reject",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "multi_frame_ok",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ],
+                    "reject_reason": "span_too_large,multi_frame_ok,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp"
+                }
+            },
+            {
+                "hypothesis_id": "hyp_87d28ddc",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -4.6612536327263285,
+                    -1.1013730677721876
+                ],
+                "created_step": 304,
+                "state": "rejected",
+                "confidence": 0.1468371789121971,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8897503761259413,
+                "detection_count": 1,
+                "last_seen_step": 304,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11024962387405873,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_8eb79221",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -4.6612536327263285,
+                    -1.1013730677721876
+                ],
+                "created_step": 305,
+                "state": "rejected",
+                "confidence": 0.14793429187873758,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8839455456151452,
+                "detection_count": 1,
+                "last_seen_step": 305,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11605445438485484,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_bc0a7505",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -4.6612536327263285,
+                    -1.1013730677721876
+                ],
+                "created_step": 306,
+                "state": "rejected",
+                "confidence": 0.17245891370365438,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.42000000000000004,
+                "verification_score": 0.0,
+                "negative_score": 0.8898247130466019,
+                "detection_count": 2,
+                "last_seen_step": 307,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11017528695339804,
+                    "last_negative_reason": "semantic_reject",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "multi_frame_ok",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ],
+                    "reject_reason": "span_too_large,multi_frame_ok,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp"
+                }
+            },
+            {
+                "hypothesis_id": "hyp_061a6cfe",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -4.6612536327263285,
+                    -1.1013730677721876
+                ],
+                "created_step": 308,
+                "state": "rejected",
+                "confidence": 0.14574240673911815,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8955428214861474,
+                "detection_count": 1,
+                "last_seen_step": 308,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10445717851385258,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_def159ce",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -4.6612536327263285,
+                    -1.1013730677721876
+                ],
+                "created_step": 309,
+                "state": "rejected",
+                "confidence": 0.1449476549591271,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8997478573591159,
+                "detection_count": 1,
+                "last_seen_step": 309,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10025214264088414,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_349f4f73",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -4.6612536327263285,
+                    -1.1013730677721876
+                ],
+                "created_step": 310,
+                "state": "rejected",
+                "confidence": 0.14604342975705312,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8939501071055391,
+                "detection_count": 1,
+                "last_seen_step": 310,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10604989289446085,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_9fc92339",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -4.6612536327263285,
+                    -1.1013730677721876
+                ],
+                "created_step": 311,
+                "state": "rejected",
+                "confidence": 0.14624735512018225,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8928711369302526,
+                "detection_count": 1,
+                "last_seen_step": 311,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10712886306974749,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_fdd5f58b",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -3.6318963054549673,
+                    -0.3000007574805563
+                ],
+                "created_step": 312,
+                "state": "rejected",
+                "confidence": 0.1472103682277735,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.88777582948268,
+                "detection_count": 1,
+                "last_seen_step": 312,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11222417051732005,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_d2898e2a",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -3.6318963054549673,
+                    -0.3000007574805563
+                ],
+                "created_step": 313,
+                "state": "rejected",
+                "confidence": 0.14736666174747004,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8869488796430156,
+                "detection_count": 1,
+                "last_seen_step": 313,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11305112035698434,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_cc6527ba",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -3.6318963054549673,
+                    -0.3000007574805563
+                ],
+                "created_step": 314,
+                "state": "rejected",
+                "confidence": 0.14730484252288872,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8872759654873613,
+                "detection_count": 1,
+                "last_seen_step": 314,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.1127240345126387,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_28f93fa4",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -3.6318963054549673,
+                    -0.3000007574805563
+                ],
+                "created_step": 315,
+                "state": "rejected",
+                "confidence": 0.14617028558183898,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8932789122654023,
+                "detection_count": 1,
+                "last_seen_step": 315,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.1067210877345977,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_f2e5748e",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -3.6318963054549673,
+                    -0.3000007574805563
+                ],
+                "created_step": 316,
+                "state": "rejected",
+                "confidence": 0.14583865475643185,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8950335727172919,
+                "detection_count": 1,
+                "last_seen_step": 316,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10496642728270814,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_27430e27",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -3.6318963054549673,
+                    -0.3000007574805563
+                ],
+                "created_step": 317,
+                "state": "rejected",
+                "confidence": 0.14552844918538993,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.896674872034974,
+                "detection_count": 1,
+                "last_seen_step": 317,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10332512796502596,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_cda3dd3c",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -3.6318963054549673,
+                    -0.3000007574805563
+                ],
+                "created_step": 318,
+                "state": "rejected",
+                "confidence": 0.145793829683532,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8952707424151747,
+                "detection_count": 1,
+                "last_seen_step": 318,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10472925758482529,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_dc60c7bb",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -3.6318963054549673,
+                    -0.3000007574805563
+                ],
+                "created_step": 319,
+                "state": "rejected",
+                "confidence": 0.14668529736495745,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8905539821959924,
+                "detection_count": 1,
+                "last_seen_step": 319,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10944601780400762,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_d6a69534",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -3.6318963054549673,
+                    -0.3000007574805563
+                ],
+                "created_step": 320,
+                "state": "rejected",
+                "confidence": 0.14762301888057505,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8855924926953702,
+                "detection_count": 1,
+                "last_seen_step": 320,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11440750730462973,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_e03a161e",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -3.6318963054549673,
+                    -0.3000007574805563
+                ],
+                "created_step": 321,
+                "state": "rejected",
+                "confidence": 0.1477079668583141,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8851430324956926,
+                "detection_count": 1,
+                "last_seen_step": 321,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11485696750430738,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_7273bb35",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -3.6318963054549673,
+                    -0.3000007574805563
+                ],
+                "created_step": 322,
+                "state": "rejected",
+                "confidence": 0.1471754500755551,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8879605816108196,
+                "detection_count": 1,
+                "last_seen_step": 322,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.1120394183891804,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_c4dfd711",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -3.6318963054549673,
+                    -0.3000007574805563
+                ],
+                "created_step": 323,
+                "state": "rejected",
+                "confidence": 0.21482805058465881,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.76595,
+                "verification_score": 0.0,
+                "negative_score": 0.8823149572016072,
+                "detection_count": 4,
+                "last_seen_step": 326,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.14551292925905068,
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_uncertain,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "multi_frame_ok",
+                        "stable_track",
+                        "semantic_uncertain",
+                        "multi_frame_semantic_consistent",
+                        "keep_pending"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_4ed87110",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -3.6318963054549673,
+                    -0.3000007574805563
+                ],
+                "created_step": 327,
+                "state": "rejected",
+                "confidence": 0.24211532255160573,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 1.0,
+                "verification_score": 0.0,
+                "negative_score": 0.883121933489949,
+                "detection_count": 7,
+                "last_seen_step": 333,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11687806651005092,
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "multi_frame_ok",
+                        "stable_track",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ],
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,multi_frame_ok,stable_track,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp"
+                }
+            },
+            {
+                "hypothesis_id": "hyp_b9f0d4ef",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -3.6318963054549673,
+                    -0.3000007574805563
+                ],
+                "created_step": 334,
+                "state": "rejected",
+                "confidence": 0.19612631454817225,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.607,
+                "verification_score": 0.0,
+                "negative_score": 0.8823182781516807,
+                "detection_count": 3,
+                "last_seen_step": 336,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11768172184831921,
+                    "last_negative_reason": "semantic_reject",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "multi_frame_ok",
+                        "stable_track",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ],
+                    "reject_reason": "span_too_large,multi_frame_ok,stable_track,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp"
+                }
+            },
+            {
+                "hypothesis_id": "hyp_c0f95e12",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -3.6318963054549673,
+                    -0.3000007574805563
+                ],
+                "created_step": 337,
+                "state": "rejected",
+                "confidence": 0.14748276538961289,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8863345746581328,
+                "detection_count": 1,
+                "last_seen_step": 337,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11366542534186724,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_daf13597",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -3.435965371265813,
+                    -0.15390797055211106
+                ],
+                "created_step": 338,
+                "state": "rejected",
+                "confidence": 0.24180560336030366,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 1.0,
+                "verification_score": 0.0,
+                "negative_score": 0.884124260969891,
+                "detection_count": 14,
+                "last_seen_step": 390,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.1158757390301089,
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "multi_frame_ok",
+                        "stable_track",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ],
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,multi_frame_ok,stable_track,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp"
+                }
+            },
+            {
+                "hypothesis_id": "hyp_8c5202c1",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -0.9224308875481602,
+                    1.6216414154114094
+                ],
+                "created_step": 345,
+                "state": "rejected",
+                "confidence": 0.22866659204803352,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.9010575,
+                "verification_score": 0.0,
+                "negative_score": 0.8893085591216864,
+                "detection_count": 5,
+                "last_seen_step": 349,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11069144087831362,
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "multi_frame_ok",
+                        "stable_track",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ],
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,multi_frame_ok,stable_track,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp"
+                }
+            },
+            {
+                "hypothesis_id": "hyp_044c3dcc",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -0.9224308875481602,
+                    1.6216414154114094
+                ],
+                "created_step": 350,
+                "state": "rejected",
+                "confidence": 0.1477231557000758,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8850626682535674,
+                "detection_count": 1,
+                "last_seen_step": 350,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11493733174643266,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_be730d22",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -0.9224308875481602,
+                    1.6216414154114094
+                ],
+                "created_step": 351,
+                "state": "rejected",
+                "confidence": 0.1453808507348171,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8974558162178989,
+                "detection_count": 1,
+                "last_seen_step": 351,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10254418378210106,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_3a0a76e5",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -0.9224308875481602,
+                    1.6216414154114094
+                ],
+                "created_step": 352,
+                "state": "rejected",
+                "confidence": 0.14596380240542092,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8943714158443338,
+                "detection_count": 1,
+                "last_seen_step": 352,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10562858415566623,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_a5ed78b3",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -0.9224308875481602,
+                    1.6216414154114094
+                ],
+                "created_step": 353,
+                "state": "rejected",
+                "confidence": 0.14764556903935508,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.885473179685952,
+                "detection_count": 1,
+                "last_seen_step": 353,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11452682031404803,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_617c0603",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -0.9224308875481602,
+                    1.6216414154114094
+                ],
+                "created_step": 354,
+                "state": "rejected",
+                "confidence": 0.26537557531247286,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.0015023012498914326,
+                "verification_score": 0.0,
+                "negative_score": 0.0,
+                "detection_count": 25,
+                "last_seen_step": 378,
+                "pending_steps": 40,
+                "metadata": {
+                    "semantic_score": 0.13175443704858736,
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "multi_frame_ok",
+                        "stable_track",
+                        "semantic_uncertain",
+                        "multi_frame_semantic_consistent",
+                        "evidence_weak_downgrade"
+                    ],
+                    "reject_reason": "pending_timeout"
+                }
+            },
+            {
+                "hypothesis_id": "hyp_b02c313a",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -3.433215371396143,
+                    -0.15185747685811757
+                ],
+                "created_step": 391,
+                "state": "rejected",
+                "confidence": 0.14796671480060766,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8837739957639807,
+                "detection_count": 1,
+                "last_seen_step": 391,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.1162260042360192,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_e216727b",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -3.433215371396143,
+                    -0.15185747685811757
+                ],
+                "created_step": 392,
+                "state": "rejected",
+                "confidence": 0.1475263395972321,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8861040232950683,
+                "detection_count": 1,
+                "last_seen_step": 392,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11389597670493164,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_f52167d6",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -3.433215371396143,
+                    -0.15185747685811757
+                ],
+                "created_step": 393,
+                "state": "rejected",
+                "confidence": 0.14694175113815083,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.889197083925128,
+                "detection_count": 1,
+                "last_seen_step": 393,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11080291607487198,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_46036605",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -3.433215371396143,
+                    -0.15185747685811757
+                ],
+                "created_step": 394,
+                "state": "rejected",
+                "confidence": 0.14690874035490437,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8893717441539453,
+                "detection_count": 1,
+                "last_seen_step": 394,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11062825584605472,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_92caa1db",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -3.433215371396143,
+                    -0.15185747685811757
+                ],
+                "created_step": 395,
+                "state": "rejected",
+                "confidence": 0.1476754714733516,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8853149657494624,
+                "detection_count": 1,
+                "last_seen_step": 395,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11468503425053758,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_fca6f751",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -3.433215371396143,
+                    -0.15185747685811757
+                ],
+                "created_step": 396,
+                "state": "rejected",
+                "confidence": 0.1470507792626424,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8886202155415747,
+                "detection_count": 1,
+                "last_seen_step": 396,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11137978445842531,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_a0e54801",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -3.4332153713961424,
+                    -0.15185747685811757
+                ],
+                "created_step": 397,
+                "state": "rejected",
+                "confidence": 0.21445084701228886,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.76595,
+                "verification_score": 0.0,
+                "negative_score": 0.8836921528983495,
+                "detection_count": 4,
+                "last_seen_step": 400,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.1274579702537399,
+                    "reject_reason": "span_too_large,multi_frame_ok,semantic_uncertain,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "multi_frame_ok",
+                        "stable_track",
+                        "semantic_uncertain",
+                        "multi_frame_semantic_consistent",
+                        "evidence_weak_downgrade"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_4647cf7d",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -3.4332153713961424,
+                    -0.15185747685811757
+                ],
+                "created_step": 401,
+                "state": "rejected",
+                "confidence": 0.2305988597681375,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.9010575,
+                "verification_score": 0.0,
+                "negative_score": 0.8827397640707033,
+                "detection_count": 5,
+                "last_seen_step": 405,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11726023592929664,
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "multi_frame_ok",
+                        "stable_track",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ],
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,multi_frame_ok,stable_track,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp"
+                }
+            },
+            {
+                "hypothesis_id": "hyp_54fed027",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -3.433215371396143,
+                    -0.15185747685811757
+                ],
+                "created_step": 406,
+                "state": "rejected",
+                "confidence": 0.14724094160645587,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8876140655743077,
+                "detection_count": 1,
+                "last_seen_step": 406,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11238593442569234,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_dec99dc4",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -3.433215371396143,
+                    -0.15185747685811757
+                ],
+                "created_step": 407,
+                "state": "rejected",
+                "confidence": 0.1467403235674271,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8902628382675816,
+                "detection_count": 1,
+                "last_seen_step": 407,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.1097371617324184,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_eac66bc8",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -3.433215371396143,
+                    -0.15185747685811757
+                ],
+                "created_step": 408,
+                "state": "rejected",
+                "confidence": 0.14705161659860697,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8886157851925558,
+                "detection_count": 1,
+                "last_seen_step": 408,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11138421480744422,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_67746495",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -3.433215371396143,
+                    -0.15185747685811757
+                ],
+                "created_step": 409,
+                "state": "rejected",
+                "confidence": 0.14709507610029107,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8883858407392007,
+                "detection_count": 1,
+                "last_seen_step": 409,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11161415926079934,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_a1e2fa1e",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -3.433215371396143,
+                    -0.15185747685811757
+                ],
+                "created_step": 410,
+                "state": "rejected",
+                "confidence": 0.1469351893160139,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8892318025607729,
+                "detection_count": 1,
+                "last_seen_step": 410,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11076819743922706,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_8f87fa05",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -3.433215371396143,
+                    -0.15185747685811757
+                ],
+                "created_step": 411,
+                "state": "rejected",
+                "confidence": 0.14673628701532465,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8902841956861131,
+                "detection_count": 1,
+                "last_seen_step": 411,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10971580431388697,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_c6734c19",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -3.433215371396143,
+                    -0.15185747685811757
+                ],
+                "created_step": 412,
+                "state": "rejected",
+                "confidence": 0.14737710227772463,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8868936387421978,
+                "detection_count": 1,
+                "last_seen_step": 412,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11310636125780217,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_d43b7571",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -3.4332153713961424,
+                    -0.15185747685811757
+                ],
+                "created_step": 413,
+                "state": "rejected",
+                "confidence": 0.24120966870638536,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 1.0,
+                "verification_score": 0.0,
+                "negative_score": 0.8860528520828954,
+                "detection_count": 6,
+                "last_seen_step": 418,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11394714791710461,
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "multi_frame_ok",
+                        "stable_track",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ],
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,multi_frame_ok,stable_track,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp"
+                }
+            },
+            {
+                "hypothesis_id": "hyp_dbed42ec",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -3.433215371396143,
+                    -0.15185747685811757
+                ],
+                "created_step": 419,
+                "state": "rejected",
+                "confidence": 0.14618140959954454,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8932200550288649,
+                "detection_count": 1,
+                "last_seen_step": 419,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10677994497113505,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_bdf39604",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -3.433215371396143,
+                    -0.15185747685811757
+                ],
+                "created_step": 420,
+                "state": "rejected",
+                "confidence": 0.14644711831150228,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8918141888280303,
+                "detection_count": 1,
+                "last_seen_step": 420,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.1081858111719697,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_df107e91",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -3.433215371396143,
+                    -0.15185747685811757
+                ],
+                "created_step": 421,
+                "state": "rejected",
+                "confidence": 0.1477445420433844,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.884949512997966,
+                "detection_count": 1,
+                "last_seen_step": 421,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11505048700203405,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_64632f44",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -3.99302727129226,
+                    -0.6220445448080443
+                ],
+                "created_step": 422,
+                "state": "rejected",
+                "confidence": 0.1478273631606106,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8845113060285155,
+                "detection_count": 1,
+                "last_seen_step": 422,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11548869397148459,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_173ddcbb",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -4.39962908159552,
+                    -1.1187594329156345
+                ],
+                "created_step": 423,
+                "state": "rejected",
+                "confidence": 0.14813944544912708,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8828600769887457,
+                "detection_count": 1,
+                "last_seen_step": 423,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11713992301125435,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_73c47f57",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -4.39962908159552,
+                    -1.1187594329156345
+                ],
+                "created_step": 424,
+                "state": "rejected",
+                "confidence": 0.14721074129078202,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8877738556043281,
+                "detection_count": 1,
+                "last_seen_step": 424,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11222614439567191,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_878a830e",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -4.39962908159552,
+                    -1.1187594329156345
+                ],
+                "created_step": 425,
+                "state": "rejected",
+                "confidence": 0.2153190694871859,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.76595,
+                "verification_score": 0.0,
+                "negative_score": 0.8805222140541056,
+                "detection_count": 4,
+                "last_seen_step": 428,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.12926547518516202,
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_uncertain,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "multi_frame_ok",
+                        "stable_track",
+                        "semantic_uncertain",
+                        "multi_frame_semantic_consistent",
+                        "evidence_weak_downgrade"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_40116feb",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -4.39962908159552,
+                    -1.1187594329156345
+                ],
+                "created_step": 429,
+                "state": "rejected",
+                "confidence": 0.2422727058932014,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 1.0,
+                "verification_score": 0.0,
+                "negative_score": 0.8826126022873741,
+                "detection_count": 12,
+                "last_seen_step": 440,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11738739771262581,
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "multi_frame_ok",
+                        "stable_track",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ],
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,multi_frame_ok,stable_track,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp"
+                }
+            },
+            {
+                "hypothesis_id": "hyp_9814c800",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -4.39962908159552,
+                    -1.1187594329156345
+                ],
+                "created_step": 441,
+                "state": "rejected",
+                "confidence": 0.19464654712813936,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.607,
+                "verification_score": 0.0,
+                "negative_score": 0.8882361642545917,
+                "detection_count": 3,
+                "last_seen_step": 443,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11176383574540827,
+                    "last_negative_reason": "semantic_reject",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "multi_frame_ok",
+                        "stable_track",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ],
+                    "reject_reason": "span_too_large,multi_frame_ok,stable_track,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp"
+                }
+            },
+            {
+                "hypothesis_id": "hyp_0243c2b5",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -4.39962908159552,
+                    -1.1187594329156345
+                ],
+                "created_step": 444,
+                "state": "rejected",
+                "confidence": 0.1466200023078325,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8908994586887169,
+                "detection_count": 1,
+                "last_seen_step": 444,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.1091005413112831,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_802475c9",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -4.39962908159552,
+                    -1.1187594329156345
+                ],
+                "created_step": 445,
+                "state": "rejected",
+                "confidence": 0.1467420587898469,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8902536571965773,
+                "detection_count": 1,
+                "last_seen_step": 445,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10974634280342266,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_a5961c62",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -4.39962908159552,
+                    -1.1187594329156345
+                ],
+                "created_step": 446,
+                "state": "rejected",
+                "confidence": 0.1473383520389128,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8870986664607788,
+                "detection_count": 1,
+                "last_seen_step": 446,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11290133353922113,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_d9f5af25",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -4.39962908159552,
+                    -1.1187594329156345
+                ],
+                "created_step": 447,
+                "state": "rejected",
+                "confidence": 0.14673492966624774,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8902913774272607,
+                "detection_count": 1,
+                "last_seen_step": 447,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.1097086225727393,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_0210ab96",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -4.39962908159552,
+                    -1.1187594329156345
+                ],
+                "created_step": 448,
+                "state": "rejected",
+                "confidence": 0.1466122133369975,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8909406701746164,
+                "detection_count": 1,
+                "last_seen_step": 448,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10905932982538359,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_6ac72a11",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -4.39962908159552,
+                    -1.1187594329156345
+                ],
+                "created_step": 449,
+                "state": "rejected",
+                "confidence": 0.14608043943696356,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8937542886933145,
+                "detection_count": 1,
+                "last_seen_step": 449,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10624571130668553,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_d8977b7a",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -4.39962908159552,
+                    -1.1187594329156345
+                ],
+                "created_step": 450,
+                "state": "rejected",
+                "confidence": 0.14569903745900534,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8957722885766913,
+                "detection_count": 1,
+                "last_seen_step": 450,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10422771142330871,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_d79cba1f",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -4.39962908159552,
+                    -1.1187594329156345
+                ],
+                "created_step": 451,
+                "state": "rejected",
+                "confidence": 0.1459711239791204,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8943326773591513,
+                "detection_count": 1,
+                "last_seen_step": 451,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10566732264084866,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_f92715f0",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -4.39962908159552,
+                    -1.1187594329156345
+                ],
+                "created_step": 452,
+                "state": "rejected",
+                "confidence": 0.14670202741799976,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8904654633968268,
+                "detection_count": 1,
+                "last_seen_step": 452,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.1095345366031733,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_e60e69db",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -4.39962908159552,
+                    -1.1187594329156345
+                ],
+                "created_step": 453,
+                "state": "rejected",
+                "confidence": 0.14724397768208797,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8875980016820743,
+                "detection_count": 1,
+                "last_seen_step": 453,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11240199831792576,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_e24d63af",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -4.39962908159552,
+                    -1.1187594329156345
+                ],
+                "created_step": 454,
+                "state": "rejected",
+                "confidence": 0.14773978972409887,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8849746575444504,
+                "detection_count": 1,
+                "last_seen_step": 454,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11502534245554961,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_abaea88a",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -4.39962908159552,
+                    -1.1187594329156345
+                ],
+                "created_step": 455,
+                "state": "rejected",
+                "confidence": 0.1472835034944407,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8873888703997848,
+                "detection_count": 1,
+                "last_seen_step": 455,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11261112960021527,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_a9ba69ae",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -4.39962908159552,
+                    -1.1187594329156345
+                ],
+                "created_step": 456,
+                "state": "rejected",
+                "confidence": 0.14716047650721803,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8880398068401163,
+                "detection_count": 1,
+                "last_seen_step": 456,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11196019315988373,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_7ae64e93",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -4.39962908159552,
+                    -1.1187594329156345
+                ],
+                "created_step": 457,
+                "state": "rejected",
+                "confidence": 0.14721755473542444,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.887737805632675,
+                "detection_count": 1,
+                "last_seen_step": 457,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11226219436732496,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_64220760",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -4.39962908159552,
+                    -1.1187594329156345
+                ],
+                "created_step": 458,
+                "state": "rejected",
+                "confidence": 0.14810541639943892,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8830401248706935,
+                "detection_count": 1,
+                "last_seen_step": 458,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11695987512930654,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_984fa8a9",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -4.39962908159552,
+                    -1.1187594329156345
+                ],
+                "created_step": 459,
+                "state": "rejected",
+                "confidence": 0.19650768454167072,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.607,
+                "verification_score": 0.0,
+                "negative_score": 0.8807931032126746,
+                "detection_count": 3,
+                "last_seen_step": 461,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.1192068967873254,
+                    "last_negative_reason": "semantic_reject",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "multi_frame_ok",
+                        "stable_track",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ],
+                    "reject_reason": "span_too_large,multi_frame_ok,stable_track,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp"
+                }
+            },
+            {
+                "hypothesis_id": "hyp_d10eb447",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -4.39962908159552,
+                    -1.1187594329156345
+                ],
+                "created_step": 462,
+                "state": "rejected",
+                "confidence": 0.14830692821786554,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8819739247731981,
+                "detection_count": 1,
+                "last_seen_step": 462,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11802607522680181,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_3fc23300",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -4.39962908159552,
+                    -1.1187594329156345
+                ],
+                "created_step": 463,
+                "state": "rejected",
+                "confidence": 0.17367981208646407,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.42000000000000004,
+                "verification_score": 0.0,
+                "negative_score": 0.8843251707816933,
+                "detection_count": 2,
+                "last_seen_step": 464,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11567482921830677,
+                    "last_negative_reason": "semantic_reject",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "multi_frame_ok",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ],
+                    "reject_reason": "span_too_large,multi_frame_ok,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp"
+                }
+            },
+            {
+                "hypothesis_id": "hyp_a6d9b8ac",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -4.39962908159552,
+                    -1.1187594329156345
+                ],
+                "created_step": 465,
+                "state": "rejected",
+                "confidence": 0.23061255587921198,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.9010575,
+                "verification_score": 0.0,
+                "negative_score": 0.8826932037800627,
+                "detection_count": 5,
+                "last_seen_step": 469,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11730679621993734,
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "multi_frame_ok",
+                        "stable_track",
+                        "semantic_uncertain",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ],
+                    "reject_reason": "span_too_large,multi_frame_ok,stable_track,semantic_uncertain,multi_frame_semantic_consistent,semantic_reject_tcp"
+                }
+            },
+            {
+                "hypothesis_id": "hyp_1c640dc7",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -4.39962908159552,
+                    -1.1187594329156345
+                ],
+                "created_step": 470,
+                "state": "rejected",
+                "confidence": 0.14709279616719742,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8883979038772624,
+                "detection_count": 1,
+                "last_seen_step": 470,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11160209612273764,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_1f816043",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -4.39962908159552,
+                    -1.1187594329156345
+                ],
+                "created_step": 471,
+                "state": "rejected",
+                "confidence": 0.1453285517408278,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8977325304718107,
+                "detection_count": 1,
+                "last_seen_step": 471,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.1022674695281893,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_059e8087",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -4.39962908159552,
+                    -1.1187594329156345
+                ],
+                "created_step": 472,
+                "state": "rejected",
+                "confidence": 0.14601323512696374,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8941098670531019,
+                "detection_count": 1,
+                "last_seen_step": 472,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10589013294689807,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_de6b85a1",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -4.39962908159552,
+                    -1.1187594329156345
+                ],
+                "created_step": 473,
+                "state": "rejected",
+                "confidence": 0.1464083007211525,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8920195729039551,
+                "detection_count": 1,
+                "last_seen_step": 473,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.1079804270960449,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_03ebdf99",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -4.39962908159552,
+                    -1.1187594329156345
+                ],
+                "created_step": 474,
+                "state": "rejected",
+                "confidence": 0.23872683004207756,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 1.0,
+                "verification_score": 0.0,
+                "negative_score": 0.8940879286664157,
+                "detection_count": 6,
+                "last_seen_step": 479,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10591207133358427,
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "multi_frame_ok",
+                        "stable_track",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ],
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,multi_frame_ok,stable_track,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp"
+                }
+            },
+            {
+                "hypothesis_id": "hyp_3107e9f8",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -4.39962908159552,
+                    -1.1187594329156345
+                ],
+                "created_step": 480,
+                "state": "rejected",
+                "confidence": 0.14562182274493146,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8961808320373996,
+                "detection_count": 1,
+                "last_seen_step": 480,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10381916796260043,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_a112e45c",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -4.39962908159552,
+                    -1.1187594329156345
+                ],
+                "created_step": 481,
+                "state": "rejected",
+                "confidence": 0.14644507974128168,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8918249749138535,
+                "detection_count": 1,
+                "last_seen_step": 481,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10817502508614649,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_c1553f3a",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -4.39962908159552,
+                    -1.1187594329156345
+                ],
+                "created_step": 482,
+                "state": "rejected",
+                "confidence": 0.14665306641404163,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8907245163278221,
+                "detection_count": 1,
+                "last_seen_step": 482,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10927548367217783,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_77dbc98c",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -4.39962908159552,
+                    -1.1187594329156345
+                ],
+                "created_step": 483,
+                "state": "rejected",
+                "confidence": 0.14722312933356635,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.887708310404411,
+                "detection_count": 1,
+                "last_seen_step": 483,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11229168959558897,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_b1c6c5fc",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -4.39962908159552,
+                    -1.1187594329156345
+                ],
+                "created_step": 484,
+                "state": "rejected",
+                "confidence": 0.14660921149741302,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8909565529237407,
+                "detection_count": 1,
+                "last_seen_step": 484,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10904344707625935,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_82d4276b",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -4.39962908159552,
+                    -1.1187594329156345
+                ],
+                "created_step": 485,
+                "state": "rejected",
+                "confidence": 0.14728116238765981,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8874012572081491,
+                "detection_count": 1,
+                "last_seen_step": 485,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11259874279185086,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_68115221",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -4.39962908159552,
+                    -1.1187594329156345
+                ],
+                "created_step": 486,
+                "state": "rejected",
+                "confidence": 0.1459831731305955,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8942689252349446,
+                "detection_count": 1,
+                "last_seen_step": 486,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10573107476505542,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_a87d9b31",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -4.39962908159552,
+                    -1.1187594329156345
+                ],
+                "created_step": 487,
+                "state": "rejected",
+                "confidence": 0.14670706958568483,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.890438785260927,
+                "detection_count": 1,
+                "last_seen_step": 487,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10956121473907303,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_cf312683",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -4.39962908159552,
+                    -1.1187594329156345
+                ],
+                "created_step": 488,
+                "state": "rejected",
+                "confidence": 0.14657284980974167,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8911489428055996,
+                "detection_count": 1,
+                "last_seen_step": 488,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10885105719440036,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_32848979",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -4.39962908159552,
+                    -1.1187594329156345
+                ],
+                "created_step": 489,
+                "state": "rejected",
+                "confidence": 0.14752369414191954,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8861180204131242,
+                "detection_count": 1,
+                "last_seen_step": 489,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.1138819795868758,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_778701d0",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -4.39962908159552,
+                    -1.1187594329156345
+                ],
+                "created_step": 490,
+                "state": "rejected",
+                "confidence": 0.14645131806707115,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8917919678990945,
+                "detection_count": 1,
+                "last_seen_step": 490,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10820803210090546,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_ecc98655",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -4.39962908159552,
+                    -1.1187594329156345
+                ],
+                "created_step": 491,
+                "state": "rejected",
+                "confidence": 0.1456741062380183,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8959041997988451,
+                "detection_count": 1,
+                "last_seen_step": 491,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10409580020115494,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_74db76f3",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -4.39962908159552,
+                    -1.1187594329156345
+                ],
+                "created_step": 492,
+                "state": "rejected",
+                "confidence": 0.1456303910379478,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8961354971537154,
+                "detection_count": 1,
+                "last_seen_step": 492,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10386450284628462,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_85cf0d56",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -4.39962908159552,
+                    -1.1187594329156345
+                ],
+                "created_step": 493,
+                "state": "rejected",
+                "confidence": 0.1470989254586002,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8883654737640201,
+                "detection_count": 1,
+                "last_seen_step": 493,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.1116345262359799,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_4f1926e7",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -4.39962908159552,
+                    -1.1187594329156345
+                ],
+                "created_step": 494,
+                "state": "rejected",
+                "confidence": 0.14686668465646655,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8895942610768967,
+                "detection_count": 1,
+                "last_seen_step": 494,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11040573892310335,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_43813969",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -4.39962908159552,
+                    -1.1187594329156345
+                ],
+                "created_step": 495,
+                "state": "rejected",
+                "confidence": 0.14657275545299392,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8911494420476512,
+                "detection_count": 1,
+                "last_seen_step": 495,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10885055795234876,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_d945251a",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -4.39962908159552,
+                    -1.1187594329156345
+                ],
+                "created_step": 496,
+                "state": "rejected",
+                "confidence": 0.1454233875001655,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8972307539673784,
+                "detection_count": 1,
+                "last_seen_step": 496,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10276924603262165,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "span_too_large,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "span_too_large",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_bd0612b6",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -4.39962908159552,
+                    -1.1187594329156345
+                ],
+                "created_step": 497,
+                "state": "rejected",
+                "confidence": 0.14693210416351077,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8892481261189907,
+                "detection_count": 1,
+                "last_seen_step": 497,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.1107518738810093,
+                    "last_negative_reason": "semantic_reject"
+                }
+            },
+            {
+                "hypothesis_id": "hyp_7203f121",
+                "target_class": "bed",
+                "centroid_xy": [
+                    -4.39962908159552,
+                    -1.1187594329156345
+                ],
+                "created_step": 498,
+                "state": "pending",
+                "confidence": 0.37,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 0.5,
+                "temporal_consistency": 0.42000000000000004,
+                "verification_score": 0.0,
+                "negative_score": 0.0,
+                "detection_count": 2,
+                "last_seen_step": 499,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11862243100451156
+                }
+            }
+        ],
+        "recent_events": [
+            {
+                "event": "create",
+                "hypothesis_id": "hyp_d945251a",
+                "state": "weak_hint",
+                "confidence": 0.315,
+                "step": 496
+            },
+            {
+                "event": "reject_by_negative",
+                "hypothesis_id": "hyp_d945251a",
+                "state": "rejected",
+                "confidence": 0.1454233875001655,
+                "step": 496
+            },
+            {
+                "event": "tcp:rejected->rejected",
+                "hypothesis_id": "hyp_85cf0d56",
+                "state": "rejected",
+                "confidence": 0.1470989254586002,
+                "step": 493
+            },
+            {
+                "event": "create",
+                "hypothesis_id": "hyp_bd0612b6",
+                "state": "weak_hint",
+                "confidence": 0.315,
+                "step": 497
+            },
+            {
+                "event": "reject_by_negative",
+                "hypothesis_id": "hyp_bd0612b6",
+                "state": "rejected",
+                "confidence": 0.14693210416351077,
+                "step": 497
+            },
+            {
+                "event": "tcp:rejected->rejected",
+                "hypothesis_id": "hyp_4f1926e7",
+                "state": "rejected",
+                "confidence": 0.14686668465646655,
+                "step": 494
+            },
+            {
+                "event": "create",
+                "hypothesis_id": "hyp_7203f121",
+                "state": "weak_hint",
+                "confidence": 0.315,
+                "step": 498
+            },
+            {
+                "event": "tcp:rejected->rejected",
+                "hypothesis_id": "hyp_43813969",
+                "state": "rejected",
+                "confidence": 0.14657275545299392,
+                "step": 495
+            },
+            {
+                "event": "promote_to_pending",
+                "hypothesis_id": "hyp_7203f121",
+                "state": "pending",
+                "confidence": 0.37,
+                "step": 499
+            },
+            {
+                "event": "tcp:rejected->rejected",
+                "hypothesis_id": "hyp_d945251a",
+                "state": "rejected",
+                "confidence": 0.1454233875001655,
+                "step": 496
+            }
+        ]
+    },
+    "route_a": {
+        "route_a": true,
+        "navigate_allowed": false,
+        "legacy_would_navigate": true,
+        "blocked_false_positive_candidate": true,
+        "hypothesis_state": "pending",
+        "hypothesis_confidence": 0.37,
+        "queue_pending": 3,
+        "semantic_score": 0.11862243100451156
+    },
+    "nav_mode": "explore",
+    "step_id": 499
+}

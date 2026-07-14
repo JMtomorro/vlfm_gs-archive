@@ -83,6 +83,24 @@ class Phase0EpisodeCollector:
         bbox_xyxy: Optional[List[float]],
         gt_semantic_match: bool | None = None,
         gt_semantic_overlap: float | None = None,
+        track_id: str | None = None,
+        track_state: str | None = None,
+        verdict: str | None = None,
+        probability_true: float | None = None,
+        reason_codes: list[str] | None = None,
+        mask_area: float | None = None,
+        depth_valid_ratio: float | None = None,
+        estimated_centroid: list[float] | None = None,
+        extent_xyz: list[float] | None = None,
+        point_count: int | None = None,
+        camera_distance: float | None = None,
+        observation_count: int | None = None,
+        centroid_drift: float | None = None,
+        detector_mean: float | None = None,
+        detector_std: float | None = None,
+        distinct_yaw_bins: int | None = None,
+        candidate_committed: bool = False,
+        candidate_revoked: bool = False,
     ) -> None:
         self._append_event(
             {
@@ -91,15 +109,49 @@ class Phase0EpisodeCollector:
                 "target_category": target_category,
                 "detector_confidence": detector_confidence,
                 "bbox_xyxy": bbox_xyxy,
-                "mask_area": None,
-                "depth_valid_ratio": None,
-                "estimated_centroid": None,
+                "track_id": track_id,
+                "track_state": track_state,
+                "verdict": verdict,
+                "probability_true": probability_true,
+                "reason_codes": reason_codes,
+                "mask_area": mask_area,
+                "depth_valid_ratio": depth_valid_ratio,
+                "estimated_centroid": estimated_centroid,
+                "extent_xyz": extent_xyz,
+                "point_count": point_count,
+                "camera_distance": camera_distance,
+                "observation_count": observation_count,
+                "centroid_drift": centroid_drift,
+                "detector_mean": detector_mean,
+                "detector_std": detector_std,
+                "distinct_yaw_bins": distinct_yaw_bins,
+                "candidate_committed": candidate_committed,
+                "candidate_revoked": candidate_revoked,
                 "gt_semantic_match": gt_semantic_match,
                 "gt_semantic_overlap": gt_semantic_overlap,
                 "gt_instance_id": None,
                 "candidate_to_gt_distance": None,
                 "candidate_navigable": None,
                 "agent_to_candidate_geodesic": None,
+            }
+        )
+
+    def record_candidate_lifecycle(
+        self,
+        *,
+        step_id: int,
+        event_type: str,
+        track_id: str,
+        target_category: str,
+        details: Dict[str, Any],
+    ) -> None:
+        self._append_event(
+            {
+                "step": step_id,
+                "event": event_type,
+                "track_id": track_id,
+                "target_category": target_category,
+                **details,
             }
         )
 

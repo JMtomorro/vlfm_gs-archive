@@ -1,6 +1,7 @@
 # Copyright (c) 2023 Boston Dynamics AI Institute LLC. All rights reserved.
 
-from typing import Dict, Union
+from dataclasses import dataclass
+from typing import Dict, Optional, Union
 
 import cv2
 import numpy as np
@@ -14,20 +15,49 @@ from vlfm.utils.geometry_utils import (
 )
 
 
+@dataclass
+class PreparedObjectCloud:
+    points: np.ndarray
+    centroid_xyz: np.ndarray
+    extent_xyz: np.ndarray
+    point_count: int
+    camera_distance: float
+    depth_valid_ratio: float
+    within_range_ratio: float
+    is_too_offset: bool
+
+
 class ObjectPointCloudMap:
-    clouds: Dict[str, np.ndarray] = {}
     use_dbscan: bool = True
 
     def __init__(self, erosion_size: float) -> None:
         self._erosion_size = erosion_size
+        self.clouds: Dict[str, np.ndarray] = {}
+        self._track_clouds: Dict[str, Dict[str, np.ndarray]] = {}
+        self._last_target_coord_by_track: Dict[str, np.ndarray] = {}
         self.last_target_coord: Union[np.ndarray, None] = None
 
     def reset(self) -> None:
-        self.clouds = {}
+        self.clouds.clear()
+        self._track_clouds.clear()
+        self._last_target_coord_by_track.clear()
         self.last_target_coord = None
 
     def has_object(self, target_class: str) -> bool:
         return target_class in self.clouds and len(self.clouds[target_class]) > 0
+
+    def has_track(self, object_name: str, track_id: str) -> bool:
+        return (
+            object_name in self._track_clouds
+            and track_id in self._track_clouds[object_name]
+            and len(self._track_clouds[object_name][track_id]) > 0
+        )
+
+    def get_track_ids(self, object_name: str) -> list[str]:
+        return list(self._track_clouds.get(object_name, {}).keys())
+
+    def get_track_cloud(self, object_name: str, track_id: str) -> np.ndarray:
+        return self._track_clouds[object_name][track_id].copy()
 
     def update_map(
         self,
@@ -41,14 +71,38 @@ class ObjectPointCloudMap:
         fy: float,
     ) -> None:
         """Updates the object map with the latest information from the agent."""
+        prepared = self.prepare_observation(
+            depth_img=depth_img,
+            object_mask=object_mask,
+            tf_camera_to_episodic=tf_camera_to_episodic,
+            min_depth=min_depth,
+            max_depth=max_depth,
+            fx=fx,
+            fy=fy,
+        )
+        if prepared is None:
+            return
+        self.commit_observation(object_name, "legacy", prepared)
+
+    def prepare_observation(
+        self,
+        depth_img: np.ndarray,
+        object_mask: np.ndarray,
+        tf_camera_to_episodic: np.ndarray,
+        min_depth: float,
+        max_depth: float,
+        fx: float,
+        fy: float,
+    ) -> Optional[PreparedObjectCloud]:
         local_cloud = self._extract_object_cloud(depth_img, object_mask, min_depth, max_depth, fx, fy)
         if len(local_cloud) == 0:
-            return
+            return None
 
         # For second-class, bad detections that are too offset or out of range, we
         # assign a random number to the last column of its point cloud that can later
         # be used to identify which points came from the same detection.
-        if too_offset(object_mask):
+        offset = too_offset(object_mask)
+        if offset:
             within_range = np.ones_like(local_cloud[:, 0]) * np.random.rand()
         else:
             # Mark all points of local_cloud whose distance from the camera is too far
@@ -67,12 +121,63 @@ class ObjectPointCloudMap:
         dist = np.linalg.norm(closest_point[:3] - curr_position)
         if dist < 1.0:
             # Object is too close to trust as a valid object
-            return
+            return None
 
-        if object_name in self.clouds:
-            self.clouds[object_name] = np.concatenate((self.clouds[object_name], global_cloud), axis=0)
+        mask_bool = np.asarray(object_mask) > 0
+        mask_pixels = int(mask_bool.sum())
+        valid_depth_ratio = 0.0
+        if mask_pixels > 0:
+            depth_values = np.asarray(depth_img)[mask_bool]
+            valid_depth_ratio = float(np.mean(np.isfinite(depth_values) & (depth_values > 0)))
+
+        xyz = global_cloud[:, :3]
+        centroid = np.median(xyz, axis=0)
+        extent = np.max(xyz, axis=0) - np.min(xyz, axis=0)
+
+        return PreparedObjectCloud(
+            points=global_cloud,
+            centroid_xyz=centroid.astype(np.float64),
+            extent_xyz=extent.astype(np.float64),
+            point_count=int(len(global_cloud)),
+            camera_distance=float(dist),
+            depth_valid_ratio=valid_depth_ratio,
+            within_range_ratio=float(np.mean(within_range == 1.0)),
+            is_too_offset=bool(offset),
+        )
+
+    def commit_observation(
+        self,
+        object_name: str,
+        track_id: str,
+        prepared: PreparedObjectCloud,
+    ) -> None:
+        class_tracks = self._track_clouds.setdefault(object_name, {})
+        if track_id in class_tracks:
+            class_tracks[track_id] = np.concatenate((class_tracks[track_id], prepared.points), axis=0)
         else:
-            self.clouds[object_name] = global_cloud
+            class_tracks[track_id] = prepared.points.copy()
+        self._rebuild_class_cloud(object_name)
+
+    def remove_track(self, object_name: str, track_id: str) -> bool:
+        tracks = self._track_clouds.get(object_name)
+        if tracks is None or track_id not in tracks:
+            return False
+
+        del tracks[track_id]
+        self._last_target_coord_by_track.pop(track_id, None)
+        self._rebuild_class_cloud(object_name)
+        self.last_target_coord = None
+        return True
+
+    def _rebuild_class_cloud(self, object_name: str) -> None:
+        tracks = self._track_clouds.get(object_name, {})
+        non_empty = [cloud for cloud in tracks.values() if len(cloud) > 0]
+        if not non_empty:
+            self._track_clouds.pop(object_name, None)
+            self.clouds.pop(object_name, None)
+            self.last_target_coord = None
+            return
+        self.clouds[object_name] = np.concatenate(non_empty, axis=0)
 
     def get_best_object(self, target_class: str, curr_position: np.ndarray) -> np.ndarray:
         target_cloud = self.get_target_cloud(target_class)
@@ -99,6 +204,33 @@ class ObjectPointCloudMap:
 
         return self.last_target_coord
 
+    def get_best_track_object(
+        self,
+        target_class: str,
+        track_id: str,
+        curr_position: np.ndarray,
+    ) -> np.ndarray:
+        target_cloud = self.get_track_cloud(target_class, track_id)
+        within_range_exists = np.any(target_cloud[:, -1] == 1)
+        if within_range_exists:
+            target_cloud = target_cloud[target_cloud[:, -1] == 1]
+
+        closest_point_2d = self._get_closest_point(target_cloud, curr_position)[:2]
+
+        previous = self._last_target_coord_by_track.get(track_id)
+        if previous is None:
+            self._last_target_coord_by_track[track_id] = closest_point_2d
+            return closest_point_2d
+
+        delta_dist = np.linalg.norm(closest_point_2d - previous)
+        if delta_dist < 0.1:
+            return previous
+        if delta_dist < 0.5 and np.linalg.norm(curr_position - closest_point_2d) > 2.0:
+            return previous
+
+        self._last_target_coord_by_track[track_id] = closest_point_2d
+        return closest_point_2d
+
     def update_explored(self, tf_camera_to_episodic: np.ndarray, max_depth: float, cone_fov: float) -> None:
         """
         This method will remove all point clouds in self.clouds that were originally
@@ -115,21 +247,28 @@ class ObjectPointCloudMap:
         camera_coordinates = tf_camera_to_episodic[:3, 3]
         camera_yaw = extract_yaw(tf_camera_to_episodic)
 
-        for obj in self.clouds:
-            within_range = within_fov_cone(
-                camera_coordinates,
-                camera_yaw,
-                cone_fov,
-                max_depth * 0.5,
-                self.clouds[obj],
-            )
-            range_ids = set(within_range[..., -1].tolist())
-            for range_id in range_ids:
-                if range_id == 1:
-                    # Detection was originally within range
-                    continue
-                # Remove all points from self.clouds[obj] that have the same range_id
-                self.clouds[obj] = self.clouds[obj][self.clouds[obj][..., -1] != range_id]
+        for object_name, tracks in list(self._track_clouds.items()):
+            for track_id, cloud in list(tracks.items()):
+                within_range = within_fov_cone(
+                    camera_coordinates,
+                    camera_yaw,
+                    cone_fov,
+                    max_depth * 0.5,
+                    cloud,
+                )
+                range_ids = set(within_range[..., -1].tolist())
+                for range_id in range_ids:
+                    if range_id == 1:
+                        continue
+                    cloud = cloud[cloud[..., -1] != range_id]
+
+                if len(cloud) == 0:
+                    del tracks[track_id]
+                    self._last_target_coord_by_track.pop(track_id, None)
+                else:
+                    tracks[track_id] = cloud
+
+            self._rebuild_class_cloud(object_name)
 
     def get_target_cloud(self, target_class: str) -> np.ndarray:
         target_cloud = self.clouds[target_class].copy()

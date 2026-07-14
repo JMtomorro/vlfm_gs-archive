@@ -1,0 +1,152 @@
+{
+    "episode_id": "43",
+    "scene_id": "5cdEh9F2hJL",
+    "failure_cause": "false_positive",
+    "aware_suggested_route": "route_a_target_commitment",
+    "distance_to_goal": 5.4242095947265625,
+    "success": 0.0,
+    "spl": 0.0,
+    "soft_spl": 0.0,
+    "distance_to_goal_reward": -0.0,
+    "traveled_stairs": 0,
+    "target_object": "couch",
+    "gps": "[    0.59151     0.77452]",
+    "yaw": -59.99999483946294,
+    "target_detected": true,
+    "stop_called": true,
+    "phase0_diagnosis": {
+        "step_count": 19,
+        "mode_counts": {
+            "initialize": 12,
+            "explore": 3,
+            "navigate": 4
+        },
+        "frontier_switch_count": 0,
+        "sticking_to_last_count": 0,
+        "cyclic_suppressed_count": 0,
+        "slow_think_rerank_count": 0,
+        "navigate_enter_step": 13,
+        "stop_called_step": 18,
+        "mean_top_margin": 0.01101527729098345,
+        "min_top_margin": 0.005510539230390354,
+        "mean_top_value": 0.16095363368394894,
+        "low_margin_step_ratio": 1.0
+    },
+    "route_a_enabled": 1.0,
+    "route_a_navigate_allowed": 1.0,
+    "route_a_blocked_fp_candidate": 0.0,
+    "route_a_hypothesis_count": 1.0,
+    "route_a_impact_change_rate": 0.3157894736842105,
+    "route_a_blocked_legacy_navigate": 6.0,
+    "route_a_queue_pending": 3.0,
+    "route_a_queue_delivered": 7.0,
+    "route_a_tcp_delay_steps": 3.0,
+    "route_a_semantic_score": 0.28081880257928116,
+    "route_a_semantic_consistency": 0.897612891532611,
+    "route_a_hypothesis_confidence": 0.9331136159544702,
+    "route_a_hypothesis_state": "verified",
+    "route_a_detection_count": 10.0,
+    "route_a_last_tcp_conf": 0.6600478042798015,
+    "route_a_last_tcp_transition": "pending_to_verified",
+    "route_a_last_tcp_arb": "accept",
+    "route_a_last_tcp_delay_age": 3.0,
+    "target_hypothesis_summary": {
+        "active_id": "hyp_cbd7100e",
+        "count": 1,
+        "hypotheses": [
+            {
+                "hypothesis_id": "hyp_cbd7100e",
+                "target_class": "couch",
+                "centroid_xy": [
+                    0.6534317866218724,
+                    -1.6471183219832852
+                ],
+                "created_step": 9,
+                "state": "verified",
+                "confidence": 0.9331136159544702,
+                "detector_confidence": 0.95458984375,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 1.0,
+                "verification_score": 0.6600478042798015,
+                "negative_score": 0.0,
+                "detection_count": 10,
+                "last_seen_step": 18,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.28081880257928116,
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "multi_frame_ok",
+                        "stable_track",
+                        "semantic_support",
+                        "verified_by_multi_evidence"
+                    ]
+                }
+            }
+        ],
+        "recent_events": [
+            {
+                "event": "create",
+                "hypothesis_id": "hyp_cbd7100e",
+                "state": "pending",
+                "confidence": 0.6305175781250001,
+                "step": 9
+            },
+            {
+                "event": "tcp:pending->pending",
+                "hypothesis_id": "hyp_cbd7100e",
+                "state": "pending",
+                "confidence": 0.7721759765625,
+                "step": 12
+            },
+            {
+                "event": "tcp:pending->soft_commit",
+                "hypothesis_id": "hyp_cbd7100e",
+                "state": "soft_commit",
+                "confidence": 0.8910442650521683,
+                "step": 13
+            },
+            {
+                "event": "tcp:soft_commit->verified",
+                "hypothesis_id": "hyp_cbd7100e",
+                "state": "verified",
+                "confidence": 0.9260284307300459,
+                "step": 14
+            },
+            {
+                "event": "tcp:verified->soft_commit",
+                "hypothesis_id": "hyp_cbd7100e",
+                "state": "soft_commit",
+                "confidence": 0.9260284307300459,
+                "step": 15
+            },
+            {
+                "event": "tcp:soft_commit->pending",
+                "hypothesis_id": "hyp_cbd7100e",
+                "state": "pending",
+                "confidence": 0.929275501042546,
+                "step": 16
+            },
+            {
+                "event": "tcp:pending->verified",
+                "hypothesis_id": "hyp_cbd7100e",
+                "state": "verified",
+                "confidence": 0.9331136159544702,
+                "step": 18
+            }
+        ]
+    },
+    "route_a": {
+        "route_a": true,
+        "navigate_allowed": true,
+        "legacy_would_navigate": true,
+        "blocked_false_positive_candidate": false,
+        "hypothesis_state": "verified",
+        "hypothesis_confidence": 0.9331136159544702,
+        "queue_pending": 3,
+        "semantic_score": 0.28081880257928116,
+        "stop_allowed": true
+    },
+    "nav_mode": "navigate",
+    "step_id": 18
+}

@@ -1,6 +1,9 @@
 # Copyright (c) 2023 Boston Dynamics AI Institute LLC. All rights reserved.
 
+import os
 import sys
+import tempfile
+from contextlib import contextmanager
 from typing import List, Optional
 
 import cv2
@@ -35,7 +38,8 @@ class YOLOv7:
         self.model = attempt_load(weights, map_location=self.device)  # load FP32 model
         stride = int(self.model.stride.max())  # model stride
         self.image_size = check_img_size(image_size, s=stride)  # check img_size
-        self.model = TracedModel(self.model, self.device, self.image_size)
+        with _temporary_cwd(tempfile.gettempdir()):
+            self.model = TracedModel(self.model, self.device, self.image_size)
         if self.half_precision:
             self.model.half()  # to FP16
 
@@ -119,6 +123,16 @@ class YOLOv7Client:
         detections = ObjectDetections.from_json(response, image_source=image_numpy)
 
         return detections
+
+
+@contextmanager
+def _temporary_cwd(path: str):
+    prev = os.getcwd()
+    os.chdir(path)
+    try:
+        yield
+    finally:
+        os.chdir(prev)
 
 
 if __name__ == "__main__":

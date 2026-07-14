@@ -1,0 +1,4298 @@
+{
+    "episode_id": "45",
+    "scene_id": "5cdEh9F2hJL",
+    "failure_cause": "did_not_fail",
+    "aware_suggested_route": "route_b_frontier_priority",
+    "distance_to_goal": 0.015161687508225441,
+    "success": 1.0,
+    "spl": 0.34909929024302483,
+    "soft_spl": 0.3474601898489508,
+    "distance_to_goal_reward": -0.0,
+    "traveled_stairs": 0,
+    "target_object": "chair",
+    "gps": "[    -4.9151      5.7631]",
+    "yaw": -150.00001100431945,
+    "target_detected": true,
+    "stop_called": true,
+    "phase0_diagnosis": {
+        "step_count": 73,
+        "mode_counts": {
+            "initialize": 12,
+            "explore": 39,
+            "navigate": 22
+        },
+        "frontier_switch_count": 4,
+        "sticking_to_last_count": 0,
+        "cyclic_suppressed_count": 0,
+        "slow_think_rerank_count": 0,
+        "navigate_enter_step": 51,
+        "stop_called_step": 72,
+        "mean_top_margin": 0.0024205232319316414,
+        "min_top_margin": 5.8747752665178066e-05,
+        "mean_top_value": 0.11238309012745476,
+        "low_margin_step_ratio": 1.0
+    },
+    "diagnosis_events": [
+        {
+            "step": 7,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.86083984375,
+            "bbox_xyxy": [
+                127.0,
+                234.0,
+                168.00001525878906,
+                283.0
+            ],
+            "track_id": "track_00001",
+            "track_state": "provisional",
+            "verdict": "defer",
+            "probability_true": 0.4747086588541667,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "mask_area": 0.004749348958333333,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -3.170904842147968,
+                -4.507832598002323,
+                0.6481553914888294
+            ],
+            "extent_xyz": [
+                0.14812289505193155,
+                0.256556493789061,
+                0.42504844893714616
+            ],
+            "point_count": 666,
+            "camera_distance": 5.450422822246618,
+            "observation_count": 1,
+            "centroid_drift": 0.0,
+            "detector_mean": 0.86083984375,
+            "detector_std": 0.0,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": false,
+            "candidate_revoked": false,
+            "gt_semantic_match": false,
+            "gt_semantic_overlap": 0.0,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 0
+        },
+        {
+            "step": 7,
+            "event": "candidate_deferred",
+            "track_id": "track_00001",
+            "target_category": "chair",
+            "probability_true": 0.4747086588541667,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "observation_count": 1,
+            "schema_version": 1,
+            "event_id": 1
+        },
+        {
+            "step": 9,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.82177734375,
+            "bbox_xyxy": [
+                613.0,
+                233.0,
+                640.0,
+                290.0
+            ],
+            "track_id": "track_00002",
+            "track_state": "provisional",
+            "verdict": "defer",
+            "probability_true": 0.4599104817708333,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "mask_area": 0.0022330729166666666,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -4.083041379559229,
+                -4.99999982152459,
+                0.5966343673752359
+            ],
+            "extent_xyz": [
+                0.10304204822718699,
+                4.504110862058042e-09,
+                0.48944972907913803
+            ],
+            "point_count": 170,
+            "camera_distance": 6.414810854111875,
+            "observation_count": 1,
+            "centroid_drift": 0.0,
+            "detector_mean": 0.82177734375,
+            "detector_std": 0.0,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": false,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.18513119533527697,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 2
+        },
+        {
+            "step": 9,
+            "event": "candidate_deferred",
+            "track_id": "track_00002",
+            "target_category": "chair",
+            "probability_true": 0.4599104817708333,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "observation_count": 1,
+            "schema_version": 1,
+            "event_id": 3
+        },
+        {
+            "step": 11,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -2.307322330470339,
+                -2.107322330470339
+            ],
+            "frontier_candidate_count": 2,
+            "selected_frontier_id": "fx-231_fy-211",
+            "selected_frontier_rank": 0,
+            "top_value": 0.10282724525604436,
+            "top_margin": 0.0005602741999566202,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 4
+        },
+        {
+            "step": 12,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -2.307322330470339,
+                -2.107322330470339
+            ],
+            "frontier_candidate_count": 2,
+            "selected_frontier_id": "fx-231_fy-211",
+            "selected_frontier_rank": 0,
+            "top_value": 0.10282724525604436,
+            "top_margin": 0.0005602741999566202,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 5
+        },
+        {
+            "step": 13,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -2.307322330470339,
+                -2.107322330470339
+            ],
+            "frontier_candidate_count": 2,
+            "selected_frontier_id": "fx-231_fy-211",
+            "selected_frontier_rank": 0,
+            "top_value": 0.10282724525604436,
+            "top_margin": 0.0005602741999566202,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 6
+        },
+        {
+            "step": 15,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.82177734375,
+            "bbox_xyxy": [
+                613.0,
+                233.0,
+                640.0,
+                290.0
+            ],
+            "track_id": "track_00002",
+            "track_state": "provisional",
+            "verdict": "defer",
+            "probability_true": 0.5599104817708334,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "mask_area": 0.0022330729166666666,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -4.083041379559229,
+                -4.99999982152459,
+                0.5966343673752359
+            ],
+            "extent_xyz": [
+                0.10304204822718699,
+                4.504110862058042e-09,
+                0.48944972907913803
+            ],
+            "point_count": 170,
+            "camera_distance": 6.414810854111875,
+            "observation_count": 2,
+            "centroid_drift": 0.0,
+            "detector_mean": 0.82177734375,
+            "detector_std": 0.0,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": false,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.18513119533527697,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 7
+        },
+        {
+            "step": 15,
+            "event": "candidate_deferred",
+            "track_id": "track_00002",
+            "target_category": "chair",
+            "probability_true": 0.5599104817708334,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "observation_count": 2,
+            "schema_version": 1,
+            "event_id": 8
+        },
+        {
+            "step": 14,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -2.307322330470339,
+                -2.107322330470339
+            ],
+            "frontier_candidate_count": 2,
+            "selected_frontier_id": "fx-231_fy-211",
+            "selected_frontier_rank": 1,
+            "top_value": 0.1037287113190145,
+            "top_margin": 0.0009014660629701327,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 9
+        },
+        {
+            "step": 16,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.8662109375,
+            "bbox_xyxy": [
+                624.0,
+                232.0,
+                640.0,
+                289.0000305175781
+            ],
+            "track_id": "track_00002",
+            "track_state": "provisional",
+            "verdict": "defer",
+            "probability_true": 0.5714615885416666,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "mask_area": 0.002454427083333333,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -4.057280905061433,
+                -5.24999985245294,
+                0.8027184638296098
+            ],
+            "extent_xyz": [
+                0.14168281631238244,
+                6.193152657374412e-09,
+                0.25760512056796736
+            ],
+            "point_count": 180,
+            "camera_distance": 6.382648190567186,
+            "observation_count": 3,
+            "centroid_drift": 0.2513237304962016,
+            "detector_mean": 0.8365885416666666,
+            "detector_std": 0.02094619696874213,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": false,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.43103448275862066,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 10
+        },
+        {
+            "step": 16,
+            "event": "candidate_deferred",
+            "track_id": "track_00002",
+            "target_category": "chair",
+            "probability_true": 0.5714615885416666,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "observation_count": 3,
+            "schema_version": 1,
+            "event_id": 11
+        },
+        {
+            "step": 15,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -2.307322330470339,
+                -2.107322330470339
+            ],
+            "frontier_candidate_count": 2,
+            "selected_frontier_id": "fx-231_fy-211",
+            "selected_frontier_rank": 1,
+            "top_value": 0.11343064159154892,
+            "top_margin": 0.010603396335504556,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 12
+        },
+        {
+            "step": 16,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -2.5603553390593277,
+                -1.8603553390593277
+            ],
+            "frontier_candidate_count": 2,
+            "selected_frontier_id": "fx-256_fy-186",
+            "selected_frontier_rank": 1,
+            "top_value": 0.10674813845354053,
+            "top_margin": 0.0005588232276272226,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 13
+        },
+        {
+            "step": 17,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -3.454289321881345,
+                -2.15
+            ],
+            "frontier_candidate_count": 3,
+            "selected_frontier_id": "fx-345_fy-215",
+            "selected_frontier_rank": 0,
+            "top_value": 0.10455019772052765,
+            "top_margin": 0.0017035352572645768,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 14
+        },
+        {
+            "step": 18,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -1.8353553390593276,
+                -1.05
+            ],
+            "frontier_candidate_count": 4,
+            "selected_frontier_id": "fx-184_fy-105",
+            "selected_frontier_rank": 0,
+            "top_value": 0.10643997050905357,
+            "top_margin": 0.001889772788525923,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 15
+        },
+        {
+            "step": 19,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -1.8353553390593276,
+                -1.05
+            ],
+            "frontier_candidate_count": 4,
+            "selected_frontier_id": "fx-184_fy-105",
+            "selected_frontier_rank": 1,
+            "top_value": 0.10649871826171875,
+            "top_margin": 5.8747752665178066e-05,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 16
+        },
+        {
+            "step": 21,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.88916015625,
+            "bbox_xyxy": [
+                370.0,
+                233.0,
+                412.0,
+                288.0
+            ],
+            "track_id": "track_00002",
+            "track_state": "provisional",
+            "verdict": "defer",
+            "probability_true": 0.5802848307291667,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "mask_area": 0.003997395833333334,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -3.847752081962319,
+                -4.956702542575329,
+                0.6095146234036343
+            ],
+            "extent_xyz": [
+                0.27886571381245107,
+                0.16100321660779127,
+                0.25760512056796736
+            ],
+            "point_count": 137,
+            "camera_distance": 5.054532895298555,
+            "observation_count": 4,
+            "centroid_drift": 0.23923985438897405,
+            "detector_mean": 0.8497314453125,
+            "detector_std": 0.02910781895506745,
+            "distinct_yaw_bins": 2,
+            "candidate_committed": false,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.30293159609120524,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 17
+        },
+        {
+            "step": 21,
+            "event": "candidate_deferred",
+            "track_id": "track_00002",
+            "target_category": "chair",
+            "probability_true": 0.5802848307291667,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "observation_count": 4,
+            "schema_version": 1,
+            "event_id": 18
+        },
+        {
+            "step": 20,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -1.8353553390593276,
+                -1.05
+            ],
+            "frontier_candidate_count": 4,
+            "selected_frontier_id": "fx-184_fy-105",
+            "selected_frontier_rank": 1,
+            "top_value": 0.10785277932882309,
+            "top_margin": 0.0014128088197695177,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 19
+        },
+        {
+            "step": 21,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -1.4896446609406724,
+                -0.75
+            ],
+            "frontier_candidate_count": 5,
+            "selected_frontier_id": "fx-149_fy-75",
+            "selected_frontier_rank": 1,
+            "top_value": 0.10717053671802845,
+            "top_margin": 0.000992463492860432,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 20
+        },
+        {
+            "step": 22,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -1.4896446609406724,
+                -0.75
+            ],
+            "frontier_candidate_count": 6,
+            "selected_frontier_id": "fx-149_fy-75",
+            "selected_frontier_rank": 2,
+            "top_value": 0.10716728692349153,
+            "top_margin": 0.00052456383999544,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 21
+        },
+        {
+            "step": 23,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -1.568933982822017,
+                -0.6
+            ],
+            "frontier_candidate_count": 6,
+            "selected_frontier_id": "fx-157_fy-60",
+            "selected_frontier_rank": 1,
+            "top_value": 0.10716728692349153,
+            "top_margin": 0.00017274742420869682,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 22
+        },
+        {
+            "step": 24,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -1.6042893218813448,
+                -0.6
+            ],
+            "frontier_candidate_count": 6,
+            "selected_frontier_id": "fx-160_fy-60",
+            "selected_frontier_rank": 0,
+            "top_value": 0.11790137707711872,
+            "top_margin": 0.010734090153627182,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 23
+        },
+        {
+            "step": 25,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -1.6042893218813448,
+                -0.6
+            ],
+            "frontier_candidate_count": 6,
+            "selected_frontier_id": "fx-160_fy-60",
+            "selected_frontier_rank": 0,
+            "top_value": 0.11773711929063513,
+            "top_margin": 0.010569832367143595,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 24
+        },
+        {
+            "step": 26,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -1.8396446609406722,
+                -0.25
+            ],
+            "frontier_candidate_count": 7,
+            "selected_frontier_id": "fx-184_fy-25",
+            "selected_frontier_rank": 0,
+            "top_value": 0.11827861690889763,
+            "top_margin": 0.0026614572929708896,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 25
+        },
+        {
+            "step": 27,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -1.8853553390593276,
+                -0.16464466094067234
+            ],
+            "frontier_candidate_count": 7,
+            "selected_frontier_id": "fx-189_fy-16",
+            "selected_frontier_rank": 0,
+            "top_value": 0.11429370686661436,
+            "top_margin": 0.00041068872670971257,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 26
+        },
+        {
+            "step": 28,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -1.7676776695296639,
+                0.11767766952966383
+            ],
+            "frontier_candidate_count": 7,
+            "selected_frontier_id": "fx-177_fy12",
+            "selected_frontier_rank": 1,
+            "top_value": 0.11596784411843956,
+            "top_margin": 0.00023343002187474482,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 27
+        },
+        {
+            "step": 29,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -1.7103553390593276,
+                0.4603553390593277
+            ],
+            "frontier_candidate_count": 7,
+            "selected_frontier_id": "fx-171_fy46",
+            "selected_frontier_rank": 4,
+            "top_value": 0.11388301813990465,
+            "top_margin": 0.00027439313269250754,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 28
+        },
+        {
+            "step": 30,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -1.7103553390593276,
+                0.4603553390593277
+            ],
+            "frontier_candidate_count": 6,
+            "selected_frontier_id": "fx-171_fy46",
+            "selected_frontier_rank": 3,
+            "top_value": 0.11388301813990465,
+            "top_margin": 0.00027439313269250754,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 29
+        },
+        {
+            "step": 31,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -1.15,
+                0.8146446609406723
+            ],
+            "frontier_candidate_count": 7,
+            "selected_frontier_id": "fx-115_fy81",
+            "selected_frontier_rank": 0,
+            "top_value": 0.12822473049163818,
+            "top_margin": 0.014341712351733538,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 30
+        },
+        {
+            "step": 32,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -1.15,
+                0.8146446609406723
+            ],
+            "frontier_candidate_count": 7,
+            "selected_frontier_id": "fx-115_fy81",
+            "selected_frontier_rank": 0,
+            "top_value": 0.12822473049163818,
+            "top_margin": 0.014341712351733538,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 31
+        },
+        {
+            "step": 34,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.9208984375,
+            "bbox_xyxy": [
+                413.0,
+                246.00003051757812,
+                561.0,
+                410.0
+            ],
+            "track_id": "track_00003",
+            "track_state": "provisional",
+            "verdict": "defer",
+            "probability_true": 0.7878743489583333,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "mask_area": 0.028824869791666666,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -0.7321192348725449,
+                1.709306647416253,
+                0.4828413759549697
+            ],
+            "extent_xyz": [
+                0.6635597808837481,
+                0.6608624370734266,
+                0.6276559427233446
+            ],
+            "point_count": 5000,
+            "camera_distance": 2.255185005220264,
+            "observation_count": 1,
+            "centroid_drift": 0.0,
+            "detector_mean": 0.9208984375,
+            "detector_std": 0.0,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": false,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.43071710897797855,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 32
+        },
+        {
+            "step": 34,
+            "event": "candidate_deferred",
+            "track_id": "track_00003",
+            "target_category": "chair",
+            "probability_true": 0.7878743489583333,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "observation_count": 1,
+            "schema_version": 1,
+            "event_id": 33
+        },
+        {
+            "step": 33,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -5.328033008588991,
+                -2.0780330085889887
+            ],
+            "frontier_candidate_count": 6,
+            "selected_frontier_id": "fx-533_fy-208",
+            "selected_frontier_rank": 0,
+            "top_value": 0.11388301813990465,
+            "top_margin": 0.00027439313269250754,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 34
+        },
+        {
+            "step": 34,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -5.328033008588991,
+                -2.0780330085889887
+            ],
+            "frontier_candidate_count": 6,
+            "selected_frontier_id": "fx-533_fy-208",
+            "selected_frontier_rank": 0,
+            "top_value": 0.11388301813990465,
+            "top_margin": 0.00027439313269250754,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 35
+        },
+        {
+            "step": 35,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -5.328033008588991,
+                -2.0780330085889887
+            ],
+            "frontier_candidate_count": 6,
+            "selected_frontier_id": "fx-533_fy-208",
+            "selected_frontier_rank": 0,
+            "top_value": 0.11388301813990465,
+            "top_margin": 0.00027439313269250754,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 36
+        },
+        {
+            "step": 36,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -5.328033008588991,
+                -2.0780330085889887
+            ],
+            "frontier_candidate_count": 6,
+            "selected_frontier_id": "fx-533_fy-208",
+            "selected_frontier_rank": 0,
+            "top_value": 0.11388301813990465,
+            "top_margin": 0.00027439313269250754,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 37
+        },
+        {
+            "step": 37,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -5.328033008588991,
+                -2.0780330085889887
+            ],
+            "frontier_candidate_count": 6,
+            "selected_frontier_id": "fx-533_fy-208",
+            "selected_frontier_rank": 0,
+            "top_value": 0.11388301813990465,
+            "top_margin": 0.0002744976378058206,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 38
+        },
+        {
+            "step": 38,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -5.328033008588991,
+                -2.0780330085889887
+            ],
+            "frontier_candidate_count": 6,
+            "selected_frontier_id": "fx-533_fy-208",
+            "selected_frontier_rank": 0,
+            "top_value": 0.11388301813990465,
+            "top_margin": 0.00028425878116687675,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 39
+        },
+        {
+            "step": 39,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -5.328033008588991,
+                -2.0780330085889887
+            ],
+            "frontier_candidate_count": 6,
+            "selected_frontier_id": "fx-533_fy-208",
+            "selected_frontier_rank": 0,
+            "top_value": 0.11388301813990465,
+            "top_margin": 0.0001355360153158791,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 40
+        },
+        {
+            "step": 40,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -5.328033008588991,
+                -2.0780330085889887
+            ],
+            "frontier_candidate_count": 6,
+            "selected_frontier_id": "fx-533_fy-208",
+            "selected_frontier_rank": 0,
+            "top_value": 0.11388301813990465,
+            "top_margin": 0.00028425878116687675,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 41
+        },
+        {
+            "step": 41,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -5.328033008588991,
+                -2.0780330085889887
+            ],
+            "frontier_candidate_count": 6,
+            "selected_frontier_id": "fx-533_fy-208",
+            "selected_frontier_rank": 0,
+            "top_value": 0.11388301813990465,
+            "top_margin": 0.00028425878116687675,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 42
+        },
+        {
+            "step": 42,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -5.328033008588991,
+                -2.0780330085889887
+            ],
+            "frontier_candidate_count": 6,
+            "selected_frontier_id": "fx-533_fy-208",
+            "selected_frontier_rank": 0,
+            "top_value": 0.11388301813990465,
+            "top_margin": 0.00028425878116687675,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 43
+        },
+        {
+            "step": 44,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.892578125,
+            "bbox_xyxy": [
+                564.0,
+                232.0,
+                622.0,
+                302.0000305175781
+            ],
+            "track_id": "track_00004",
+            "track_state": "provisional",
+            "verdict": "defer",
+            "probability_true": 0.48849609375,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "mask_area": 0.00767578125,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -5.123257985620035,
+                -6.082531531827611,
+                0.635275135460431
+            ],
+            "extent_xyz": [
+                0.6826535695051135,
+                2.983973690362518e-08,
+                0.5667312652495282
+            ],
+            "point_count": 902,
+            "camera_distance": 5.926013677241021,
+            "observation_count": 1,
+            "centroid_drift": 0.0,
+            "detector_mean": 0.892578125,
+            "detector_std": 0.0,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": false,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.18659881255301103,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 44
+        },
+        {
+            "step": 44,
+            "event": "candidate_deferred",
+            "track_id": "track_00004",
+            "target_category": "chair",
+            "probability_true": 0.48849609375,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "observation_count": 1,
+            "schema_version": 1,
+            "event_id": 45
+        },
+        {
+            "step": 43,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -5.328033008588991,
+                -2.0780330085889887
+            ],
+            "frontier_candidate_count": 7,
+            "selected_frontier_id": "fx-533_fy-208",
+            "selected_frontier_rank": 0,
+            "top_value": 0.11388301813990465,
+            "top_margin": 0.00028425878116687675,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 46
+        },
+        {
+            "step": 45,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.8837890625,
+            "bbox_xyxy": [
+                574.0,
+                232.0,
+                639.0,
+                307.0
+            ],
+            "track_id": "track_00004",
+            "track_state": "provisional",
+            "verdict": "defer",
+            "probability_true": 0.588837890625,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "mask_area": 0.0089453125,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -5.393743362216401,
+                -6.332531639213609,
+                0.635275135460431
+            ],
+            "extent_xyz": [
+                0.644012801419918,
+                0.03495457477719821,
+                0.6568930574483168
+            ],
+            "point_count": 1296,
+            "camera_distance": 6.097101323110863,
+            "observation_count": 2,
+            "centroid_drift": 0.36832376063117095,
+            "detector_mean": 0.88818359375,
+            "detector_std": 0.00439453125,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": false,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.1546579330422125,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 47
+        },
+        {
+            "step": 45,
+            "event": "candidate_deferred",
+            "track_id": "track_00004",
+            "target_category": "chair",
+            "probability_true": 0.588837890625,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "observation_count": 2,
+            "schema_version": 1,
+            "event_id": 48
+        },
+        {
+            "step": 44,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -5.328033008588991,
+                -2.0780330085889887
+            ],
+            "frontier_candidate_count": 7,
+            "selected_frontier_id": "fx-533_fy-208",
+            "selected_frontier_rank": 0,
+            "top_value": 0.11388301813990465,
+            "top_margin": 0.00028425878116687675,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 49
+        },
+        {
+            "step": 45,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -5.328033008588991,
+                -2.0780330085889887
+            ],
+            "frontier_candidate_count": 7,
+            "selected_frontier_id": "fx-533_fy-208",
+            "selected_frontier_rank": 0,
+            "top_value": 0.11388301813990465,
+            "top_margin": 0.00028425878116687675,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 50
+        },
+        {
+            "step": 47,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.8671875,
+            "bbox_xyxy": [
+                331.0000305175781,
+                233.0,
+                374.0,
+                296.0
+            ],
+            "track_id": "track_00005",
+            "track_state": "provisional",
+            "verdict": "defer",
+            "probability_true": 0.47659505208333336,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "mask_area": 0.004899088541666667,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -4.495283190207505,
+                -5.660200670399146,
+                0.5064725751764473
+            ],
+            "extent_xyz": [
+                0.3011749709174456,
+                0.17388347393641368,
+                0.3348866567383575
+            ],
+            "point_count": 281,
+            "camera_distance": 5.019372885587184,
+            "observation_count": 1,
+            "centroid_drift": 0.0,
+            "detector_mean": 0.8671875,
+            "detector_std": 0.0,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": false,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.3295681063122924,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 51
+        },
+        {
+            "step": 47,
+            "event": "candidate_deferred",
+            "track_id": "track_00005",
+            "target_category": "chair",
+            "probability_true": 0.47659505208333336,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "observation_count": 1,
+            "schema_version": 1,
+            "event_id": 52
+        },
+        {
+            "step": 46,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -5.328033008588991,
+                -2.0780330085889887
+            ],
+            "frontier_candidate_count": 7,
+            "selected_frontier_id": "fx-533_fy-208",
+            "selected_frontier_rank": 0,
+            "top_value": 0.11388301813990465,
+            "top_margin": 0.00028425878116687675,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 53
+        },
+        {
+            "step": 48,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.87548828125,
+            "bbox_xyxy": [
+                331.0000305175781,
+                232.0,
+                377.0,
+                298.0
+            ],
+            "track_id": "track_00005",
+            "track_state": "provisional",
+            "verdict": "defer",
+            "probability_true": 0.5772770182291667,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "mask_area": 0.004202473958333334,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -4.609128561655007,
+                -5.883147161024822,
+                0.44207129503445547
+            ],
+            "extent_xyz": [
+                0.26771108525995224,
+                0.15456308794347962,
+                0.36064716879515435
+            ],
+            "point_count": 339,
+            "camera_distance": 5.009877941949568,
+            "observation_count": 2,
+            "centroid_drift": 0.2503315926572682,
+            "detector_mean": 0.871337890625,
+            "detector_std": 0.004150390625,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": false,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.31680867544539115,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 54
+        },
+        {
+            "step": 48,
+            "event": "candidate_deferred",
+            "track_id": "track_00005",
+            "target_category": "chair",
+            "probability_true": 0.5772770182291667,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "observation_count": 2,
+            "schema_version": 1,
+            "event_id": 55
+        },
+        {
+            "step": 47,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -5.328033008588991,
+                -2.0780330085889887
+            ],
+            "frontier_candidate_count": 7,
+            "selected_frontier_id": "fx-533_fy-208",
+            "selected_frontier_rank": 0,
+            "top_value": 0.11388301813990465,
+            "top_margin": 0.00028425878116687675,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 56
+        },
+        {
+            "step": 49,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.892578125,
+            "bbox_xyxy": [
+                94.00000762939453,
+                232.0,
+                151.0,
+                306.0000305175781
+            ],
+            "track_id": "track_00004",
+            "track_state": "provisional",
+            "verdict": "defer",
+            "probability_true": 0.5812044270833333,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "mask_area": 0.004029947916666667,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -4.841089024612662,
+                -6.396078063544035,
+                0.4291910390060571
+            ],
+            "extent_xyz": [
+                0.17388339853922385,
+                0.3011750144480274,
+                0.5023299851075363
+            ],
+            "point_count": 245,
+            "camera_distance": 5.499104367017335,
+            "observation_count": 3,
+            "centroid_drift": 0.4218183852173574,
+            "detector_mean": 0.8896484375,
+            "detector_std": 0.0041432037960149265,
+            "distinct_yaw_bins": 2,
+            "candidate_committed": false,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.03877221324717286,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 57
+        },
+        {
+            "step": 49,
+            "event": "candidate_deferred",
+            "track_id": "track_00004",
+            "target_category": "chair",
+            "probability_true": 0.5812044270833333,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "observation_count": 3,
+            "schema_version": 1,
+            "event_id": 58
+        },
+        {
+            "step": 48,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -5.2,
+                -1.7
+            ],
+            "frontier_candidate_count": 8,
+            "selected_frontier_id": "fx-520_fy-170",
+            "selected_frontier_rank": 1,
+            "top_value": 0.11353253891500154,
+            "top_margin": 0.005310226267108087,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 59
+        },
+        {
+            "step": 50,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.89208984375,
+            "bbox_xyxy": [
+                85.0,
+                231.00001525878906,
+                144.0,
+                309.0
+            ],
+            "track_id": "track_00004",
+            "track_state": "provisional",
+            "verdict": "defer",
+            "probability_true": 0.5828597005208334,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "mask_area": 0.004918619791666667,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -5.025394757214912,
+                -6.5768512143677444,
+                0.3519095028356669
+            ],
+            "extent_xyz": [
+                0.1674432726674011,
+                0.29002038428328625,
+                0.46368921702234134
+            ],
+            "point_count": 403,
+            "camera_distance": 5.544053085735881,
+            "observation_count": 4,
+            "centroid_drift": 0.5039138418623287,
+            "detector_mean": 0.8902587890625,
+            "detector_std": 0.0037406136342882233,
+            "distinct_yaw_bins": 2,
+            "candidate_committed": false,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.036399735274652546,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 60
+        },
+        {
+            "step": 50,
+            "event": "candidate_deferred",
+            "track_id": "track_00004",
+            "target_category": "chair",
+            "probability_true": 0.5828597005208334,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "observation_count": 4,
+            "schema_version": 1,
+            "event_id": 61
+        },
+        {
+            "step": 49,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -5.325,
+                -1.6
+            ],
+            "frontier_candidate_count": 8,
+            "selected_frontier_id": "fx-532_fy-160",
+            "selected_frontier_rank": 3,
+            "top_value": 0.11353253891500154,
+            "top_margin": 0.01068338743139255,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 62
+        },
+        {
+            "step": 51,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.91162109375,
+            "bbox_xyxy": [
+                73.0,
+                231.00001525878906,
+                134.0,
+                312.0000305175781
+            ],
+            "track_id": "track_00004",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.5884261067708333,
+            "reason_codes": [
+                "rule_defer",
+                "fallback_accept_after_timeout"
+            ],
+            "mask_area": 0.005260416666666667,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -5.17462434824567,
+                -6.754050706607718,
+                0.346081890094327
+            ],
+            "extent_xyz": [
+                0.28864808796581976,
+                0.3011750144480274,
+                0.43313867550144347
+            ],
+            "point_count": 497,
+            "camera_distance": 5.544990340680572,
+            "observation_count": 5,
+            "centroid_drift": 0.6734808871131711,
+            "detector_mean": 0.89453125,
+            "detector_std": 0.009176570281901178,
+            "distinct_yaw_bins": 2,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.029084158415841586,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 63
+        },
+        {
+            "step": 51,
+            "event": "candidate_accepted",
+            "track_id": "track_00004",
+            "target_category": "chair",
+            "probability_true": 0.5884261067708333,
+            "reason_codes": [
+                "rule_defer",
+                "fallback_accept_after_timeout"
+            ],
+            "observation_count": 5,
+            "schema_version": 1,
+            "event_id": 64
+        },
+        {
+            "step": 51,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00004",
+            "target_category": "chair",
+            "num_clouds": 5,
+            "schema_version": 1,
+            "event_id": 65
+        },
+        {
+            "step": 51,
+            "event": "target_navigation_enter",
+            "target_category": "chair",
+            "target_detected": true,
+            "schema_version": 1,
+            "event_id": 66
+        },
+        {
+            "step": 52,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.892578125,
+            "bbox_xyxy": [
+                315.0,
+                232.0,
+                366.0000305175781,
+                305.0
+            ],
+            "track_id": "track_00004",
+            "track_state": "accepted",
+            "verdict": "defer",
+            "probability_true": 0.5840950520833333,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "mask_area": 0.0054752604166666665,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -4.8971312336045525,
+                -6.216868714451584,
+                0.3519095028356669
+            ],
+            "extent_xyz": [
+                0.3457934851274391,
+                0.19964398859366028,
+                0.2962458886531625
+            ],
+            "point_count": 609,
+            "camera_distance": 5.016513061118352,
+            "observation_count": 6,
+            "centroid_drift": 0.2630205060682879,
+            "detector_mean": 0.8942057291666666,
+            "detector_std": 0.00840858812050097,
+            "distinct_yaw_bins": 3,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.43638525564803804,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 67
+        },
+        {
+            "step": 52,
+            "event": "candidate_deferred",
+            "track_id": "track_00004",
+            "target_category": "chair",
+            "probability_true": 0.5840950520833333,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "observation_count": 6,
+            "schema_version": 1,
+            "event_id": 68
+        },
+        {
+            "step": 53,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.884765625,
+            "bbox_xyxy": [
+                314.0,
+                232.0,
+                367.0,
+                306.0000305175781
+            ],
+            "track_id": "track_00004",
+            "track_state": "accepted",
+            "verdict": "defer",
+            "probability_true": 0.5816666666666667,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "mask_area": 0.005237630208333333,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -5.066749747814544,
+                -6.407614680964992,
+                0.45495155106285384
+            ],
+            "extent_xyz": [
+                0.368102742232435,
+                0.21252424592228358,
+                0.10304204822718693
+            ],
+            "point_count": 119,
+            "camera_distance": 5.0186291574270285,
+            "observation_count": 7,
+            "centroid_drift": 0.32995792882268876,
+            "detector_mean": 0.8928571428571429,
+            "detector_std": 0.008456703989137445,
+            "distinct_yaw_bins": 3,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.30826600372902424,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 69
+        },
+        {
+            "step": 53,
+            "event": "candidate_deferred",
+            "track_id": "track_00004",
+            "target_category": "chair",
+            "probability_true": 0.5816666666666667,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "observation_count": 7,
+            "schema_version": 1,
+            "event_id": 70
+        },
+        {
+            "step": 54,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.900390625,
+            "bbox_xyxy": [
+                315.0,
+                231.00001525878906,
+                368.0,
+                309.0
+            ],
+            "track_id": "track_00004",
+            "track_state": "accepted",
+            "verdict": "defer",
+            "probability_true": 0.5862825520833334,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "mask_area": 0.005592447916666667,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -5.1471312336045525,
+                -6.6498814383743134,
+                0.3647897588640653
+            ],
+            "extent_xyz": [
+                0.3792573707849334,
+                0.21896437458659523,
+                0.23184460851117067
+            ],
+            "point_count": 489,
+            "camera_distance": 5.0186291574270285,
+            "observation_count": 8,
+            "centroid_drift": 0.5678519599577715,
+            "detector_mean": 0.893798828125,
+            "detector_std": 0.008293597534894058,
+            "distinct_yaw_bins": 3,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.39930151338766007,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 71
+        },
+        {
+            "step": 54,
+            "event": "candidate_deferred",
+            "track_id": "track_00004",
+            "target_category": "chair",
+            "probability_true": 0.5862825520833334,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "observation_count": 8,
+            "schema_version": 1,
+            "event_id": 72
+        },
+        {
+            "step": 55,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.90576171875,
+            "bbox_xyxy": [
+                314.0,
+                231.00001525878906,
+                371.0000305175781,
+                312.0000305175781
+            ],
+            "track_id": "track_00004",
+            "track_state": "accepted",
+            "verdict": "defer",
+            "probability_true": 0.5860563151041667,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "mask_area": 0.004807942708333333,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -5.201768066144492,
+                -6.710725825057711,
+                0.4175465051421508
+            ],
+            "extent_xyz": [
+                0.3912011139467282,
+                0.2827496209206206,
+                0.1814578246254197
+            ],
+            "point_count": 185,
+            "camera_distance": 4.820472470556265,
+            "observation_count": 9,
+            "centroid_drift": 0.6330812766073737,
+            "detector_mean": 0.8951280381944444,
+            "detector_std": 0.008676146341126,
+            "distinct_yaw_bins": 3,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.28165199729180773,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 73
+        },
+        {
+            "step": 55,
+            "event": "candidate_deferred",
+            "track_id": "track_00004",
+            "target_category": "chair",
+            "probability_true": 0.5860563151041667,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "observation_count": 9,
+            "schema_version": 1,
+            "event_id": 74
+        },
+        {
+            "step": 56,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.8984375,
+            "bbox_xyxy": [
+                314.0,
+                230.00001525878906,
+                374.0,
+                315.0000305175781
+            ],
+            "track_id": "track_00004",
+            "track_state": "accepted",
+            "verdict": "defer",
+            "probability_true": 0.7487440419274455,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "mask_area": 0.006399739583333334,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -5.305735728705654,
+                -6.764086541878288,
+                0.328492646679057
+            ],
+            "extent_xyz": [
+                0.6155194451345594,
+                0.5398725275845182,
+                0.31875409847506636
+            ],
+            "point_count": 719,
+            "camera_distance": 4.57123763638424,
+            "observation_count": 10,
+            "centroid_drift": 0.7055603152437074,
+            "detector_mean": 0.895458984375,
+            "detector_std": 0.00829057851836586,
+            "distinct_yaw_bins": 3,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.3779247202441506,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 75
+        },
+        {
+            "step": 56,
+            "event": "candidate_deferred",
+            "track_id": "track_00004",
+            "target_category": "chair",
+            "probability_true": 0.7487440419274455,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "observation_count": 10,
+            "schema_version": 1,
+            "event_id": 76
+        },
+        {
+            "step": 57,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.89501953125,
+            "bbox_xyxy": [
+                314.0,
+                230.00001525878906,
+                376.0000305175781,
+                319.0000305175781
+            ],
+            "track_id": "track_00004",
+            "track_state": "accepted",
+            "verdict": "defer",
+            "probability_true": 0.8368082682291667,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "mask_area": 0.0065266927083333336,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -5.166154890615086,
+                -6.740716837644963,
+                0.3949536559997295
+            ],
+            "extent_xyz": [
+                0.3960100152567323,
+                0.2804667988573808,
+                0.24491094833184934
+            ],
+            "point_count": 438,
+            "camera_distance": 4.323050485249893,
+            "observation_count": 11,
+            "centroid_drift": 0.6595817168873286,
+            "detector_mean": 0.8954190340909091,
+            "detector_std": 0.00790576593071491,
+            "distinct_yaw_bins": 3,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.3645885286783042,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 77
+        },
+        {
+            "step": 57,
+            "event": "candidate_deferred",
+            "track_id": "track_00004",
+            "target_category": "chair",
+            "probability_true": 0.8368082682291667,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "observation_count": 11,
+            "schema_version": 1,
+            "event_id": 78
+        },
+        {
+            "step": 58,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.89599609375,
+            "bbox_xyxy": [
+                313.0,
+                229.00001525878906,
+                385.0,
+                325.0000305175781
+            ],
+            "track_id": "track_00004",
+            "track_state": "accepted",
+            "verdict": "defer",
+            "probability_true": 0.8396240234375,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "mask_area": 0.0078125,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -5.132524983644342,
+                -6.754820391921715,
+                0.41546821610434104
+            ],
+            "extent_xyz": [
+                0.45527654359207403,
+                0.4818666746762723,
+                0.5567439298388118
+            ],
+            "point_count": 534,
+            "camera_distance": 4.0396792411551505,
+            "observation_count": 12,
+            "centroid_drift": 0.6723527263713688,
+            "detector_mean": 0.8954671223958334,
+            "detector_std": 0.007570874743015073,
+            "distinct_yaw_bins": 3,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.38208333333333333,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 79
+        },
+        {
+            "step": 58,
+            "event": "candidate_deferred",
+            "track_id": "track_00004",
+            "target_category": "chair",
+            "probability_true": 0.8396240234375,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "observation_count": 12,
+            "schema_version": 1,
+            "event_id": 80
+        },
+        {
+            "step": 59,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.8984375,
+            "bbox_xyxy": [
+                313.0,
+                228.00001525878906,
+                385.0,
+                331.0
+            ],
+            "track_id": "track_00004",
+            "track_state": "accepted",
+            "verdict": "defer",
+            "probability_true": 0.8376497395833333,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "mask_area": 0.006520182291666667,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -5.154157205629257,
+                -6.737393375318203,
+                0.4480268509775667
+            ],
+            "extent_xyz": [
+                0.4358387068615386,
+                0.49001996689359206,
+                0.5494383525041072
+            ],
+            "point_count": 326,
+            "camera_distance": 3.79030027309582,
+            "observation_count": 13,
+            "centroid_drift": 0.6555904177587372,
+            "detector_mean": 0.8956956129807693,
+            "detector_std": 0.007316799280728831,
+            "distinct_yaw_bins": 3,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.2890664003994009,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 81
+        },
+        {
+            "step": 59,
+            "event": "candidate_deferred",
+            "track_id": "track_00004",
+            "target_category": "chair",
+            "probability_true": 0.8376497395833333,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "observation_count": 13,
+            "schema_version": 1,
+            "event_id": 82
+        },
+        {
+            "step": 60,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.91650390625,
+            "bbox_xyxy": [
+                312.0,
+                227.00001525878906,
+                390.0,
+                336.0000305175781
+            ],
+            "track_id": "track_00004",
+            "track_state": "accepted",
+            "verdict": "defer",
+            "probability_true": 0.8444189453125,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "mask_area": 0.007646484375,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -5.177259257984868,
+                -6.7220817518721905,
+                0.43861978892684556
+            ],
+            "extent_xyz": [
+                0.44738501038242884,
+                0.4705611921405879,
+                0.5590221818739253
+            ],
+            "point_count": 431,
+            "camera_distance": 3.5398093532162633,
+            "observation_count": 14,
+            "centroid_drift": 0.6418260055311652,
+            "detector_mean": 0.8971819196428571,
+            "detector_std": 0.008856070299734441,
+            "distinct_yaw_bins": 3,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.2997020008514261,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 83
+        },
+        {
+            "step": 60,
+            "event": "candidate_deferred",
+            "track_id": "track_00004",
+            "target_category": "chair",
+            "probability_true": 0.8444189453125,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "observation_count": 14,
+            "schema_version": 1,
+            "event_id": 84
+        },
+        {
+            "step": 60,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.84130859375,
+            "bbox_xyxy": [
+                482.0,
+                235.00001525878906,
+                522.0,
+                305.0
+            ],
+            "track_id": "track_00006",
+            "track_state": "provisional",
+            "verdict": "defer",
+            "probability_true": 0.7214729817708333,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "mask_area": 0.005572916666666667,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -6.2793201961052,
+                -6.045791628883332,
+                0.6146931533002997
+            ],
+            "extent_xyz": [
+                0.2394625123751437,
+                0.14921319905815977,
+                0.4675646450773092
+            ],
+            "point_count": 799,
+            "camera_distance": 3.770625225554932,
+            "observation_count": 1,
+            "centroid_drift": 0.0,
+            "detector_mean": 0.84130859375,
+            "detector_std": 0.0,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": false,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.02570093457943925,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 85
+        },
+        {
+            "step": 60,
+            "event": "candidate_deferred",
+            "track_id": "track_00006",
+            "target_category": "chair",
+            "probability_true": 0.7214729817708333,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "observation_count": 1,
+            "schema_version": 1,
+            "event_id": 86
+        },
+        {
+            "step": 61,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.92236328125,
+            "bbox_xyxy": [
+                312.0,
+                226.00001525878906,
+                398.0,
+                346.0
+            ],
+            "track_id": "track_00004",
+            "track_state": "accepted",
+            "verdict": "defer",
+            "probability_true": 0.8488590494791667,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "mask_area": 0.009134114583333333,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -5.129801793665838,
+                -6.753875241942387,
+                0.4490557049362377
+            ],
+            "extent_xyz": [
+                0.49190225926493003,
+                0.5052142552176422,
+                0.703229233611343
+            ],
+            "point_count": 680,
+            "camera_distance": 3.282535694566429,
+            "observation_count": 15,
+            "centroid_drift": 0.6713756016824062,
+            "detector_mean": 0.8988606770833333,
+            "detector_std": 0.010613976039116584,
+            "distinct_yaw_bins": 3,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.3171774768353528,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 87
+        },
+        {
+            "step": 61,
+            "event": "candidate_deferred",
+            "track_id": "track_00004",
+            "target_category": "chair",
+            "probability_true": 0.8488590494791667,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "observation_count": 15,
+            "schema_version": 1,
+            "event_id": 88
+        },
+        {
+            "step": 61,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.8369140625,
+            "bbox_xyxy": [
+                403.0,
+                226.00001525878906,
+                485.0,
+                344.0
+            ],
+            "track_id": "track_00006",
+            "track_state": "provisional",
+            "verdict": "defer",
+            "probability_true": 0.8368782552083333,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "mask_area": 0.013824869791666666,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -5.766947998892158,
+                -6.208277519393705,
+                0.6684571958728242
+            ],
+            "extent_xyz": [
+                0.4016258938124855,
+                0.2343106320519679,
+                0.5470198411464006
+            ],
+            "point_count": 2740,
+            "camera_distance": 3.200575930288494,
+            "observation_count": 2,
+            "centroid_drift": 0.5375192397411171,
+            "detector_mean": 0.839111328125,
+            "detector_std": 0.002197265625,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": false,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.44078172827878503,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 89
+        },
+        {
+            "step": 61,
+            "event": "candidate_deferred",
+            "track_id": "track_00006",
+            "target_category": "chair",
+            "probability_true": 0.8368782552083333,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "observation_count": 2,
+            "schema_version": 1,
+            "event_id": 90
+        },
+        {
+            "step": 62,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.9091796875,
+            "bbox_xyxy": [
+                312.0,
+                225.00001525878906,
+                403.0,
+                355.0000305175781
+            ],
+            "track_id": "track_00004",
+            "track_state": "accepted",
+            "verdict": "defer",
+            "probability_true": 0.8472102864583333,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "mask_area": 0.009957682291666667,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -5.116088023462103,
+                -6.765714567313353,
+                0.45192423775530643
+            ],
+            "extent_xyz": [
+                0.4852312716725109,
+                0.5129810320426138,
+                0.7100427981028182
+            ],
+            "point_count": 744,
+            "camera_distance": 3.030243079198465,
+            "observation_count": 16,
+            "centroid_drift": 0.6832206585963709,
+            "detector_mean": 0.899505615234375,
+            "detector_std": 0.010576135172124211,
+            "distinct_yaw_bins": 3,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.32723112128146453,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 91
+        },
+        {
+            "step": 62,
+            "event": "candidate_deferred",
+            "track_id": "track_00004",
+            "target_category": "chair",
+            "probability_true": 0.8472102864583333,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "observation_count": 16,
+            "schema_version": 1,
+            "event_id": 92
+        },
+        {
+            "step": 62,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.80419921875,
+            "bbox_xyxy": [
+                420.0,
+                227.00001525878906,
+                499.0,
+                356.0000305175781
+            ],
+            "track_id": "track_00006",
+            "track_state": "provisional",
+            "verdict": "defer",
+            "probability_true": 0.8324820963541667,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "mask_area": 0.015716145833333334,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -5.775801089796869,
+                -6.205329510541267,
+                0.6734574782802842
+            ],
+            "extent_xyz": [
+                0.4056846634265403,
+                0.2694594407598281,
+                0.5506403918930489
+            ],
+            "point_count": 3295,
+            "camera_distance": 2.9615305907742844,
+            "observation_count": 3,
+            "centroid_drift": 0.5281891953660557,
+            "detector_mean": 0.8274739583333334,
+            "detector_std": 0.016555222805926317,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": false,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.451946975973488,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 93
+        },
+        {
+            "step": 62,
+            "event": "candidate_deferred",
+            "track_id": "track_00006",
+            "target_category": "chair",
+            "probability_true": 0.8324820963541667,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "observation_count": 3,
+            "schema_version": 1,
+            "event_id": 94
+        },
+        {
+            "step": 63,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.90869140625,
+            "bbox_xyxy": [
+                312.0,
+                224.00001525878906,
+                410.0,
+                362.0000305175781
+            ],
+            "track_id": "track_00004",
+            "track_state": "accepted",
+            "verdict": "defer",
+            "probability_true": 0.8514957682291666,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "mask_area": 0.012161458333333333,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -5.126521455977285,
+                -6.763285014402887,
+                0.45258124780146936
+            ],
+            "extent_xyz": [
+                0.5103666199727233,
+                0.5493039080615683,
+                0.7153571437408597
+            ],
+            "point_count": 1230,
+            "camera_distance": 2.7825129854764477,
+            "observation_count": 17,
+            "centroid_drift": 0.6807613049205566,
+            "detector_mean": 0.9000459558823529,
+            "detector_std": 0.010485534750810838,
+            "distinct_yaw_bins": 3,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.30032119914346894,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 95
+        },
+        {
+            "step": 63,
+            "event": "candidate_deferred",
+            "track_id": "track_00004",
+            "target_category": "chair",
+            "probability_true": 0.8514957682291666,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "observation_count": 17,
+            "schema_version": 1,
+            "event_id": 96
+        },
+        {
+            "step": 63,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.85498046875,
+            "bbox_xyxy": [
+                519.0,
+                225.00001525878906,
+                606.0,
+                358.0000305175781
+            ],
+            "track_id": "track_00006",
+            "track_state": "provisional",
+            "verdict": "defer",
+            "probability_true": 0.8483935546875,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "mask_area": 0.01732421875,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -6.377396681622104,
+                -5.991758201307169,
+                0.7123190398397089
+            ],
+            "extent_xyz": [
+                0.41867527995515363,
+                0.2153091278592063,
+                0.7624204034140155
+            ],
+            "point_count": 3117,
+            "camera_distance": 3.0882397184671393,
+            "observation_count": 4,
+            "centroid_drift": 0.11197592735483793,
+            "detector_mean": 0.8343505859375,
+            "detector_std": 0.018639221368784643,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": false,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.30683953400977076,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 97
+        },
+        {
+            "step": 63,
+            "event": "candidate_deferred",
+            "track_id": "track_00006",
+            "target_category": "chair",
+            "probability_true": 0.8483935546875,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "observation_count": 4,
+            "schema_version": 1,
+            "event_id": 98
+        },
+        {
+            "step": 63,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.8212890625,
+            "bbox_xyxy": [
+                419.0,
+                224.00001525878906,
+                516.0,
+                365.0
+            ],
+            "track_id": "track_00007",
+            "track_state": "provisional",
+            "verdict": "defer",
+            "probability_true": 0.742880859375,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "mask_area": 0.018779296875,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -5.770240257945173,
+                -6.206181936947785,
+                0.6768831971836411
+            ],
+            "extent_xyz": [
+                0.4157642234132597,
+                0.23072355833553004,
+                0.5497663539008448
+            ],
+            "point_count": 3990,
+            "camera_distance": 2.7176179667468454,
+            "observation_count": 1,
+            "centroid_drift": 0.0,
+            "detector_mean": 0.8212890625,
+            "detector_std": 0.0,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": false,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.45085803432137284,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 99
+        },
+        {
+            "step": 63,
+            "event": "candidate_deferred",
+            "track_id": "track_00007",
+            "target_category": "chair",
+            "probability_true": 0.742880859375,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "observation_count": 1,
+            "schema_version": 1,
+            "event_id": 100
+        },
+        {
+            "step": 63,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.80908203125,
+            "bbox_xyxy": [
+                385.0,
+                229.00001525878906,
+                433.0,
+                253.0
+            ],
+            "track_id": "track_00008",
+            "track_state": "provisional",
+            "verdict": "defer",
+            "probability_true": 0.7072770182291667,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "mask_area": 0.0025032552083333335,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -6.0468059345810445,
+                -7.302898354919862,
+                0.8897395831868059
+            ],
+            "extent_xyz": [
+                0.1981970393790604,
+                0.05079194857389702,
+                0.126421992257861
+            ],
+            "point_count": 159,
+            "camera_distance": 3.777280308373225,
+            "observation_count": 1,
+            "centroid_drift": 0.0,
+            "detector_mean": 0.80908203125,
+            "detector_std": 0.0,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": false,
+            "candidate_revoked": false,
+            "gt_semantic_match": false,
+            "gt_semantic_overlap": 0.0,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 101
+        },
+        {
+            "step": 63,
+            "event": "candidate_deferred",
+            "track_id": "track_00008",
+            "target_category": "chair",
+            "probability_true": 0.7072770182291667,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "observation_count": 1,
+            "schema_version": 1,
+            "event_id": 102
+        },
+        {
+            "step": 64,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.9130859375,
+            "bbox_xyxy": [
+                538.0,
+                223.00001525878906,
+                633.0,
+                373.0000305175781
+            ],
+            "track_id": "track_00006",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.6420670572916667,
+            "reason_codes": [
+                "rule_defer",
+                "fallback_accept_after_timeout"
+            ],
+            "mask_area": 0.031897786458333334,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -6.418141485721462,
+                -5.981860671333049,
+                0.6950924433214757
+            ],
+            "extent_xyz": [
+                0.8759390554796687,
+                0.2846096866334893,
+                0.7934866669095489
+            ],
+            "point_count": 3912,
+            "camera_distance": 2.873280937560798,
+            "observation_count": 5,
+            "centroid_drift": 0.15283493639877688,
+            "detector_mean": 0.85009765625,
+            "detector_std": 0.0356344966611698,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.2080824573936116,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 103
+        },
+        {
+            "step": 64,
+            "event": "candidate_accepted",
+            "track_id": "track_00006",
+            "target_category": "chair",
+            "probability_true": 0.6420670572916667,
+            "reason_codes": [
+                "rule_defer",
+                "fallback_accept_after_timeout"
+            ],
+            "observation_count": 5,
+            "schema_version": 1,
+            "event_id": 104
+        },
+        {
+            "step": 64,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00006",
+            "target_category": "chair",
+            "num_clouds": 5,
+            "schema_version": 1,
+            "event_id": 105
+        },
+        {
+            "step": 64,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.91259765625,
+            "bbox_xyxy": [
+                311.0,
+                223.00001525878906,
+                418.0,
+                377.0000305175781
+            ],
+            "track_id": "track_00004",
+            "track_state": "accepted",
+            "verdict": "defer",
+            "probability_true": 0.8569514973958333,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "mask_area": 0.014401041666666666,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -5.131907237308602,
+                -6.765873557904732,
+                0.4560920559110715
+            ],
+            "extent_xyz": [
+                0.4940196202461449,
+                0.5498095032170687,
+                0.7383128396954092
+            ],
+            "point_count": 1460,
+            "camera_distance": 2.530121857851649,
+            "observation_count": 18,
+            "centroid_drift": 0.6833967618872345,
+            "detector_mean": 0.9007432725694444,
+            "detector_std": 0.010587944232263273,
+            "distinct_yaw_bins": 3,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.3155515370705244,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 106
+        },
+        {
+            "step": 64,
+            "event": "candidate_deferred",
+            "track_id": "track_00004",
+            "target_category": "chair",
+            "probability_true": 0.8569514973958333,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "observation_count": 18,
+            "schema_version": 1,
+            "event_id": 107
+        },
+        {
+            "step": 64,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.86572265625,
+            "bbox_xyxy": [
+                427.0,
+                223.00001525878906,
+                539.0,
+                378.0
+            ],
+            "track_id": "track_00007",
+            "track_state": "provisional",
+            "verdict": "defer",
+            "probability_true": 0.8637939453125,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "mask_area": 0.023681640625,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -5.768428071307046,
+                -6.20607214882866,
+                0.6769070933323907
+            ],
+            "extent_xyz": [
+                0.41247330934357596,
+                0.27323664136879255,
+                0.5588748791526594
+            ],
+            "point_count": 4959,
+            "camera_distance": 2.4778745536556213,
+            "observation_count": 2,
+            "centroid_drift": 0.0018155092515622607,
+            "detector_mean": 0.843505859375,
+            "detector_std": 0.022216796875,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": false,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.4736769759450172,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 108
+        },
+        {
+            "step": 64,
+            "event": "candidate_deferred",
+            "track_id": "track_00007",
+            "target_category": "chair",
+            "probability_true": 0.8637939453125,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "observation_count": 2,
+            "schema_version": 1,
+            "event_id": 109
+        },
+        {
+            "step": 65,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.9365234375,
+            "bbox_xyxy": [
+                310.0,
+                220.0,
+                428.0,
+                392.0000305175781
+            ],
+            "track_id": "track_00004",
+            "track_state": "accepted",
+            "verdict": "defer",
+            "probability_true": 0.8680240885416667,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "mask_area": 0.016946614583333332,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -5.130681974985231,
+                -6.767574938274693,
+                0.4601495891102031
+            ],
+            "extent_xyz": [
+                0.49781485339107334,
+                0.5565085539332131,
+                0.7454838026218216
+            ],
+            "point_count": 2031,
+            "camera_distance": 2.281552499207361,
+            "observation_count": 19,
+            "centroid_drift": 0.685083633095053,
+            "detector_mean": 0.9026264391447368,
+            "detector_std": 0.013039862622341811,
+            "distinct_yaw_bins": 3,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.30676142912024584,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 110
+        },
+        {
+            "step": 65,
+            "event": "candidate_deferred",
+            "track_id": "track_00004",
+            "target_category": "chair",
+            "probability_true": 0.8680240885416667,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "observation_count": 19,
+            "schema_version": 1,
+            "event_id": 111
+        },
+        {
+            "step": 65,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.86962890625,
+            "bbox_xyxy": [
+                558.0,
+                222.00001525878906,
+                640.0,
+                378.0
+            ],
+            "track_id": "track_00006",
+            "track_state": "accepted",
+            "verdict": "defer",
+            "probability_true": 0.6064046223958333,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "mask_area": 0.019498697916666665,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -6.373789114788954,
+                -5.976196835584796,
+                0.7725721893167321
+            ],
+            "extent_xyz": [
+                0.4256396611786126,
+                0.2164062845072019,
+                0.639044807602886
+            ],
+            "point_count": 3910,
+            "camera_distance": 2.652288963686943,
+            "observation_count": 6,
+            "centroid_drift": 0.11733631940513452,
+            "detector_mean": 0.8533528645833334,
+            "detector_std": 0.033334112158259877,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.22520868113522538,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 112
+        },
+        {
+            "step": 65,
+            "event": "candidate_deferred",
+            "track_id": "track_00006",
+            "target_category": "chair",
+            "probability_true": 0.6064046223958333,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "observation_count": 6,
+            "schema_version": 1,
+            "event_id": 113
+        },
+        {
+            "step": 65,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.86376953125,
+            "bbox_xyxy": [
+                427.0,
+                219.0,
+                564.0,
+                396.0000305175781
+            ],
+            "track_id": "track_00007",
+            "track_state": "provisional",
+            "verdict": "defer",
+            "probability_true": 0.8731363932291667,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "mask_area": 0.028597005208333335,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -5.763861530770714,
+                -6.206794660962114,
+                0.6764994047361245
+            ],
+            "extent_xyz": [
+                0.41908854344170265,
+                0.23630562626880547,
+                0.6876057617385175
+            ],
+            "point_count": 5000,
+            "camera_distance": 2.243112107404817,
+            "observation_count": 3,
+            "centroid_drift": 0.006408087942898253,
+            "detector_mean": 0.8502604166666666,
+            "detector_std": 0.02050135273592504,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": false,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.4506545247581104,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 114
+        },
+        {
+            "step": 65,
+            "event": "candidate_deferred",
+            "track_id": "track_00007",
+            "target_category": "chair",
+            "probability_true": 0.8731363932291667,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "observation_count": 3,
+            "schema_version": 1,
+            "event_id": 115
+        },
+        {
+            "step": 66,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.93798828125,
+            "bbox_xyxy": [
+                308.0,
+                219.0,
+                442.0,
+                406.0
+            ],
+            "track_id": "track_00004",
+            "track_state": "accepted",
+            "verdict": "defer",
+            "probability_true": 0.8798681640625,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "mask_area": 0.022685546875,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -5.13022312829391,
+                -6.766946240693942,
+                0.4615063922604419
+            ],
+            "extent_xyz": [
+                0.4953459607127737,
+                0.5560259865853423,
+                0.775412074487429
+            ],
+            "point_count": 3040,
+            "camera_distance": 2.0307277951841542,
+            "observation_count": 20,
+            "centroid_drift": 0.6844501493352547,
+            "detector_mean": 0.90439453125,
+            "detector_std": 0.014863813794253946,
+            "distinct_yaw_bins": 3,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.3455302051944325,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 116
+        },
+        {
+            "step": 66,
+            "event": "candidate_deferred",
+            "track_id": "track_00004",
+            "target_category": "chair",
+            "probability_true": 0.8798681640625,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "observation_count": 20,
+            "schema_version": 1,
+            "event_id": 117
+        },
+        {
+            "step": 66,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.845703125,
+            "bbox_xyxy": [
+                437.0,
+                219.0,
+                594.0,
+                405.0000305175781
+            ],
+            "track_id": "track_00007",
+            "track_state": "provisional",
+            "verdict": "defer",
+            "probability_true": 0.8826171875,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "mask_area": 0.035595703125,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -5.751796590962281,
+                -6.2108401929457155,
+                0.657259216125738
+            ],
+            "extent_xyz": [
+                0.41957569045854015,
+                0.23982619078997924,
+                0.5867233474163546
+            ],
+            "point_count": 5000,
+            "camera_distance": 2.0140930948173135,
+            "observation_count": 4,
+            "centroid_drift": 0.01902283366688813,
+            "detector_mean": 0.84912109375,
+            "detector_std": 0.01786402161125656,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": false,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.4444444444444444,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 118
+        },
+        {
+            "step": 66,
+            "event": "candidate_deferred",
+            "track_id": "track_00007",
+            "target_category": "chair",
+            "probability_true": 0.8826171875,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "observation_count": 4,
+            "schema_version": 1,
+            "event_id": 119
+        },
+        {
+            "step": 67,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.927734375,
+            "bbox_xyxy": [
+                307.0,
+                216.00001525878906,
+                456.0000305175781,
+                428.0000305175781
+            ],
+            "track_id": "track_00004",
+            "track_state": "accepted",
+            "verdict": "defer",
+            "probability_true": 0.8865559895833333,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "mask_area": 0.027311197916666665,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -5.1258670028436715,
+                -6.7715194475779406,
+                0.4685679053593928
+            ],
+            "extent_xyz": [
+                0.4913200437045324,
+                0.5521484059165989,
+                0.782696777124358
+            ],
+            "point_count": 4338,
+            "camera_distance": 1.7808426106444732,
+            "observation_count": 21,
+            "centroid_drift": 0.6889928555659026,
+            "detector_mean": 0.9055059523809523,
+            "detector_std": 0.01533354107666094,
+            "distinct_yaw_bins": 3,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.2967818831942789,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 120
+        },
+        {
+            "step": 67,
+            "event": "candidate_deferred",
+            "track_id": "track_00004",
+            "target_category": "chair",
+            "probability_true": 0.8865559895833333,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "observation_count": 21,
+            "schema_version": 1,
+            "event_id": 121
+        },
+        {
+            "step": 67,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.8740234375,
+            "bbox_xyxy": [
+                469.0,
+                213.00001525878906,
+                637.0,
+                437.0000305175781
+            ],
+            "track_id": "track_00007",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.6625032552083333,
+            "reason_codes": [
+                "rule_defer",
+                "fallback_accept_after_timeout"
+            ],
+            "mask_area": 0.046998697916666665,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -5.758451675332005,
+                -6.207554835498864,
+                0.6815236448637256
+            ],
+            "extent_xyz": [
+                0.42389286435680074,
+                0.2433772300461463,
+                0.7468799270130374
+            ],
+            "point_count": 5000,
+            "camera_distance": 1.7912557299244727,
+            "observation_count": 5,
+            "centroid_drift": 0.011868257262927536,
+            "detector_mean": 0.8541015625,
+            "detector_std": 0.01882867202913842,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.42519739576118576,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 122
+        },
+        {
+            "step": 67,
+            "event": "candidate_accepted",
+            "track_id": "track_00007",
+            "target_category": "chair",
+            "probability_true": 0.6625032552083333,
+            "reason_codes": [
+                "rule_defer",
+                "fallback_accept_after_timeout"
+            ],
+            "observation_count": 5,
+            "schema_version": 1,
+            "event_id": 123
+        },
+        {
+            "step": 67,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00007",
+            "target_category": "chair",
+            "num_clouds": 5,
+            "schema_version": 1,
+            "event_id": 124
+        },
+        {
+            "step": 68,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.92822265625,
+            "bbox_xyxy": [
+                63.0,
+                212.00001525878906,
+                231.0,
+                456.0000305175781
+            ],
+            "track_id": "track_00004",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.9071728515624999,
+            "reason_codes": [
+                "rule_accept"
+            ],
+            "mask_area": 0.03755859375,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -5.100994217967859,
+                -6.779406023644267,
+                0.47059932689893175
+            ],
+            "extent_xyz": [
+                0.4947695446835132,
+                0.5485695548980916,
+                0.817911694564915
+            ],
+            "point_count": 4996,
+            "camera_distance": 1.7823936577528463,
+            "observation_count": 22,
+            "centroid_drift": 0.6972300428802481,
+            "detector_mean": 0.9065385298295454,
+            "detector_std": 0.015710533524149087,
+            "distinct_yaw_bins": 3,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.20254810192407696,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 125
+        },
+        {
+            "step": 68,
+            "event": "candidate_accepted",
+            "track_id": "track_00004",
+            "target_category": "chair",
+            "probability_true": 0.9071728515624999,
+            "reason_codes": [
+                "rule_accept"
+            ],
+            "observation_count": 22,
+            "schema_version": 1,
+            "event_id": 126
+        },
+        {
+            "step": 68,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00004",
+            "target_category": "chair",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 127
+        },
+        {
+            "step": 68,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.8740234375,
+            "bbox_xyxy": [
+                362.0,
+                221.00001525878906,
+                450.0,
+                376.0
+            ],
+            "track_id": "track_00006",
+            "track_state": "accepted",
+            "verdict": "defer",
+            "probability_true": 0.8619303385416667,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "mask_area": 0.021712239583333334,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -6.3504236352390535,
+                -6.005786944711236,
+                0.6512630596079004
+            ],
+            "extent_xyz": [
+                0.4595981939474738,
+                0.2936702832507443,
+                0.7641005574016312
+            ],
+            "point_count": 3972,
+            "camera_distance": 2.257849606067696,
+            "observation_count": 7,
+            "centroid_drift": 0.08158476458488322,
+            "detector_mean": 0.8563058035714286,
+            "detector_std": 0.031697705740114095,
+            "distinct_yaw_bins": 2,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.5256371814092954,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 128
+        },
+        {
+            "step": 68,
+            "event": "candidate_deferred",
+            "track_id": "track_00006",
+            "target_category": "chair",
+            "probability_true": 0.8619303385416667,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "observation_count": 7,
+            "schema_version": 1,
+            "event_id": 129
+        },
+        {
+            "step": 68,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.8037109375,
+            "bbox_xyxy": [
+                250.0,
+                218.0,
+                373.0,
+                414.0000305175781
+            ],
+            "track_id": "track_00007",
+            "track_state": "accepted",
+            "verdict": "defer",
+            "probability_true": 0.8617936197916667,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "mask_area": 0.030432942708333334,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -5.7462560843152435,
+                -6.212921240648867,
+                0.6779949893420174
+            ],
+            "extent_xyz": [
+                0.42101165286419207,
+                0.23228744967969472,
+                0.5807679161514724
+            ],
+            "point_count": 5000,
+            "camera_distance": 1.7923292167388558,
+            "observation_count": 6,
+            "centroid_drift": 0.024913024687621153,
+            "detector_mean": 0.845703125,
+            "detector_std": 0.025457831228479527,
+            "distinct_yaw_bins": 2,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.4718151673975826,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 130
+        },
+        {
+            "step": 68,
+            "event": "candidate_deferred",
+            "track_id": "track_00007",
+            "target_category": "chair",
+            "probability_true": 0.8617936197916667,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "observation_count": 6,
+            "schema_version": 1,
+            "event_id": 131
+        },
+        {
+            "step": 69,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.94140625,
+            "bbox_xyxy": [
+                23.0,
+                207.00001525878906,
+                216.0,
+                479.0
+            ],
+            "track_id": "track_00004",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.9595963541666667,
+            "reason_codes": [
+                "rule_accept"
+            ],
+            "mask_area": 0.06212239583333334,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -5.165116603224688,
+                -6.77783754852417,
+                0.41172456618149966
+            ],
+            "extent_xyz": [
+                0.8306294129356075,
+                0.7433744209297286,
+                0.9782645708205359
+            ],
+            "point_count": 4975,
+            "camera_distance": 1.567839037050197,
+            "observation_count": 23,
+            "centroid_drift": 0.6965648575130736,
+            "detector_mean": 0.9080545176630435,
+            "detector_std": 0.016930751376300044,
+            "distinct_yaw_bins": 3,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.32545587927059316,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 132
+        },
+        {
+            "step": 69,
+            "event": "candidate_accepted",
+            "track_id": "track_00004",
+            "target_category": "chair",
+            "probability_true": 0.9595963541666667,
+            "reason_codes": [
+                "rule_accept"
+            ],
+            "observation_count": 23,
+            "schema_version": 1,
+            "event_id": 133
+        },
+        {
+            "step": 69,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00004",
+            "target_category": "chair",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 134
+        },
+        {
+            "step": 69,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.892578125,
+            "bbox_xyxy": [
+                210.0,
+                213.00001525878906,
+                381.0000305175781,
+                438.0
+            ],
+            "track_id": "track_00007",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.9264453125,
+            "reason_codes": [
+                "rule_accept"
+            ],
+            "mask_area": 0.051650390625,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -5.722809057834722,
+                -6.228598883542503,
+                0.5933496070366582
+            ],
+            "extent_xyz": [
+                0.520294093693848,
+                0.7434522886091539,
+                0.8648799356085308
+            ],
+            "point_count": 4979,
+            "camera_distance": 1.5425669912382152,
+            "observation_count": 7,
+            "centroid_drift": 0.05246177883514924,
+            "detector_mean": 0.8523995535714286,
+            "detector_std": 0.028715295975840296,
+            "distinct_yaw_bins": 2,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.4205583916304279,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 135
+        },
+        {
+            "step": 69,
+            "event": "candidate_accepted",
+            "track_id": "track_00007",
+            "target_category": "chair",
+            "probability_true": 0.9264453125,
+            "reason_codes": [
+                "rule_accept"
+            ],
+            "observation_count": 7,
+            "schema_version": 1,
+            "event_id": 136
+        },
+        {
+            "step": 69,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00007",
+            "target_category": "chair",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 137
+        },
+        {
+            "step": 69,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.826171875,
+            "bbox_xyxy": [
+                171.0,
+                223.00001525878906,
+                244.0,
+                260.0
+            ],
+            "track_id": "track_00008",
+            "track_state": "provisional",
+            "verdict": "defer",
+            "probability_true": 0.81751953125,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "mask_area": 0.00548828125,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -6.053725225677174,
+                -7.302569315990857,
+                0.8989072286437862
+            ],
+            "extent_xyz": [
+                0.36810802959348976,
+                0.1222878838930539,
+                0.1655950196871251
+            ],
+            "point_count": 573,
+            "camera_distance": 2.5425956563528573,
+            "observation_count": 2,
+            "centroid_drift": 0.006927110212041935,
+            "detector_mean": 0.817626953125,
+            "detector_std": 0.008544921875,
+            "distinct_yaw_bins": 2,
+            "candidate_committed": false,
+            "candidate_revoked": false,
+            "gt_semantic_match": false,
+            "gt_semantic_overlap": 0.0,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 138
+        },
+        {
+            "step": 69,
+            "event": "candidate_deferred",
+            "track_id": "track_00008",
+            "target_category": "chair",
+            "probability_true": 0.81751953125,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "observation_count": 2,
+            "schema_version": 1,
+            "event_id": 139
+        },
+        {
+            "step": 69,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.810546875,
+            "bbox_xyxy": [
+                367.0,
+                219.0,
+                465.0,
+                396.0000305175781
+            ],
+            "track_id": "track_00006",
+            "track_state": "accepted",
+            "verdict": "defer",
+            "probability_true": 0.8669270833333333,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "mask_area": 0.032145182291666664,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -6.402903051803383,
+                -6.008051760545763,
+                0.5592861133091258
+            ],
+            "extent_xyz": [
+                1.1492208423677246,
+                0.3502077451447603,
+                0.9657105209452128
+            ],
+            "point_count": 4900,
+            "camera_distance": 2.009611419252192,
+            "observation_count": 8,
+            "centroid_drift": 0.12921694890630658,
+            "detector_mean": 0.8505859375,
+            "detector_std": 0.033289180759881465,
+            "distinct_yaw_bins": 2,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.47645569620253164,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 140
+        },
+        {
+            "step": 69,
+            "event": "candidate_deferred",
+            "track_id": "track_00006",
+            "target_category": "chair",
+            "probability_true": 0.8669270833333333,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "observation_count": 8,
+            "schema_version": 1,
+            "event_id": 141
+        },
+        {
+            "step": 70,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.9384765625,
+            "bbox_xyxy": [
+                0.0,
+                200.00001525878906,
+                201.0,
+                479.0
+            ],
+            "track_id": "track_00004",
+            "track_state": "accepted",
+            "verdict": "defer",
+            "probability_true": 0.7762337239583333,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "mask_area": 0.09580729166666667,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -5.2738669749763885,
+                -6.769970225972708,
+                0.36497150732408357
+            ],
+            "extent_xyz": [
+                0.9916069448412621,
+                0.8473255913334894,
+                0.9905328753919088
+            ],
+            "point_count": 4992,
+            "camera_distance": 1.364781770752356,
+            "observation_count": 24,
+            "centroid_drift": 0.703743579638819,
+            "detector_mean": 0.9093221028645834,
+            "detector_std": 0.017653961014512033,
+            "distinct_yaw_bins": 3,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.37374286490894265,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 142
+        },
+        {
+            "step": 70,
+            "event": "candidate_deferred",
+            "track_id": "track_00004",
+            "target_category": "chair",
+            "probability_true": 0.7762337239583333,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "observation_count": 24,
+            "schema_version": 1,
+            "event_id": 143
+        },
+        {
+            "step": 70,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.8876953125,
+            "bbox_xyxy": [
+                191.0,
+                208.00001525878906,
+                389.0,
+                470.0000305175781
+            ],
+            "track_id": "track_00007",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.9671321614583334,
+            "reason_codes": [
+                "rule_accept"
+            ],
+            "mask_area": 0.07260416666666666,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -5.719249875348849,
+                -6.231897803481766,
+                0.5940719159233765
+            ],
+            "extent_xyz": [
+                0.5167516181871319,
+                0.7523757252721337,
+                0.9721432198566612
+            ],
+            "point_count": 4979,
+            "camera_distance": 1.2929487536464987,
+            "observation_count": 8,
+            "centroid_drift": 0.05710801089963653,
+            "detector_mean": 0.8568115234375,
+            "detector_std": 0.029287463901837806,
+            "distinct_yaw_bins": 2,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.4482155667144907,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 144
+        },
+        {
+            "step": 70,
+            "event": "candidate_accepted",
+            "track_id": "track_00007",
+            "target_category": "chair",
+            "probability_true": 0.9671321614583334,
+            "reason_codes": [
+                "rule_accept"
+            ],
+            "observation_count": 8,
+            "schema_version": 1,
+            "event_id": 145
+        },
+        {
+            "step": 70,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00007",
+            "target_category": "chair",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 146
+        },
+        {
+            "step": 70,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.88330078125,
+            "bbox_xyxy": [
+                154.0,
+                221.00001525878906,
+                235.0,
+                264.0
+            ],
+            "track_id": "track_00008",
+            "track_state": "provisional",
+            "verdict": "defer",
+            "probability_true": 0.8343603515625,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "mask_area": 0.006767578125,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -6.053750458215347,
+                -7.301766581998746,
+                0.8919554088940594
+            ],
+            "extent_xyz": [
+                0.36899395667801294,
+                0.12639805923820369,
+                0.17093952333048823
+            ],
+            "point_count": 777,
+            "camera_distance": 2.3060950104993947,
+            "observation_count": 3,
+            "centroid_drift": 0.007036143720274874,
+            "detector_mean": 0.8395182291666666,
+            "detector_std": 0.03173535977472868,
+            "distinct_yaw_bins": 2,
+            "candidate_committed": false,
+            "candidate_revoked": false,
+            "gt_semantic_match": false,
+            "gt_semantic_overlap": 0.0,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 147
+        },
+        {
+            "step": 70,
+            "event": "candidate_deferred",
+            "track_id": "track_00008",
+            "target_category": "chair",
+            "probability_true": 0.8343603515625,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "observation_count": 3,
+            "schema_version": 1,
+            "event_id": 148
+        },
+        {
+            "step": 70,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.84619140625,
+            "bbox_xyxy": [
+                374.0,
+                217.0,
+                480.0,
+                413.0000305175781
+            ],
+            "track_id": "track_00006",
+            "track_state": "accepted",
+            "verdict": "defer",
+            "probability_true": 0.8987809244791667,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "mask_area": 0.043616536458333334,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -6.338076694955161,
+                -6.039923081371189,
+                0.5177017344611923
+            ],
+            "extent_xyz": [
+                0.9207288680712669,
+                0.5970364130526331,
+                0.9661165988584463
+            ],
+            "point_count": 4988,
+            "camera_distance": 1.7583608528017092,
+            "observation_count": 9,
+            "centroid_drift": 0.05904884424785783,
+            "detector_mean": 0.85009765625,
+            "detector_std": 0.0314157118917833,
+            "distinct_yaw_bins": 2,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.5669826106425853,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 149
+        },
+        {
+            "step": 70,
+            "event": "candidate_deferred",
+            "track_id": "track_00006",
+            "target_category": "chair",
+            "probability_true": 0.8987809244791667,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "observation_count": 9,
+            "schema_version": 1,
+            "event_id": 150
+        },
+        {
+            "step": 71,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.92138671875,
+            "bbox_xyxy": [
+                167.0,
+                201.00001525878906,
+                404.0,
+                479.0
+            ],
+            "track_id": "track_00007",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.9873388671875,
+            "reason_codes": [
+                "rule_accept"
+            ],
+            "mask_area": 0.07849609375,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -5.729105148501699,
+                -6.215720979755336,
+                0.6713188548064772
+            ],
+            "extent_xyz": [
+                0.4229599791334051,
+                0.25534609807711917,
+                0.7219580827175534
+            ],
+            "point_count": 4993,
+            "camera_distance": 1.0436730363933697,
+            "observation_count": 9,
+            "centroid_drift": 0.04222665706175308,
+            "detector_mean": 0.8639865451388888,
+            "detector_std": 0.03426801514259897,
+            "distinct_yaw_bins": 2,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.4712615078377706,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 151
+        },
+        {
+            "step": 71,
+            "event": "candidate_accepted",
+            "track_id": "track_00007",
+            "target_category": "chair",
+            "probability_true": 0.9873388671875,
+            "reason_codes": [
+                "rule_accept"
+            ],
+            "observation_count": 9,
+            "schema_version": 1,
+            "event_id": 152
+        },
+        {
+            "step": 71,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00007",
+            "target_category": "chair",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 153
+        },
+        {
+            "step": 71,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.91455078125,
+            "bbox_xyxy": [
+                132.0,
+                218.0,
+                223.00001525878906,
+                266.0
+            ],
+            "track_id": "track_00008",
+            "track_state": "provisional",
+            "verdict": "defer",
+            "probability_true": 0.8452197265625,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "mask_area": 0.008291015625,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -6.055839961104537,
+                -7.301314988101657,
+                0.8999828565920562
+            ],
+            "extent_xyz": [
+                0.3782260804198678,
+                0.1252149034121608,
+                0.17788538186400327
+            ],
+            "point_count": 1136,
+            "camera_distance": 2.0728104945395516,
+            "observation_count": 4,
+            "centroid_drift": 0.009171732971917543,
+            "detector_mean": 0.8582763671875,
+            "detector_std": 0.04255529369008631,
+            "distinct_yaw_bins": 2,
+            "candidate_committed": false,
+            "candidate_revoked": false,
+            "gt_semantic_match": false,
+            "gt_semantic_overlap": 0.0,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 154
+        },
+        {
+            "step": 71,
+            "event": "candidate_deferred",
+            "track_id": "track_00008",
+            "target_category": "chair",
+            "probability_true": 0.8452197265625,
+            "reason_codes": [
+                "rule_defer"
+            ],
+            "observation_count": 4,
+            "schema_version": 1,
+            "event_id": 155
+        },
+        {
+            "step": 71,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.87646484375,
+            "bbox_xyxy": [
+                383.0,
+                213.00001525878906,
+                502.0,
+                440.0
+            ],
+            "track_id": "track_00006",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.9249755859375,
+            "reason_codes": [
+                "rule_accept"
+            ],
+            "mask_area": 0.0529296875,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -6.34499879176727,
+                -6.0247647098950985,
+                0.5457716000900956
+            ],
+            "extent_xyz": [
+                0.8876631571481699,
+                0.5205253646444978,
+                0.9547165801908342
+            ],
+            "point_count": 4885,
+            "camera_distance": 1.5219507785983972,
+            "observation_count": 10,
+            "centroid_drift": 0.06896237561365934,
+            "detector_mean": 0.852734375,
+            "detector_std": 0.030835415194224242,
+            "distinct_yaw_bins": 2,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.5009225092250923,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 156
+        },
+        {
+            "step": 71,
+            "event": "candidate_accepted",
+            "track_id": "track_00006",
+            "target_category": "chair",
+            "probability_true": 0.9249755859375,
+            "reason_codes": [
+                "rule_accept"
+            ],
+            "observation_count": 10,
+            "schema_version": 1,
+            "event_id": 157
+        },
+        {
+            "step": 71,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00006",
+            "target_category": "chair",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 158
+        },
+        {
+            "step": 72,
+            "event": "target_candidate",
+            "target_category": "chair",
+            "detector_confidence": 0.89013671875,
+            "bbox_xyxy": [
+                398.0,
+                206.0,
+                531.0,
+                461.0000305175781
+            ],
+            "track_id": "track_00006",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 0.9781266276041666,
+            "reason_codes": [
+                "rule_accept"
+            ],
+            "mask_area": 0.07779622395833333,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                -6.323857268772558,
+                -6.036920967937262,
+                0.4875921947302178
+            ],
+            "extent_xyz": [
+                0.8223453867235797,
+                0.5000655549421955,
+                0.9757547111638151
+            ],
+            "point_count": 4927,
+            "camera_distance": 1.2793331923568674,
+            "observation_count": 11,
+            "centroid_drift": 0.045411886851326695,
+            "detector_mean": 0.8561345880681818,
+            "detector_std": 0.03130493379934592,
+            "distinct_yaw_bins": 2,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.5125319051006318,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 159
+        },
+        {
+            "step": 72,
+            "event": "candidate_accepted",
+            "track_id": "track_00006",
+            "target_category": "chair",
+            "probability_true": 0.9781266276041666,
+            "reason_codes": [
+                "rule_accept"
+            ],
+            "observation_count": 11,
+            "schema_version": 1,
+            "event_id": 160
+        },
+        {
+            "step": 72,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00006",
+            "target_category": "chair",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 161
+        },
+        {
+            "step": 72,
+            "event": "stop_attempt",
+            "action_source": "policy_or_pointnav",
+            "commit_state": "none",
+            "success_if_stop_now": null,
+            "distance_to_goal": null,
+            "geodesic_to_goal": null,
+            "target_visible": true,
+            "candidate_semantic_correct": null,
+            "candidate_location_correct": null,
+            "schema_version": 1,
+            "event_id": 162
+        }
+    ],
+    "candidate_admission": {
+        "enabled": true,
+        "mode": "rule",
+        "track_id": "track_00006",
+        "verdict": "accept",
+        "probability_true": 0.9781266276041666,
+        "reason_codes": [
+            "rule_accept"
+        ]
+    },
+    "active_candidate_track": "track_00006",
+    "candidate_admission_summary": {
+        "candidate_track_count": 8,
+        "accepted_track_count": 3,
+        "rejected_track_count": 0,
+        "revoked_track_count": 0,
+        "deferred_observation_count": 46,
+        "timeout_fallback_accept_count": 3,
+        "first_candidate_step": 7,
+        "first_accept_step": 51,
+        "first_revoke_step": null,
+        "candidate_navigation_hijack_count": 22
+    },
+    "nav_mode": "navigate",
+    "step_id": 72
+}

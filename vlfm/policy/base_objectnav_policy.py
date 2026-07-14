@@ -13,6 +13,7 @@ from hydra.core.config_store import ConfigStore
 from torch import Tensor
 
 from vlfm.mapping.object_point_cloud_map import ObjectPointCloudMap
+from vlfm.candidate_admission.types import AdmissionVerdict
 from vlfm.mapping.obstacle_map import ObstacleMap
 from vlfm.obs_transformers.utils import image_resize
 from vlfm.oracle.oracle_config import OracleConfig
@@ -49,6 +50,7 @@ class BaseObjectNavPolicy(BasePolicy):
         depth_image_shape: Tuple[int, int],
         pointnav_stop_radius: float,
         object_map_erosion_size: float,
+        detector_backend: str = "auto",
         visualize: bool = True,
         compute_frontiers: bool = True,
         min_obstacle_height: float = 0.15,
@@ -83,6 +85,7 @@ class BaseObjectNavPolicy(BasePolicy):
         self._object_map: ObjectPointCloudMap = ObjectPointCloudMap(erosion_size=object_map_erosion_size)
         self._depth_image_shape = tuple(depth_image_shape)
         self._pointnav_stop_radius = pointnav_stop_radius
+        self._detector_backend = detector_backend
         self._visualize = visualize
         self._vqa_prompt = vqa_prompt
         self._coco_threshold = coco_threshold
@@ -309,20 +312,34 @@ class BaseObjectNavPolicy(BasePolicy):
 
     def _get_object_detections(self, img: np.ndarray) -> ObjectDetections:
         target_classes = self._target_object.split("|")
+        backend = self._detector_backend.strip().lower()
         has_coco = any(c in COCO_CLASSES for c in target_classes) and self._load_yolo
         has_non_coco = any(c not in COCO_CLASSES for c in target_classes)
 
-        detections = (
-            self._coco_object_detector.predict(img)
-            if has_coco
-            else self._object_detector.predict(img, caption=self._non_coco_caption)
+        if backend == "yolov7":
+            detections = self._coco_object_detector.predict(img)
+            detections.filter_by_class(target_classes)
+            detections.filter_by_conf(self._coco_threshold)
+            return detections
+
+        if backend == "grounding_dino":
+            caption = self._non_coco_caption or " . ".join(target_classes).replace("|", " . ") + " ."
+            detections = self._object_detector.predict(img, caption=caption)
+            detections.filter_by_class(target_classes)
+            detections.filter_by_conf(self._non_coco_threshold)
+            return detections
+
+        if backend != "auto":
+            raise ValueError(f"Unsupported detector_backend={backend!r}")
+
+        detections = self._coco_object_detector.predict(img) if has_coco else self._object_detector.predict(
+            img, caption=self._non_coco_caption
         )
         detections.filter_by_class(target_classes)
         det_conf_threshold = self._coco_threshold if has_coco else self._non_coco_threshold
         detections.filter_by_conf(det_conf_threshold)
 
         if has_coco and has_non_coco and detections.num_detections == 0:
-            # Retry with non-coco object detector
             detections = self._object_detector.predict(img, caption=self._non_coco_caption)
             detections.filter_by_class(target_classes)
             detections.filter_by_conf(self._non_coco_threshold)
@@ -647,6 +664,35 @@ class BaseObjectNavPolicy(BasePolicy):
                 if not answer.lower().startswith("yes"):
                     continue
 
+            self._object_masks[object_mask > 0] = 1
+            target_class = self._target_object
+            if self._candidate_admission_is_enabled():
+                prepared = self._object_map.prepare_observation(
+                    depth,
+                    object_mask,
+                    tf_camera_to_episodic,
+                    min_depth,
+                    max_depth,
+                    fx,
+                    fy,
+                )
+                if prepared is None:
+                    continue
+                observation = self._candidate_build_observation(
+                    bbox_xyxy=np.asarray(bbox_denorm, dtype=np.float64),
+                    detector_confidence=detector_confidence or 0.0,
+                    detector_phrase=detector_phrase or "",
+                    object_mask=object_mask,
+                    prepared=prepared,
+                    rgb=rgb,
+                )
+                decision = self._candidate_process_observation(observation)
+                if decision.verdict == AdmissionVerdict.ACCEPT:
+                    self._candidate_commit(target_class, decision)
+                elif decision.verdict == AdmissionVerdict.REVOKE:
+                    self._candidate_revoke(target_class, decision)
+                continue
+
             if not self._maybe_apply_oracle_candidate_validation(
                 step_id=max(self._num_steps, 0),
                 object_mask=object_mask,
@@ -655,9 +701,8 @@ class BaseObjectNavPolicy(BasePolicy):
             ):
                 continue
 
-            self._object_masks[object_mask > 0] = 1
             self._object_map.update_map(
-                self._target_object,
+                target_class,
                 depth,
                 object_mask,
                 tf_camera_to_episodic,
@@ -678,6 +723,21 @@ class BaseObjectNavPolicy(BasePolicy):
         Args:
             observations ("TensorDict"): The observations from the current timestep.
         """
+        raise NotImplementedError
+
+    def _candidate_admission_is_enabled(self) -> bool:
+        return False
+
+    def _candidate_build_observation(self, **kwargs: Any) -> Any:
+        raise NotImplementedError
+
+    def _candidate_process_observation(self, observation: Any) -> Any:
+        raise NotImplementedError
+
+    def _candidate_commit(self, target_class: str, decision: Any) -> None:
+        raise NotImplementedError
+
+    def _candidate_revoke(self, target_class: str, decision: Any) -> None:
         raise NotImplementedError
 
     def _infer_depth(self, rgb: np.ndarray, min_depth: float, max_depth: float) -> np.ndarray:
@@ -701,6 +761,7 @@ class VLFMConfig:
     pointnav_stop_radius: float = 0.9
     use_max_confidence: bool = False
     object_map_erosion_size: int = 5
+    detector_backend: str = "auto"
     exploration_thresh: float = 0.0
     obstacle_map_area_threshold: float = 1.5  # in square meters
     min_obstacle_height: float = 0.61

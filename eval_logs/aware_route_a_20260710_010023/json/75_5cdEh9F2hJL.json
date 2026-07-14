@@ -1,0 +1,3099 @@
+{
+    "episode_id": "75",
+    "scene_id": "5cdEh9F2hJL",
+    "failure_cause": "false_positive",
+    "aware_suggested_route": "route_a_target_commitment",
+    "distance_to_goal": 12.874188423156738,
+    "success": 0.0,
+    "spl": 0.0,
+    "soft_spl": 0.006718714685616301,
+    "distance_to_goal_reward": -0.0,
+    "traveled_stairs": 0,
+    "target_object": "tv",
+    "gps": "[    -8.1025      -3.366]",
+    "yaw": 120.00007164119592,
+    "target_detected": true,
+    "stop_called": true,
+    "phase0_diagnosis": {
+        "step_count": 434,
+        "mode_counts": {
+            "initialize": 12,
+            "explore": 334,
+            "navigate": 88
+        },
+        "frontier_switch_count": 31,
+        "sticking_to_last_count": 0,
+        "cyclic_suppressed_count": 0,
+        "slow_think_rerank_count": 0,
+        "navigate_enter_step": 169,
+        "stop_called_step": 433,
+        "mean_top_margin": 0.01686271165617754,
+        "min_top_margin": 0.0,
+        "mean_top_value": 0.13890217263280216,
+        "low_margin_step_ratio": 0.8922155688622755
+    },
+    "route_a_enabled": 1.0,
+    "route_a_navigate_allowed": 1.0,
+    "route_a_blocked_fp_candidate": 0.0,
+    "route_a_hypothesis_count": 93.0,
+    "route_a_impact_change_rate": 0.41705069124423966,
+    "route_a_blocked_legacy_navigate": 181.0,
+    "route_a_queue_pending": 3.0,
+    "route_a_queue_delivered": 266.0,
+    "route_a_tcp_delay_steps": 3.0,
+    "route_a_semantic_score": 0.29200080112072835,
+    "route_a_semantic_consistency": 0.8335116543510065,
+    "route_a_hypothesis_confidence": 0.9327667455172639,
+    "route_a_hypothesis_state": "verified",
+    "route_a_detection_count": 70.0,
+    "route_a_last_tcp_conf": 0.6056445496790988,
+    "route_a_last_tcp_transition": "pending_to_soft_commit",
+    "route_a_last_tcp_arb": "accept",
+    "route_a_last_tcp_delay_age": 3.0,
+    "target_hypothesis_summary": {
+        "active_id": "hyp_4749c01e",
+        "count": 93,
+        "hypotheses": [
+            {
+                "hypothesis_id": "hyp_81be4e36",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 165,
+                "state": "rejected",
+                "confidence": 0.42969665607538804,
+                "detector_confidence": 0.91357421875,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 1.0,
+                "verification_score": 0.7045702523346911,
+                "negative_score": 0.892803649262964,
+                "detection_count": 11,
+                "last_seen_step": 175,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.18181050295795742,
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "multi_frame_ok",
+                        "stable_track",
+                        "semantic_uncertain",
+                        "multi_frame_semantic_consistent",
+                        "soft_commit_by_evidence"
+                    ],
+                    "reject_reason": "geometry_ok,multi_frame_ok,stable_track,semantic_uncertain,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp"
+                }
+            },
+            {
+                "hypothesis_id": "hyp_85e33103",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 176,
+                "state": "rejected",
+                "confidence": 0.4253086814045227,
+                "detector_confidence": 0.9033203125,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 1.0,
+                "verification_score": 0.6781508822928889,
+                "negative_score": 0.8944043442606926,
+                "detection_count": 20,
+                "last_seen_step": 195,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.1092868654606241,
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "multi_frame_ok",
+                        "stable_track",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ],
+                    "last_negative_reason": "semantic_reject|damped_by_strong_positive",
+                    "reject_reason": "geometry_ok,multi_frame_ok,stable_track,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp"
+                }
+            },
+            {
+                "hypothesis_id": "hyp_7f132f97",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 196,
+                "state": "rejected",
+                "confidence": 0.34420593473325684,
+                "detector_confidence": 0.861328125,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.76595,
+                "verification_score": 0.0,
+                "negative_score": 0.8945087177554767,
+                "detection_count": 4,
+                "last_seen_step": 199,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.12543864093661553,
+                    "reject_reason": "geometry_ok,multi_frame_ok,stable_track,semantic_support,multi_frame_semantic_unstable,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "multi_frame_ok",
+                        "stable_track",
+                        "semantic_uncertain",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "evidence_weak_downgrade",
+                        "weak_merge"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_5a63bc31",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 200,
+                "state": "rejected",
+                "confidence": 0.2531610060967802,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.607,
+                "verification_score": 0.0,
+                "negative_score": 0.8878295459259185,
+                "detection_count": 3,
+                "last_seen_step": 202,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11217045407408158,
+                    "last_negative_reason": "semantic_reject",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "multi_frame_ok",
+                        "stable_track",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ],
+                    "reject_reason": "geometry_ok,multi_frame_ok,stable_track,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp"
+                }
+            },
+            {
+                "hypothesis_id": "hyp_5710af54",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 203,
+                "state": "rejected",
+                "confidence": 0.2049017258405234,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8905237657555931,
+                "detection_count": 1,
+                "last_seen_step": 203,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10947623424440689,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_3628cfd7",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 204,
+                "state": "rejected",
+                "confidence": 0.20476484214029658,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8910422646200886,
+                "detection_count": 1,
+                "last_seen_step": 204,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.1089577353799114,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_011325b4",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 205,
+                "state": "rejected",
+                "confidence": 0.20424401277454135,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8930151031267374,
+                "detection_count": 1,
+                "last_seen_step": 205,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.1069848968732626,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_ddbfae71",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 206,
+                "state": "rejected",
+                "confidence": 0.20419373767749702,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8932055391003902,
+                "detection_count": 1,
+                "last_seen_step": 206,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10679446089960978,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_c32e85f6",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 207,
+                "state": "rejected",
+                "confidence": 0.20399447827095282,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8939603095797242,
+                "detection_count": 1,
+                "last_seen_step": 207,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10603969042027578,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_2259cb67",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 208,
+                "state": "rejected",
+                "confidence": 0.20429559426269905,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8928197187018976,
+                "detection_count": 1,
+                "last_seen_step": 208,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10718028129810248,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_955494e9",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 209,
+                "state": "rejected",
+                "confidence": 0.2051412557388249,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8896164555347541,
+                "detection_count": 1,
+                "last_seen_step": 209,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11038354446524595,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_36387691",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 210,
+                "state": "rejected",
+                "confidence": 0.20597799728345656,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.886446979986907,
+                "detection_count": 1,
+                "last_seen_step": 210,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11355302001309292,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_4b1e813c",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 211,
+                "state": "rejected",
+                "confidence": 0.2064672098065704,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8845939022478395,
+                "detection_count": 1,
+                "last_seen_step": 211,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11540609775216049,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_1aa09b22",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 212,
+                "state": "rejected",
+                "confidence": 0.20689828773360056,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8829610313121191,
+                "detection_count": 1,
+                "last_seen_step": 212,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11703896868788093,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_56e102e0",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 213,
+                "state": "rejected",
+                "confidence": 0.2066238404992624,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8840006041694606,
+                "detection_count": 1,
+                "last_seen_step": 213,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11599939583053945,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_b73c390c",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 214,
+                "state": "rejected",
+                "confidence": 0.20548071494041137,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8883306252257146,
+                "detection_count": 1,
+                "last_seen_step": 214,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11166937477428535,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_5d612564",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 215,
+                "state": "rejected",
+                "confidence": 0.20564319783397544,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8877151597197901,
+                "detection_count": 1,
+                "last_seen_step": 215,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11228484028020995,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_7fdede9e",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 216,
+                "state": "rejected",
+                "confidence": 0.2070387022869648,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8824291580039212,
+                "detection_count": 1,
+                "last_seen_step": 216,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11757084199607878,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_edf9712a",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 217,
+                "state": "rejected",
+                "confidence": 0.2521365363311246,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.607,
+                "verification_score": 0.0,
+                "negative_score": 0.8909812757079691,
+                "detection_count": 3,
+                "last_seen_step": 219,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10901872429203086,
+                    "last_negative_reason": "semantic_reject",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "multi_frame_ok",
+                        "stable_track",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ],
+                    "reject_reason": "geometry_ok,multi_frame_ok,stable_track,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp"
+                }
+            },
+            {
+                "hypothesis_id": "hyp_feaaf63b",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 220,
+                "state": "rejected",
+                "confidence": 0.20252536934054519,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8995251161342986,
+                "detection_count": 1,
+                "last_seen_step": 220,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10047488386570136,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_c5aee3cc",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 221,
+                "state": "rejected",
+                "confidence": 0.20244349527289374,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8998352451784329,
+                "detection_count": 1,
+                "last_seen_step": 221,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.1001647548215671,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_ef346145",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 222,
+                "state": "rejected",
+                "confidence": 0.20319998814227852,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8969697418853086,
+                "detection_count": 1,
+                "last_seen_step": 222,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10303025811469141,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_3a39f51c",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 223,
+                "state": "rejected",
+                "confidence": 0.2030557623785001,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8975160515965906,
+                "detection_count": 1,
+                "last_seen_step": 223,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10248394840340938,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_929ade4a",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 224,
+                "state": "rejected",
+                "confidence": 0.20291577497606478,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8980463069088455,
+                "detection_count": 1,
+                "last_seen_step": 224,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10195369309115455,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_5db9ca44",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 225,
+                "state": "rejected",
+                "confidence": 0.20235423526219237,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.9001733512795744,
+                "detection_count": 1,
+                "last_seen_step": 225,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.09982664872042553,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_111a2f78",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 226,
+                "state": "rejected",
+                "confidence": 0.20278141639968858,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8985552409102706,
+                "detection_count": 1,
+                "last_seen_step": 226,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10144475908972939,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_28d975b7",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 227,
+                "state": "rejected",
+                "confidence": 0.20327403537403185,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.896689259946849,
+                "detection_count": 1,
+                "last_seen_step": 227,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10331074005315102,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_99b49500",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 228,
+                "state": "rejected",
+                "confidence": 0.20463609865447055,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8915299293391268,
+                "detection_count": 1,
+                "last_seen_step": 228,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10847007066087322,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_aa258ebd",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 229,
+                "state": "rejected",
+                "confidence": 0.20558780220128156,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8879249916618123,
+                "detection_count": 1,
+                "last_seen_step": 229,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11207500833818776,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_2e911a74",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 230,
+                "state": "rejected",
+                "confidence": 0.2065956440017547,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8841074090842624,
+                "detection_count": 1,
+                "last_seen_step": 230,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11589259091573756,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_bbe4239a",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 231,
+                "state": "rejected",
+                "confidence": 0.20719747253405738,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8818277555528129,
+                "detection_count": 1,
+                "last_seen_step": 231,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.1181722444471871,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_b1132e64",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 232,
+                "state": "rejected",
+                "confidence": 0.2066464396711651,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8839150012455868,
+                "detection_count": 1,
+                "last_seen_step": 232,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11608499875441328,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_539c2740",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 233,
+                "state": "rejected",
+                "confidence": 0.2060800990496704,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8860602308724607,
+                "detection_count": 1,
+                "last_seen_step": 233,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11393976912753935,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_f8736c92",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 234,
+                "state": "rejected",
+                "confidence": 0.2048791032082656,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8906094575444485,
+                "detection_count": 1,
+                "last_seen_step": 234,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10939054245555152,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_548e9f5f",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 235,
+                "state": "rejected",
+                "confidence": 0.20370314670841028,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8950638382257187,
+                "detection_count": 1,
+                "last_seen_step": 235,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10493616177428136,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_cad66c18",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 236,
+                "state": "rejected",
+                "confidence": 0.20285803567167532,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8982650163951693,
+                "detection_count": 1,
+                "last_seen_step": 236,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10173498360483067,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_a37fdf4a",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 237,
+                "state": "rejected",
+                "confidence": 0.20289178928040214,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8981371618166586,
+                "detection_count": 1,
+                "last_seen_step": 237,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10186283818334144,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_08704164",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 238,
+                "state": "rejected",
+                "confidence": 0.20452461092453558,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8919522313464563,
+                "detection_count": 1,
+                "last_seen_step": 238,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10804776865354374,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_966a7286",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 239,
+                "state": "rejected",
+                "confidence": 0.300852194887641,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 1.0,
+                "verification_score": 0.0,
+                "negative_score": 0.8831974091467684,
+                "detection_count": 8,
+                "last_seen_step": 246,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11680259085323161,
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "multi_frame_ok",
+                        "stable_track",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ],
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,multi_frame_ok,stable_track,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp"
+                }
+            },
+            {
+                "hypothesis_id": "hyp_f134b62a",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 247,
+                "state": "rejected",
+                "confidence": 0.20540298138586824,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8886250705080749,
+                "detection_count": 1,
+                "last_seen_step": 247,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.1113749294919251,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_dc19b34b",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 248,
+                "state": "rejected",
+                "confidence": 0.274425155307798,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.76595,
+                "verification_score": 0.0,
+                "negative_score": 0.8801058913338694,
+                "detection_count": 4,
+                "last_seen_step": 251,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.16406828223297448,
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_uncertain,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "multi_frame_ok",
+                        "stable_track",
+                        "semantic_uncertain",
+                        "multi_frame_semantic_consistent",
+                        "keep_pending"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_159cacbc",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 252,
+                "state": "rejected",
+                "confidence": 0.2884241901122931,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.9010575,
+                "verification_score": 0.0,
+                "negative_score": 0.8853651594560656,
+                "detection_count": 5,
+                "last_seen_step": 256,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11463484054393441,
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "multi_frame_ok",
+                        "stable_track",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ],
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,multi_frame_ok,stable_track,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp"
+                }
+            },
+            {
+                "hypothesis_id": "hyp_483854e7",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 257,
+                "state": "rejected",
+                "confidence": 0.20380209284165976,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8946890422664404,
+                "detection_count": 1,
+                "last_seen_step": 257,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10531095773355961,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_5754e61c",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 258,
+                "state": "rejected",
+                "confidence": 0.20290758109892842,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8980773443222408,
+                "detection_count": 1,
+                "last_seen_step": 258,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10192265567775916,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_65607992",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 259,
+                "state": "rejected",
+                "confidence": 0.20272359095224649,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.898774276696036,
+                "detection_count": 1,
+                "last_seen_step": 259,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10122572330396398,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_6932e446",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 260,
+                "state": "rejected",
+                "confidence": 0.20169269697357559,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.9026791781303957,
+                "detection_count": 1,
+                "last_seen_step": 260,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.09732082186960431,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_ac6d702c",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 261,
+                "state": "rejected",
+                "confidence": 0.2026454218413658,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8990703718130084,
+                "detection_count": 1,
+                "last_seen_step": 261,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10092962818699162,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_537adfb1",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 262,
+                "state": "rejected",
+                "confidence": 0.20239862983069876,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.900005190035232,
+                "detection_count": 1,
+                "last_seen_step": 262,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.09999480996476794,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_2fe5d79a",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 263,
+                "state": "rejected",
+                "confidence": 0.2040894718219739,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8936004855228261,
+                "detection_count": 1,
+                "last_seen_step": 263,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10639951447717394,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_8b78b07d",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 264,
+                "state": "rejected",
+                "confidence": 0.20490447436813441,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8905133546661576,
+                "detection_count": 1,
+                "last_seen_step": 264,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10948664533384249,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_36cd0440",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 265,
+                "state": "rejected",
+                "confidence": 0.20508222352493133,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8898400624055632,
+                "detection_count": 1,
+                "last_seen_step": 265,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11015993759443672,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_ce932f59",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 266,
+                "state": "rejected",
+                "confidence": 0.2048270864091342,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8908064908744918,
+                "detection_count": 1,
+                "last_seen_step": 266,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10919350912550818,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_26b99554",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 267,
+                "state": "rejected",
+                "confidence": 0.2050500239129839,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8899620306326368,
+                "detection_count": 1,
+                "last_seen_step": 267,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11003796936736315,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_54d340be",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 268,
+                "state": "rejected",
+                "confidence": 0.3010657186640083,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 1.0,
+                "verification_score": 0.0,
+                "negative_score": 0.8826413576458118,
+                "detection_count": 8,
+                "last_seen_step": 275,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.13100856087206297,
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "multi_frame_ok",
+                        "stable_track",
+                        "semantic_uncertain",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "evidence_weak_downgrade",
+                        "weak_merge"
+                    ],
+                    "reject_reason": "geometry_ok,multi_frame_ok,stable_track,semantic_uncertain,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp"
+                }
+            },
+            {
+                "hypothesis_id": "hyp_57d59a6e",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 276,
+                "state": "rejected",
+                "confidence": 0.2547969400395502,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.607,
+                "verification_score": 0.0,
+                "negative_score": 0.8827966773125666,
+                "detection_count": 3,
+                "last_seen_step": 278,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.1172033226874334,
+                    "last_negative_reason": "semantic_reject",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "multi_frame_ok",
+                        "stable_track",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ],
+                    "reject_reason": "geometry_ok,multi_frame_ok,stable_track,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp"
+                }
+            },
+            {
+                "hypothesis_id": "hyp_2ed4c8cc",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 279,
+                "state": "rejected",
+                "confidence": 0.2067261650245545,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.883613011270627,
+                "detection_count": 1,
+                "last_seen_step": 279,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11638698872937303,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_2891254d",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 280,
+                "state": "rejected",
+                "confidence": 0.20618290219421084,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8856708250219286,
+                "detection_count": 1,
+                "last_seen_step": 280,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11432917497807138,
+                    "last_negative_reason": "semantic_reject"
+                }
+            },
+            {
+                "hypothesis_id": "hyp_9ff8c059",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 281,
+                "state": "rejected",
+                "confidence": 0.20526733457208507,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8891388841966475,
+                "detection_count": 1,
+                "last_seen_step": 281,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11086111580335245,
+                    "last_negative_reason": "semantic_reject"
+                }
+            },
+            {
+                "hypothesis_id": "hyp_f9c3fbba",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 282,
+                "state": "rejected",
+                "confidence": 0.20539637769742178,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.888650084479463,
+                "detection_count": 1,
+                "last_seen_step": 282,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11134991552053693,
+                    "last_negative_reason": "semantic_reject"
+                }
+            },
+            {
+                "hypothesis_id": "hyp_1758798f",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 283,
+                "state": "rejected",
+                "confidence": 0.4371840893364082,
+                "detector_confidence": 0.94140625,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 1.0,
+                "verification_score": 0.7194634069575597,
+                "negative_score": 0.8893772963440737,
+                "detection_count": 32,
+                "last_seen_step": 314,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.1785506749239441,
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "multi_frame_ok",
+                        "stable_track",
+                        "semantic_support",
+                        "multi_frame_semantic_unstable",
+                        "keep_pending"
+                    ],
+                    "last_negative_reason": "semantic_reject|damped_by_strong_positive",
+                    "reject_reason": "geometry_ok,multi_frame_ok,stable_track,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp"
+                }
+            },
+            {
+                "hypothesis_id": "hyp_6521b58f",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 315,
+                "state": "rejected",
+                "confidence": 0.3863389115030815,
+                "detector_confidence": 0.94091796875,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 1.0,
+                "verification_score": 0.0,
+                "negative_score": 0.8902508259900586,
+                "detection_count": 7,
+                "last_seen_step": 321,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.13902088757777079,
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "multi_frame_ok",
+                        "stable_track",
+                        "semantic_uncertain",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "evidence_weak_downgrade",
+                        "weak_merge"
+                    ],
+                    "reject_reason": "geometry_ok,multi_frame_ok,stable_track,semantic_uncertain,multi_frame_semantic_unstable,semantic_geometry_conflict,semantic_reject_tcp"
+                }
+            },
+            {
+                "hypothesis_id": "hyp_e8bdc231",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 322,
+                "state": "rejected",
+                "confidence": 0.2867462568057806,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.9010575,
+                "verification_score": 0.0,
+                "negative_score": 0.8899104502684162,
+                "detection_count": 5,
+                "last_seen_step": 326,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11008954973158377,
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "multi_frame_ok",
+                        "stable_track",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ],
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,multi_frame_ok,stable_track,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp"
+                }
+            },
+            {
+                "hypothesis_id": "hyp_d9fb00ee",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 327,
+                "state": "rejected",
+                "confidence": 0.20500097970460537,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8901478041492221,
+                "detection_count": 1,
+                "last_seen_step": 327,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10985219585077793,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_9f59e6a6",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 328,
+                "state": "rejected",
+                "confidence": 0.20626279856021404,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8853681872719167,
+                "detection_count": 1,
+                "last_seen_step": 328,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.1146318127280833,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_a07af7a9",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 329,
+                "state": "rejected",
+                "confidence": 0.28870793604822087,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.9010575,
+                "verification_score": 0.0,
+                "negative_score": 0.8845965306967407,
+                "detection_count": 5,
+                "last_seen_step": 333,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11540346930325932,
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "multi_frame_ok",
+                        "stable_track",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ],
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,multi_frame_ok,stable_track,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp"
+                }
+            },
+            {
+                "hypothesis_id": "hyp_c3628c6a",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 334,
+                "state": "rejected",
+                "confidence": 0.20580090989987312,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8871177655307837,
+                "detection_count": 1,
+                "last_seen_step": 334,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11288223446921632,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_b3fd8041",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 335,
+                "state": "rejected",
+                "confidence": 0.20488659397342074,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8905810834340124,
+                "detection_count": 1,
+                "last_seen_step": 335,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10941891656598762,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_fa1d8350",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 336,
+                "state": "rejected",
+                "confidence": 0.2057542148781695,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8872946406129942,
+                "detection_count": 1,
+                "last_seen_step": 336,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11270535938700577,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_3f11da6f",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 337,
+                "state": "rejected",
+                "confidence": 0.20523340121190617,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8892674196518705,
+                "detection_count": 1,
+                "last_seen_step": 337,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11073258034812947,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_3e4834f6",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 338,
+                "state": "rejected",
+                "confidence": 0.20495120610370987,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8903363405162505,
+                "detection_count": 1,
+                "last_seen_step": 338,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10966365948374945,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_ea744126",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 339,
+                "state": "rejected",
+                "confidence": 0.2035304196712177,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8957181073059935,
+                "detection_count": 1,
+                "last_seen_step": 339,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10428189269400641,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_98900056",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 340,
+                "state": "rejected",
+                "confidence": 0.20380479765185447,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8946787967732786,
+                "detection_count": 1,
+                "last_seen_step": 340,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10532120322672142,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_1ecba06b",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 341,
+                "state": "rejected",
+                "confidence": 0.20351834290209034,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8957638526435971,
+                "detection_count": 1,
+                "last_seen_step": 341,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.1042361473564028,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_05330693",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 342,
+                "state": "rejected",
+                "confidence": 0.20448317617086756,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8921091811709563,
+                "detection_count": 1,
+                "last_seen_step": 342,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10789081882904378,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_3fba3328",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 343,
+                "state": "rejected",
+                "confidence": 0.20375983057158994,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8948491266227655,
+                "detection_count": 1,
+                "last_seen_step": 343,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10515087337723449,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_d6b1ab45",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 344,
+                "state": "rejected",
+                "confidence": 0.20412289150203744,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8934738958256158,
+                "detection_count": 1,
+                "last_seen_step": 344,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10652610417438427,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_4131a201",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 345,
+                "state": "rejected",
+                "confidence": 0.20442616543237813,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8923251309379617,
+                "detection_count": 1,
+                "last_seen_step": 345,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10767486906203826,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_f9f810b8",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 346,
+                "state": "rejected",
+                "confidence": 0.2049091126192845,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8904957855330133,
+                "detection_count": 1,
+                "last_seen_step": 346,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10950421446698663,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_99124248",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 347,
+                "state": "rejected",
+                "confidence": 0.20527582877976427,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8891067091675595,
+                "detection_count": 1,
+                "last_seen_step": 347,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11089329083244043,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_2f0b1395",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 348,
+                "state": "rejected",
+                "confidence": 0.20525832940709332,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8891729946701011,
+                "detection_count": 1,
+                "last_seen_step": 348,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11082700532989884,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_a364568e",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 349,
+                "state": "rejected",
+                "confidence": 0.206100781555925,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8859818880457386,
+                "detection_count": 1,
+                "last_seen_step": 349,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.1140181119542614,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_ae4dd9af",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 350,
+                "state": "rejected",
+                "confidence": 0.2055455000096658,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8880852272361145,
+                "detection_count": 1,
+                "last_seen_step": 350,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11191477276388553,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_e93559ee",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 351,
+                "state": "rejected",
+                "confidence": 0.27361988660321995,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.76595,
+                "verification_score": 0.0,
+                "negative_score": 0.8824139624577201,
+                "detection_count": 4,
+                "last_seen_step": 354,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11956027899775193,
+                    "reject_reason": "geometry_ok,multi_frame_ok,stable_track,semantic_uncertain,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "multi_frame_ok",
+                        "stable_track",
+                        "semantic_uncertain",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_608a489c",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 355,
+                "state": "rejected",
+                "confidence": 0.20519872947551537,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8893987519866842,
+                "detection_count": 1,
+                "last_seen_step": 355,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11060124801331583,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_8436ecd2",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 356,
+                "state": "rejected",
+                "confidence": 0.20333490840862217,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8964586802703707,
+                "detection_count": 1,
+                "last_seen_step": 356,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10354131972962931,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_73e3c0b7",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 357,
+                "state": "rejected",
+                "confidence": 0.202543915737019,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8994548646325038,
+                "detection_count": 1,
+                "last_seen_step": 357,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10054513536749626,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_49b0194b",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 358,
+                "state": "rejected",
+                "confidence": 0.2025524966315308,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8994223612442016,
+                "detection_count": 1,
+                "last_seen_step": 358,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10057763875579834,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_4979187c",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 359,
+                "state": "rejected",
+                "confidence": 0.20423950237123248,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8930321879877559,
+                "detection_count": 1,
+                "last_seen_step": 359,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10696781201224415,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_5df17895",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 360,
+                "state": "rejected",
+                "confidence": 0.20462379776786352,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8915765236065776,
+                "detection_count": 1,
+                "last_seen_step": 360,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10842347639342237,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_027e62a7",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 361,
+                "state": "rejected",
+                "confidence": 0.20390947909986218,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8942822761368858,
+                "detection_count": 1,
+                "last_seen_step": 361,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10571772386311415,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_f28969da",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 362,
+                "state": "rejected",
+                "confidence": 0.20369601646486155,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8950908467240093,
+                "detection_count": 1,
+                "last_seen_step": 362,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.10490915327599068,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_1fa2eae8",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 363,
+                "state": "rejected",
+                "confidence": 0.2058470148025005,
+                "detector_confidence": 0.4,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 0.2,
+                "verification_score": 0.0,
+                "negative_score": 0.8869431257481043,
+                "detection_count": 1,
+                "last_seen_step": 363,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.11305687425189567,
+                    "last_negative_reason": "semantic_reject",
+                    "reject_reason": "geometry_ok,insufficient_frames,semantic_reject,multi_frame_semantic_consistent,semantic_geometry_conflict,semantic_reject_tcp",
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "insufficient_frames",
+                        "semantic_reject",
+                        "multi_frame_semantic_consistent",
+                        "semantic_geometry_conflict",
+                        "semantic_reject_tcp"
+                    ]
+                }
+            },
+            {
+                "hypothesis_id": "hyp_4749c01e",
+                "target_class": "tv",
+                "centroid_xy": [
+                    -7.7389946932521765,
+                    4.133543695191583
+                ],
+                "created_step": 364,
+                "state": "verified",
+                "confidence": 0.9327667455172639,
+                "detector_confidence": 0.9287109375,
+                "geometry_confidence": 1.0,
+                "temporal_consistency": 1.0,
+                "verification_score": 0.7181194492817596,
+                "negative_score": 0.0,
+                "detection_count": 70,
+                "last_seen_step": 433,
+                "pending_steps": 0,
+                "metadata": {
+                    "semantic_score": 0.29200080112072835,
+                    "last_tcp_reasons": [
+                        "geometry_ok",
+                        "multi_frame_ok",
+                        "stable_track",
+                        "semantic_uncertain",
+                        "soft_commit_by_evidence"
+                    ]
+                }
+            }
+        ],
+        "recent_events": [
+            {
+                "event": "tcp:verified->verified",
+                "hypothesis_id": "hyp_4749c01e",
+                "state": "verified",
+                "confidence": 0.9327667455172639,
+                "step": 424
+            },
+            {
+                "event": "tcp:verified->verified",
+                "hypothesis_id": "hyp_4749c01e",
+                "state": "verified",
+                "confidence": 0.9327667455172639,
+                "step": 425
+            },
+            {
+                "event": "tcp:verified->verified",
+                "hypothesis_id": "hyp_4749c01e",
+                "state": "verified",
+                "confidence": 0.9327667455172639,
+                "step": 426
+            },
+            {
+                "event": "tcp:verified->verified",
+                "hypothesis_id": "hyp_4749c01e",
+                "state": "verified",
+                "confidence": 0.9327667455172639,
+                "step": 427
+            },
+            {
+                "event": "tcp:verified->verified",
+                "hypothesis_id": "hyp_4749c01e",
+                "state": "verified",
+                "confidence": 0.9327667455172639,
+                "step": 428
+            },
+            {
+                "event": "tcp:verified->verified",
+                "hypothesis_id": "hyp_4749c01e",
+                "state": "verified",
+                "confidence": 0.9327667455172639,
+                "step": 429
+            },
+            {
+                "event": "tcp:verified->verified",
+                "hypothesis_id": "hyp_4749c01e",
+                "state": "verified",
+                "confidence": 0.9327667455172639,
+                "step": 430
+            },
+            {
+                "event": "tcp:verified->verified",
+                "hypothesis_id": "hyp_4749c01e",
+                "state": "verified",
+                "confidence": 0.9327667455172639,
+                "step": 431
+            },
+            {
+                "event": "tcp:verified->verified",
+                "hypothesis_id": "hyp_4749c01e",
+                "state": "verified",
+                "confidence": 0.9327667455172639,
+                "step": 432
+            },
+            {
+                "event": "tcp:verified->verified",
+                "hypothesis_id": "hyp_4749c01e",
+                "state": "verified",
+                "confidence": 0.9327667455172639,
+                "step": 433
+            }
+        ]
+    },
+    "route_a": {
+        "route_a": true,
+        "navigate_allowed": true,
+        "legacy_would_navigate": true,
+        "blocked_false_positive_candidate": false,
+        "hypothesis_state": "verified",
+        "hypothesis_confidence": 0.9327667455172639,
+        "queue_pending": 3,
+        "semantic_score": 0.29200080112072835,
+        "stop_allowed": true
+    },
+    "nav_mode": "navigate",
+    "step_id": 433
+}

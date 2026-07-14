@@ -15,17 +15,22 @@ services:
       context: ..
       dockerfile: docker/Dockerfile
     image: vlfm:habitat0.2.4
+    # Run as host user so nvitop/ps show sjm (not container root).
+    # Set HOST_UID/HOST_GID in docker/.env (see .env.example).
+    user: "${HOST_UID:?set HOST_UID in docker/.env}:${HOST_GID:?set HOST_GID in docker/.env}"
     # Separate `docker compose run` sessions need host networking so eval can reach
     # VLM Flask servers on localhost:12181-12184 started in another terminal.
     network_mode: host
     environment:
+      HOME: /workspace/cache/home
       VLFM_WORKDIR: /workspace/project/vlfm_gs
       PYTHONPATH: /workspace/project/vlfm_gs
       NUMBA_DISABLE_JIT: "1"
       MOBILE_SAM_CHECKPOINT: data/mobile_sam.pt
       GROUNDING_DINO_WEIGHTS: data/groundingdino_swint_ogc.pth
-      HF_HOME: /root/.cache/huggingface
-      TORCH_HOME: /root/.cache/torch
+      # Must NOT use /root/... — non-root cannot traverse /root (mode 700).
+      HF_HOME: /workspace/cache/huggingface
+      TORCH_HOME: /workspace/cache/torch
       VLM_GPU_GDINO: ${VLM_GPU_GDINO:-0}
       VLM_GPU_ITM: ${VLM_GPU_ITM:-1}
       VLM_GPU_SAM: ${VLM_GPU_SAM:-2}
@@ -37,7 +42,7 @@ services:
       # vlfm_gs/data -> ../vlfm/data valid inside the container.
       - ../..:/workspace/project
       # Persist HuggingFace / torch hub / LAVIS downloads across container recreations
-      - ${VLFM_CACHE}:/root/.cache
+      - ${VLFM_CACHE}:/workspace/cache
       # HM3D scenes (read-only). minival/* are often absolute symlinks into HM3D_RAW.
       - ${HM3D_SCENES}:/workspace/project/vlfm/data/scene_datasets/hm3d_v0.2:ro
       - ${HM3D_RAW}:${HM3D_RAW}:ro

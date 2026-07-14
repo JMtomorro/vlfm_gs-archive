@@ -1,0 +1,11 @@
+---
+description: 训练/评测 Docker 任务必须以账户 sjm 启动，禁止 root
+alwaysApply: true
+---
+
+# 训练与评测账户：sjm
+
+- 以后所有 VLFM / RCAM 训练、评测、VLM 服务启动，**统一用主机账户 `sjm`（uid 1013）**。
+- 禁止用 `sudo` / root 起 `docker compose ... vlfm`，否则日志与 GPU 进程会显示 root。
+- 启动前确保 `docker/.env` 含 `HOST_UID=1013`、`HOST_GID=1015`；脚本应 `source scripts/lib_require_sjm.sh`（会强制导出当前 sjm 的 uid/gid）。
+- 主入口：`scripts/run_diagnosis_eval.sh`、`scripts/launch_ca_resume_tmux.sh`、`docker/run_vlm_servers_host.sh` 等。

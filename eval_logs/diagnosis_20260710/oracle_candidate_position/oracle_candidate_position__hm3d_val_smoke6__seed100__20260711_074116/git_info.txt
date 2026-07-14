@@ -1,0 +1,57 @@
+commit: 20e64c977cc7ee264ac3c16a377d0fa879caedeb
+describe: 20e64c9
+status:
+ M vlfm/aware/aware_policy_mixin.py
+ M vlfm/aware/diagnosis_mixin.py
+ M vlfm/aware/phase0_collector.py
+ M vlfm/policy/base_objectnav_policy.py
+ M vlfm/policy/habitat_policies.py
+ M vlfm/policy/itm_policy.py
+ M vlfm/run.py
+ M vlfm/utils/episode_stats_logger.py
+ M vlfm/utils/vlfm_trainer.py
+?? config/experiments/diagnosis_baseline.yaml
+?? config/experiments/diagnosis_common.yaml
+?? config/experiments/diagnosis_fast_slow.yaml
+?? config/experiments/diagnosis_noop_oracle.yaml
+?? config/experiments/diagnosis_route_a.yaml
+?? config/experiments/oracle_candidate_position.yaml
+?? config/experiments/oracle_candidate_validate.yaml
+?? config/experiments/oracle_frontier_progress.yaml
+?? config/experiments/oracle_last_meter.yaml
+?? config/experiments/oracle_stop.yaml
+?? eval_logs/
+?? eval_manifests/
+?? scripts/analyze_candidate_features.py
+?? scripts/analyze_failure_taxonomy.py
+?? scripts/analyze_oracle_triggers.py
+?? scripts/analyze_paired_results.py
+?? scripts/build_eval_manifest.py
+?? scripts/build_round_summary.py
+?? scripts/check_baseline_reproducibility.py
+?? scripts/check_noop_equivalence.py
+?? scripts/check_oracle_leakage.py
+?? scripts/compare_diagnosis_runs.py
+?? scripts/postprocess_diagnosis_run.py
+?? scripts/run_diagnosis.sh
+?? scripts/run_diagnosis_eval.sh
+?? scripts/run_oracle_round.sh
+?? scripts/run_p4_frozen_sequence.sh
+?? scripts/run_p4_sequence.sh
+?? scripts/validate_run_inputs.py
+?? scripts/watch_p4_queue.sh
+?? sjm_route_a_stop_fix.bundle
+?? vlfm/oracle/
+?? vlfm/utils/vector_env_eval_patch.py
+
+diffstat:
+ vlfm/aware/aware_policy_mixin.py     |  33 ++++
+ vlfm/aware/diagnosis_mixin.py        |  22 +++
+ vlfm/aware/phase0_collector.py       | 149 ++++++++++++++++-
+ vlfm/policy/base_objectnav_policy.py | 311 ++++++++++++++++++++++++++++++++++-
+ vlfm/policy/habitat_policies.py      |  77 ++++++++-
+ vlfm/policy/itm_policy.py            |   9 +
+ vlfm/run.py                          |  22 ++-
+ vlfm/utils/episode_stats_logger.py   |  10 ++
+ vlfm/utils/vlfm_trainer.py           |  15 +-
+ 9 files changed, 637 insertions(+), 11 deletions(-)

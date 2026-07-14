@@ -1,0 +1,5657 @@
+{
+    "episode_id": "43",
+    "scene_id": "5cdEh9F2hJL",
+    "failure_cause": "did_not_fail",
+    "aware_suggested_route": "route_b_frontier_priority",
+    "distance_to_goal": 0.046664170920848846,
+    "success": 1.0,
+    "spl": 0.18935469278042452,
+    "soft_spl": 0.18775933664687783,
+    "distance_to_goal_reward": -0.0,
+    "traveled_stairs": 0,
+    "target_object": "couch",
+    "gps": "[     2.1405     -5.0556]",
+    "yaw": 60.00001533003045,
+    "target_detected": true,
+    "stop_called": true,
+    "phase0_diagnosis": {
+        "step_count": 196,
+        "mode_counts": {
+            "initialize": 12,
+            "explore": 174,
+            "navigate": 10
+        },
+        "frontier_switch_count": 13,
+        "sticking_to_last_count": 0,
+        "cyclic_suppressed_count": 0,
+        "slow_think_rerank_count": 0,
+        "navigate_enter_step": 186,
+        "stop_called_step": 195,
+        "mean_top_margin": 0.023681055374230188,
+        "min_top_margin": 0.0,
+        "mean_top_value": 0.17469102307961912,
+        "low_margin_step_ratio": 0.8045977011494253
+    },
+    "diagnosis_events": [
+        {
+            "step": 0,
+            "event": "oracle_event",
+            "oracle_mode": "candidate_admission_oracle_track",
+            "effect": "noop",
+            "schema_version": 1,
+            "event_id": 0
+        },
+        {
+            "step": 10,
+            "event": "target_candidate",
+            "target_category": "couch",
+            "detector_confidence": 0.8779296875,
+            "bbox_xyxy": [
+                0.0,
+                228.00001525878906,
+                391.0000305175781,
+                365.0
+            ],
+            "track_id": "track_00001",
+            "track_state": "provisional",
+            "verdict": "defer",
+            "probability_true": null,
+            "reason_codes": [
+                "oracle_track_defer"
+            ],
+            "mask_area": 0.07971028645833333,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                2.6076554577747304,
+                -1.5962240774367686,
+                0.45974923319066807
+            ],
+            "extent_xyz": [
+                1.218375398931642,
+                1.7934136135216536,
+                0.8042274629530667
+            ],
+            "point_count": 3705,
+            "camera_distance": 2.4492910972120483,
+            "observation_count": 1,
+            "centroid_drift": 0.0,
+            "detector_mean": 0.8779296875,
+            "detector_std": 0.0,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": false,
+            "candidate_revoked": false,
+            "gt_semantic_match": false,
+            "gt_semantic_overlap": 0.0,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 1
+        },
+        {
+            "step": 10,
+            "event": "candidate_deferred",
+            "track_id": "track_00001",
+            "target_category": "couch",
+            "probability_true": null,
+            "reason_codes": [
+                "oracle_track_defer"
+            ],
+            "observation_count": 1,
+            "schema_version": 1,
+            "event_id": 2
+        },
+        {
+            "step": 11,
+            "event": "target_candidate",
+            "target_category": "couch",
+            "detector_confidence": 0.85107421875,
+            "bbox_xyxy": [
+                269.0,
+                230.00001525878906,
+                630.0,
+                353.0000305175781
+            ],
+            "track_id": "track_00001",
+            "track_state": "rejected",
+            "verdict": "reject",
+            "probability_true": 0.0,
+            "reason_codes": [
+                "oracle_track_reject"
+            ],
+            "mask_area": 0.044202473958333335,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                2.5422794880917157,
+                -1.6237623564957486,
+                0.3547307537395434
+            ],
+            "extent_xyz": [
+                0.9394561305381988,
+                1.8071218671005314,
+                0.522701870939818
+            ],
+            "point_count": 4082,
+            "camera_distance": 2.4491793685492618,
+            "observation_count": 2,
+            "centroid_drift": 0.07093922910156775,
+            "detector_mean": 0.864501953125,
+            "detector_std": 0.013427734375,
+            "distinct_yaw_bins": 2,
+            "candidate_committed": false,
+            "candidate_revoked": false,
+            "gt_semantic_match": false,
+            "gt_semantic_overlap": 0.0,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 3
+        },
+        {
+            "step": 11,
+            "event": "candidate_rejected",
+            "track_id": "track_00001",
+            "target_category": "couch",
+            "probability_true": 0.0,
+            "reason_codes": [
+                "oracle_track_reject"
+            ],
+            "observation_count": 2,
+            "schema_version": 1,
+            "event_id": 4
+        },
+        {
+            "step": 12,
+            "event": "target_candidate",
+            "target_category": "couch",
+            "detector_confidence": 0.80322265625,
+            "bbox_xyxy": [
+                491.0000305175781,
+                231.00001525878906,
+                640.0,
+                375.0000305175781
+            ],
+            "track_id": "track_00002",
+            "track_state": "provisional",
+            "verdict": "defer",
+            "probability_true": null,
+            "reason_codes": [
+                "oracle_track_defer"
+            ],
+            "mask_area": 0.045885416666666665,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                2.510194129405426,
+                -1.6270175381868208,
+                0.3461363434644025
+            ],
+            "extent_xyz": [
+                0.9491376916876435,
+                1.3694248743855413,
+                0.5071376353518888
+            ],
+            "point_count": 4298,
+            "camera_distance": 2.447286320490936,
+            "observation_count": 1,
+            "centroid_drift": 0.0,
+            "detector_mean": 0.80322265625,
+            "detector_std": 0.0,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": false,
+            "candidate_revoked": false,
+            "gt_semantic_match": false,
+            "gt_semantic_overlap": 0.0,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 5
+        },
+        {
+            "step": 12,
+            "event": "candidate_deferred",
+            "track_id": "track_00002",
+            "target_category": "couch",
+            "probability_true": null,
+            "reason_codes": [
+                "oracle_track_defer"
+            ],
+            "observation_count": 1,
+            "schema_version": 1,
+            "event_id": 6
+        },
+        {
+            "step": 11,
+            "event": "frontier_selected",
+            "selected_xy": [
+                1.5,
+                -3.868933982822017
+            ],
+            "frontier_candidate_count": 6,
+            "selected_frontier_id": "fx150_fy-387",
+            "selected_frontier_rank": 0,
+            "top_value": 0.1973665323627829,
+            "top_margin": 0.010535598647149591,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 7
+        },
+        {
+            "step": 12,
+            "event": "frontier_selected",
+            "selected_xy": [
+                1.5,
+                -3.868933982822017
+            ],
+            "frontier_candidate_count": 6,
+            "selected_frontier_id": "fx150_fy-387",
+            "selected_frontier_rank": 0,
+            "top_value": 0.1973665323627829,
+            "top_margin": 0.010535598647149591,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 8
+        },
+        {
+            "step": 14,
+            "event": "target_candidate",
+            "target_category": "couch",
+            "detector_confidence": 0.9287109375,
+            "bbox_xyxy": [
+                271.0,
+                230.00001525878906,
+                640.0,
+                363.0
+            ],
+            "track_id": "track_00003",
+            "track_state": "provisional",
+            "verdict": "defer",
+            "probability_true": null,
+            "reason_codes": [
+                "oracle_track_defer"
+            ],
+            "mask_area": 0.03713216145833333,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                2.5792632252173933,
+                -1.6376036638044658,
+                0.3426271973217351
+            ],
+            "extent_xyz": [
+                1.1685342182450613,
+                2.3692496815586934,
+                0.5152324842233373
+            ],
+            "point_count": 4988,
+            "camera_distance": 2.2294680853530937,
+            "observation_count": 1,
+            "centroid_drift": 0.0,
+            "detector_mean": 0.9287109375,
+            "detector_std": 0.0,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": false,
+            "candidate_revoked": false,
+            "gt_semantic_match": false,
+            "gt_semantic_overlap": 0.0,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 9
+        },
+        {
+            "step": 14,
+            "event": "candidate_deferred",
+            "track_id": "track_00003",
+            "target_category": "couch",
+            "probability_true": null,
+            "reason_codes": [
+                "oracle_track_defer"
+            ],
+            "observation_count": 1,
+            "schema_version": 1,
+            "event_id": 10
+        },
+        {
+            "step": 13,
+            "event": "frontier_selected",
+            "selected_xy": [
+                1.5,
+                -3.868933982822017
+            ],
+            "frontier_candidate_count": 6,
+            "selected_frontier_id": "fx150_fy-387",
+            "selected_frontier_rank": 0,
+            "top_value": 0.1973665323627829,
+            "top_margin": 0.011626526306243834,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 11
+        },
+        {
+            "step": 15,
+            "event": "target_candidate",
+            "target_category": "couch",
+            "detector_confidence": 0.84326171875,
+            "bbox_xyxy": [
+                0.0,
+                228.00001525878906,
+                412.0,
+                370.0000305175781
+            ],
+            "track_id": "track_00004",
+            "track_state": "provisional",
+            "verdict": "defer",
+            "probability_true": null,
+            "reason_codes": [
+                "oracle_track_defer"
+            ],
+            "mask_area": 0.07939453125,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                2.5542167631029438,
+                -1.5648696114846756,
+                0.378622409159456
+            ],
+            "extent_xyz": [
+                1.1058477493067187,
+                2.0016005226252367,
+                0.7938390911130726
+            ],
+            "point_count": 3795,
+            "camera_distance": 2.2296368765036205,
+            "observation_count": 1,
+            "centroid_drift": 0.0,
+            "detector_mean": 0.84326171875,
+            "detector_std": 0.0,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": false,
+            "candidate_revoked": false,
+            "gt_semantic_match": false,
+            "gt_semantic_overlap": 0.0,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 12
+        },
+        {
+            "step": 15,
+            "event": "candidate_deferred",
+            "track_id": "track_00004",
+            "target_category": "couch",
+            "probability_true": null,
+            "reason_codes": [
+                "oracle_track_defer"
+            ],
+            "observation_count": 1,
+            "schema_version": 1,
+            "event_id": 13
+        },
+        {
+            "step": 14,
+            "event": "frontier_selected",
+            "selected_xy": [
+                1.5,
+                -3.933578643762689
+            ],
+            "frontier_candidate_count": 6,
+            "selected_frontier_id": "fx150_fy-393",
+            "selected_frontier_rank": 0,
+            "top_value": 0.20462075641293592,
+            "top_margin": 0.005527283269089772,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 14
+        },
+        {
+            "step": 16,
+            "event": "target_candidate",
+            "target_category": "couch",
+            "detector_confidence": 0.83251953125,
+            "bbox_xyxy": [
+                19.0,
+                228.00001525878906,
+                419.0,
+                382.0
+            ],
+            "track_id": "track_00005",
+            "track_state": "provisional",
+            "verdict": "defer",
+            "probability_true": null,
+            "reason_codes": [
+                "oracle_track_defer"
+            ],
+            "mask_area": 0.0540234375,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                2.5873692478206847,
+                -1.6199599642811977,
+                0.3264466376331763
+            ],
+            "extent_xyz": [
+                1.1181052761876669,
+                2.155113871804262,
+                0.5255038397106869
+            ],
+            "point_count": 4866,
+            "camera_distance": 2.0204028224208006,
+            "observation_count": 1,
+            "centroid_drift": 0.0,
+            "detector_mean": 0.83251953125,
+            "detector_std": 0.0,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": false,
+            "candidate_revoked": false,
+            "gt_semantic_match": false,
+            "gt_semantic_overlap": 0.0,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 15
+        },
+        {
+            "step": 16,
+            "event": "candidate_deferred",
+            "track_id": "track_00005",
+            "target_category": "couch",
+            "probability_true": null,
+            "reason_codes": [
+                "oracle_track_defer"
+            ],
+            "observation_count": 1,
+            "schema_version": 1,
+            "event_id": 16
+        },
+        {
+            "step": 15,
+            "event": "frontier_selected",
+            "selected_xy": [
+                1.5,
+                -3.9085786437626893
+            ],
+            "frontier_candidate_count": 6,
+            "selected_frontier_id": "fx150_fy-391",
+            "selected_frontier_rank": 0,
+            "top_value": 0.20474626159759313,
+            "top_margin": 0.0027865683416397613,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 17
+        },
+        {
+            "step": 16,
+            "event": "frontier_selected",
+            "selected_xy": [
+                1.5,
+                -3.9085786437626893
+            ],
+            "frontier_candidate_count": 6,
+            "selected_frontier_id": "fx150_fy-391",
+            "selected_frontier_rank": 1,
+            "top_value": 0.20195969325595337,
+            "top_margin": 0.0009789891963716546,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 18
+        },
+        {
+            "step": 18,
+            "event": "target_candidate",
+            "target_category": "couch",
+            "detector_confidence": 0.86669921875,
+            "bbox_xyxy": [
+                0.0,
+                231.00001525878906,
+                188.00001525878906,
+                327.0000305175781
+            ],
+            "track_id": "track_00006",
+            "track_state": "provisional",
+            "verdict": "defer",
+            "probability_true": null,
+            "reason_codes": [
+                "oracle_track_defer"
+            ],
+            "mask_area": 0.023854166666666666,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                3.049368719641407,
+                -4.408051368327202,
+                0.732665905269555
+            ],
+            "extent_xyz": [
+                1.426319827941171,
+                0.8115104038963086,
+                0.4135272298260753
+            ],
+            "point_count": 4780,
+            "camera_distance": 4.381578069088417,
+            "observation_count": 1,
+            "centroid_drift": 0.0,
+            "detector_mean": 0.86669921875,
+            "detector_std": 0.0,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": false,
+            "candidate_revoked": false,
+            "gt_semantic_match": false,
+            "gt_semantic_overlap": 0.0,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 19
+        },
+        {
+            "step": 18,
+            "event": "candidate_deferred",
+            "track_id": "track_00006",
+            "target_category": "couch",
+            "probability_true": null,
+            "reason_codes": [
+                "oracle_track_defer"
+            ],
+            "observation_count": 1,
+            "schema_version": 1,
+            "event_id": 20
+        },
+        {
+            "step": 17,
+            "event": "frontier_selected",
+            "selected_xy": [
+                2.188388347648316,
+                -2.0383883476483162
+            ],
+            "frontier_candidate_count": 7,
+            "selected_frontier_id": "fx219_fy-204",
+            "selected_frontier_rank": 0,
+            "top_value": 0.20195969325595337,
+            "top_margin": 0.012217682002534841,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 21
+        },
+        {
+            "step": 19,
+            "event": "target_candidate",
+            "target_category": "couch",
+            "detector_confidence": 0.94140625,
+            "bbox_xyxy": [
+                0.0,
+                226.00001525878906,
+                409.0,
+                397.0
+            ],
+            "track_id": "track_00007",
+            "track_state": "provisional",
+            "verdict": "defer",
+            "probability_true": null,
+            "reason_codes": [
+                "oracle_track_defer"
+            ],
+            "mask_area": 0.08022135416666666,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                2.5326272844525572,
+                -1.618590137974057,
+                0.34940665126235687
+            ],
+            "extent_xyz": [
+                0.938071621453771,
+                1.4883140423851309,
+                0.5585602250823917
+            ],
+            "point_count": 3962,
+            "camera_distance": 1.9315053096814023,
+            "observation_count": 1,
+            "centroid_drift": 0.0,
+            "detector_mean": 0.94140625,
+            "detector_std": 0.0,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": false,
+            "candidate_revoked": false,
+            "gt_semantic_match": false,
+            "gt_semantic_overlap": 0.0,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 22
+        },
+        {
+            "step": 19,
+            "event": "candidate_deferred",
+            "track_id": "track_00007",
+            "target_category": "couch",
+            "probability_true": null,
+            "reason_codes": [
+                "oracle_track_defer"
+            ],
+            "observation_count": 1,
+            "schema_version": 1,
+            "event_id": 23
+        },
+        {
+            "step": 18,
+            "event": "frontier_selected",
+            "selected_xy": [
+                2.188388347648316,
+                -2.0383883476483162
+            ],
+            "frontier_candidate_count": 7,
+            "selected_frontier_id": "fx219_fy-204",
+            "selected_frontier_rank": 0,
+            "top_value": 0.21825917715318432,
+            "top_margin": 0.0022312238664239925,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 24
+        },
+        {
+            "step": 20,
+            "event": "target_candidate",
+            "target_category": "couch",
+            "detector_confidence": 0.9267578125,
+            "bbox_xyxy": [
+                227.0,
+                228.00001525878906,
+                640.0,
+                377.0000305175781
+            ],
+            "track_id": "track_00008",
+            "track_state": "provisional",
+            "verdict": "defer",
+            "probability_true": null,
+            "reason_codes": [
+                "oracle_track_defer"
+            ],
+            "mask_area": 0.03965494791666667,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                2.564782384099361,
+                -1.652303053942218,
+                0.31642077726386664
+            ],
+            "extent_xyz": [
+                0.8382592053299982,
+                1.2807683471182885,
+                0.4970221251941186
+            ],
+            "point_count": 4817,
+            "camera_distance": 2.1557935045126366,
+            "observation_count": 1,
+            "centroid_drift": 0.0,
+            "detector_mean": 0.9267578125,
+            "detector_std": 0.0,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": false,
+            "candidate_revoked": false,
+            "gt_semantic_match": false,
+            "gt_semantic_overlap": 0.0,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 25
+        },
+        {
+            "step": 20,
+            "event": "candidate_deferred",
+            "track_id": "track_00008",
+            "target_category": "couch",
+            "probability_true": null,
+            "reason_codes": [
+                "oracle_track_defer"
+            ],
+            "observation_count": 1,
+            "schema_version": 1,
+            "event_id": 26
+        },
+        {
+            "step": 19,
+            "event": "frontier_selected",
+            "selected_xy": [
+                1.45,
+                -3.704289321881345
+            ],
+            "frontier_candidate_count": 7,
+            "selected_frontier_id": "fx145_fy-370",
+            "selected_frontier_rank": 0,
+            "top_value": 0.21602795328676033,
+            "top_margin": 0.00776420265322772,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 27
+        },
+        {
+            "step": 21,
+            "event": "target_candidate",
+            "target_category": "couch",
+            "detector_confidence": 0.94140625,
+            "bbox_xyxy": [
+                0.0,
+                226.00001525878906,
+                409.0,
+                397.0
+            ],
+            "track_id": "track_00009",
+            "track_state": "provisional",
+            "verdict": "defer",
+            "probability_true": null,
+            "reason_codes": [
+                "oracle_track_defer"
+            ],
+            "mask_area": 0.080224609375,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                2.5294851523419983,
+                -1.6160436436846508,
+                0.3539093416293827
+            ],
+            "extent_xyz": [
+                0.9594535448837895,
+                1.5033664260861204,
+                0.5595503771990705
+            ],
+            "point_count": 3945,
+            "camera_distance": 1.931152349667703,
+            "observation_count": 1,
+            "centroid_drift": 0.0,
+            "detector_mean": 0.94140625,
+            "detector_std": 0.0,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": false,
+            "candidate_revoked": false,
+            "gt_semantic_match": false,
+            "gt_semantic_overlap": 0.0,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 28
+        },
+        {
+            "step": 21,
+            "event": "candidate_deferred",
+            "track_id": "track_00009",
+            "target_category": "couch",
+            "probability_true": null,
+            "reason_codes": [
+                "oracle_track_defer"
+            ],
+            "observation_count": 1,
+            "schema_version": 1,
+            "event_id": 29
+        },
+        {
+            "step": 20,
+            "event": "frontier_selected",
+            "selected_xy": [
+                1.45,
+                -3.704289321881345
+            ],
+            "frontier_candidate_count": 7,
+            "selected_frontier_id": "fx145_fy-370",
+            "selected_frontier_rank": 0,
+            "top_value": 0.2273589681210095,
+            "top_margin": 0.0051263823803531505,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 30
+        },
+        {
+            "step": 22,
+            "event": "target_candidate",
+            "target_category": "couch",
+            "detector_confidence": 0.953125,
+            "bbox_xyxy": [
+                0.0,
+                226.00001525878906,
+                416.0000305175781,
+                417.0000305175781
+            ],
+            "track_id": "track_00010",
+            "track_state": "provisional",
+            "verdict": "defer",
+            "probability_true": null,
+            "reason_codes": [
+                "oracle_track_defer"
+            ],
+            "mask_area": 0.10724283854166666,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                2.503573381125122,
+                -1.6498834706241046,
+                0.3512471822953791
+            ],
+            "extent_xyz": [
+                0.8612967306677484,
+                1.1331478326298337,
+                0.5333188747067413
+            ],
+            "point_count": 2906,
+            "camera_distance": 1.8004356040627025,
+            "observation_count": 1,
+            "centroid_drift": 0.0,
+            "detector_mean": 0.953125,
+            "detector_std": 0.0,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": false,
+            "candidate_revoked": false,
+            "gt_semantic_match": false,
+            "gt_semantic_overlap": 0.0,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 31
+        },
+        {
+            "step": 22,
+            "event": "candidate_deferred",
+            "track_id": "track_00010",
+            "target_category": "couch",
+            "probability_true": null,
+            "reason_codes": [
+                "oracle_track_defer"
+            ],
+            "observation_count": 1,
+            "schema_version": 1,
+            "event_id": 32
+        },
+        {
+            "step": 21,
+            "event": "frontier_selected",
+            "selected_xy": [
+                1.45,
+                -3.7646446609406725
+            ],
+            "frontier_candidate_count": 6,
+            "selected_frontier_id": "fx145_fy-376",
+            "selected_frontier_rank": 0,
+            "top_value": 0.23328532141979763,
+            "top_margin": 0.010938287743135433,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 33
+        },
+        {
+            "step": 23,
+            "event": "target_candidate",
+            "target_category": "couch",
+            "detector_confidence": 0.88818359375,
+            "bbox_xyxy": [
+                0.0,
+                231.00001525878906,
+                195.0,
+                331.0
+            ],
+            "track_id": "track_00006",
+            "track_state": "rejected",
+            "verdict": "reject",
+            "probability_true": 0.0,
+            "reason_codes": [
+                "oracle_track_reject"
+            ],
+            "mask_area": 0.0328515625,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                2.9683346753995505,
+                -4.406934147830345,
+                0.6941681532470073
+            ],
+            "extent_xyz": [
+                1.7433683101527306,
+                0.7931502623113236,
+                0.5430156647016896
+            ],
+            "point_count": 4626,
+            "camera_distance": 3.8806682833523216,
+            "observation_count": 2,
+            "centroid_drift": 0.08104174546386438,
+            "detector_mean": 0.87744140625,
+            "detector_std": 0.0107421875,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": false,
+            "candidate_revoked": false,
+            "gt_semantic_match": false,
+            "gt_semantic_overlap": 0.0,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 34
+        },
+        {
+            "step": 23,
+            "event": "candidate_rejected",
+            "track_id": "track_00006",
+            "target_category": "couch",
+            "probability_true": 0.0,
+            "reason_codes": [
+                "oracle_track_reject"
+            ],
+            "observation_count": 2,
+            "schema_version": 1,
+            "event_id": 35
+        },
+        {
+            "step": 22,
+            "event": "frontier_selected",
+            "selected_xy": [
+                2.231066017177983,
+                -2.081066017177983
+            ],
+            "frontier_candidate_count": 6,
+            "selected_frontier_id": "fx223_fy-208",
+            "selected_frontier_rank": 0,
+            "top_value": 0.2223470336766622,
+            "top_margin": 0.017922969293837965,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 36
+        },
+        {
+            "step": 24,
+            "event": "target_candidate",
+            "target_category": "couch",
+            "detector_confidence": 0.9384765625,
+            "bbox_xyxy": [
+                0.0,
+                230.00001525878906,
+                186.0,
+                340.0000305175781
+            ],
+            "track_id": "track_00011",
+            "track_state": "provisional",
+            "verdict": "defer",
+            "probability_true": null,
+            "reason_codes": [
+                "oracle_track_defer"
+            ],
+            "mask_area": 0.034791666666666665,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                3.049920164178349,
+                -4.430194954834539,
+                0.7654761211552616
+            ],
+            "extent_xyz": [
+                0.9710946320372535,
+                0.720664564841444,
+                0.46621387131709224
+            ],
+            "point_count": 2987,
+            "camera_distance": 4.220234439156889,
+            "observation_count": 1,
+            "centroid_drift": 0.0,
+            "detector_mean": 0.9384765625,
+            "detector_std": 0.0,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": false,
+            "candidate_revoked": false,
+            "gt_semantic_match": false,
+            "gt_semantic_overlap": 0.0,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 37
+        },
+        {
+            "step": 24,
+            "event": "candidate_deferred",
+            "track_id": "track_00011",
+            "target_category": "couch",
+            "probability_true": null,
+            "reason_codes": [
+                "oracle_track_defer"
+            ],
+            "observation_count": 1,
+            "schema_version": 1,
+            "event_id": 38
+        },
+        {
+            "step": 23,
+            "event": "frontier_selected",
+            "selected_xy": [
+                2.231066017177983,
+                -2.081066017177983
+            ],
+            "frontier_candidate_count": 6,
+            "selected_frontier_id": "fx223_fy-208",
+            "selected_frontier_rank": 0,
+            "top_value": 0.2223470336766622,
+            "top_margin": 0.030756819199393104,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 39
+        },
+        {
+            "step": 25,
+            "event": "target_candidate",
+            "target_category": "couch",
+            "detector_confidence": 0.935546875,
+            "bbox_xyxy": [
+                0.0,
+                231.00001525878906,
+                175.0,
+                348.0
+            ],
+            "track_id": "track_00012",
+            "track_state": "provisional",
+            "verdict": "defer",
+            "probability_true": null,
+            "reason_codes": [
+                "oracle_track_defer"
+            ],
+            "mask_area": 0.03871419270833333,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                2.2487365407620308,
+                -4.427276066303542,
+                0.5994980444993354
+            ],
+            "extent_xyz": [
+                1.4590138300423265,
+                0.8308424899247164,
+                0.8550250732728777
+            ],
+            "point_count": 4965,
+            "camera_distance": 3.4310054546384805,
+            "observation_count": 1,
+            "centroid_drift": 0.0,
+            "detector_mean": 0.935546875,
+            "detector_std": 0.0,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": false,
+            "candidate_revoked": false,
+            "gt_semantic_match": false,
+            "gt_semantic_overlap": 0.0,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 40
+        },
+        {
+            "step": 25,
+            "event": "candidate_deferred",
+            "track_id": "track_00012",
+            "target_category": "couch",
+            "probability_true": null,
+            "reason_codes": [
+                "oracle_track_defer"
+            ],
+            "observation_count": 1,
+            "schema_version": 1,
+            "event_id": 41
+        },
+        {
+            "step": 24,
+            "event": "frontier_selected",
+            "selected_xy": [
+                2.231066017177983,
+                -2.081066017177983
+            ],
+            "frontier_candidate_count": 6,
+            "selected_frontier_id": "fx223_fy-208",
+            "selected_frontier_rank": 0,
+            "top_value": 0.2223470336766622,
+            "top_margin": 0.03345674014057626,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 42
+        },
+        {
+            "step": 26,
+            "event": "target_candidate",
+            "target_category": "couch",
+            "detector_confidence": 0.9287109375,
+            "bbox_xyxy": [
+                0.0,
+                230.00001525878906,
+                164.0,
+                358.0000305175781
+            ],
+            "track_id": "track_00012",
+            "track_state": "rejected",
+            "verdict": "reject",
+            "probability_true": 0.0,
+            "reason_codes": [
+                "oracle_track_reject"
+            ],
+            "mask_area": 0.030231119791666667,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                1.9161309061320062,
+                -4.330460916479732,
+                0.37825100315619575
+            ],
+            "extent_xyz": [
+                0.6475978536397455,
+                0.39292363940230857,
+                0.5020694186640664
+            ],
+            "point_count": 3619,
+            "camera_distance": 3.2171418195344668,
+            "observation_count": 2,
+            "centroid_drift": 0.3464097016872482,
+            "detector_mean": 0.93212890625,
+            "detector_std": 0.00341796875,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": false,
+            "candidate_revoked": false,
+            "gt_semantic_match": false,
+            "gt_semantic_overlap": 0.0,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 43
+        },
+        {
+            "step": 26,
+            "event": "candidate_rejected",
+            "track_id": "track_00012",
+            "target_category": "couch",
+            "probability_true": 0.0,
+            "reason_codes": [
+                "oracle_track_reject"
+            ],
+            "observation_count": 2,
+            "schema_version": 1,
+            "event_id": 44
+        },
+        {
+            "step": 25,
+            "event": "frontier_selected",
+            "selected_xy": [
+                2.231066017177983,
+                -2.081066017177983
+            ],
+            "frontier_candidate_count": 6,
+            "selected_frontier_id": "fx223_fy-208",
+            "selected_frontier_rank": 0,
+            "top_value": 0.2223470336766622,
+            "top_margin": 0.03854554189675774,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 45
+        },
+        {
+            "step": 27,
+            "event": "target_candidate",
+            "target_category": "couch",
+            "detector_confidence": 0.93359375,
+            "bbox_xyxy": [
+                0.0,
+                231.00001525878906,
+                149.0,
+                370.0000305175781
+            ],
+            "track_id": "track_00013",
+            "track_state": "provisional",
+            "verdict": "defer",
+            "probability_true": null,
+            "reason_codes": [
+                "oracle_track_defer"
+            ],
+            "mask_area": 0.03783854166666667,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                1.9639500037402042,
+                -4.304171668070026,
+                0.36983559918775744
+            ],
+            "extent_xyz": [
+                0.9342241762653187,
+                0.4495046668762619,
+                0.5177222912601622
+            ],
+            "point_count": 3796,
+            "camera_distance": 3.006021977064929,
+            "observation_count": 1,
+            "centroid_drift": 0.0,
+            "detector_mean": 0.93359375,
+            "detector_std": 0.0,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": false,
+            "candidate_revoked": false,
+            "gt_semantic_match": false,
+            "gt_semantic_overlap": 0.0,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 46
+        },
+        {
+            "step": 27,
+            "event": "candidate_deferred",
+            "track_id": "track_00013",
+            "target_category": "couch",
+            "probability_true": null,
+            "reason_codes": [
+                "oracle_track_defer"
+            ],
+            "observation_count": 1,
+            "schema_version": 1,
+            "event_id": 47
+        },
+        {
+            "step": 26,
+            "event": "frontier_selected",
+            "selected_xy": [
+                2.231066017177983,
+                -2.081066017177983
+            ],
+            "frontier_candidate_count": 7,
+            "selected_frontier_id": "fx223_fy-208",
+            "selected_frontier_rank": 0,
+            "top_value": 0.2223470336766622,
+            "top_margin": 0.03520576024649624,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 48
+        },
+        {
+            "step": 28,
+            "event": "target_candidate",
+            "target_category": "couch",
+            "detector_confidence": 0.91748046875,
+            "bbox_xyxy": [
+                0.0,
+                229.00001525878906,
+                133.0,
+                384.0000305175781
+            ],
+            "track_id": "track_00014",
+            "track_state": "provisional",
+            "verdict": "defer",
+            "probability_true": null,
+            "reason_codes": [
+                "oracle_track_defer"
+            ],
+            "mask_area": 0.05493815104166667,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                2.0731802963201424,
+                -4.359699144492961,
+                0.4486565442080017
+            ],
+            "extent_xyz": [
+                0.8931107210347153,
+                0.6084442292140668,
+                0.7678570694499525
+            ],
+            "point_count": 4799,
+            "camera_distance": 2.790241828615038,
+            "observation_count": 1,
+            "centroid_drift": 0.0,
+            "detector_mean": 0.91748046875,
+            "detector_std": 0.0,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": false,
+            "candidate_revoked": false,
+            "gt_semantic_match": false,
+            "gt_semantic_overlap": 0.0,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 49
+        },
+        {
+            "step": 28,
+            "event": "candidate_deferred",
+            "track_id": "track_00014",
+            "target_category": "couch",
+            "probability_true": null,
+            "reason_codes": [
+                "oracle_track_defer"
+            ],
+            "observation_count": 1,
+            "schema_version": 1,
+            "event_id": 50
+        },
+        {
+            "step": 27,
+            "event": "frontier_selected",
+            "selected_xy": [
+                2.231066017177983,
+                -2.081066017177983
+            ],
+            "frontier_candidate_count": 7,
+            "selected_frontier_id": "fx223_fy-208",
+            "selected_frontier_rank": 0,
+            "top_value": 0.2223470336766622,
+            "top_margin": 0.02007240261105206,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 51
+        },
+        {
+            "step": 29,
+            "event": "target_candidate",
+            "target_category": "couch",
+            "detector_confidence": 0.953125,
+            "bbox_xyxy": [
+                0.0,
+                223.00001525878906,
+                361.0000305175781,
+                385.0000305175781
+            ],
+            "track_id": "track_00015",
+            "track_state": "provisional",
+            "verdict": "defer",
+            "probability_true": null,
+            "reason_codes": [
+                "oracle_track_defer"
+            ],
+            "mask_area": 0.07922200520833333,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                3.3833505302431948,
+                -4.254999697067381,
+                0.7376729153879553
+            ],
+            "extent_xyz": [
+                1.4970933151318047,
+                1.0470785645105245,
+                0.5024742298342094
+            ],
+            "point_count": 2041,
+            "camera_distance": 3.403617134642927,
+            "observation_count": 1,
+            "centroid_drift": 0.0,
+            "detector_mean": 0.953125,
+            "detector_std": 0.0,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": false,
+            "candidate_revoked": false,
+            "gt_semantic_match": false,
+            "gt_semantic_overlap": 0.0,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 52
+        },
+        {
+            "step": 29,
+            "event": "candidate_deferred",
+            "track_id": "track_00015",
+            "target_category": "couch",
+            "probability_true": null,
+            "reason_codes": [
+                "oracle_track_defer"
+            ],
+            "observation_count": 1,
+            "schema_version": 1,
+            "event_id": 53
+        },
+        {
+            "step": 28,
+            "event": "frontier_selected",
+            "selected_xy": [
+                2.231066017177983,
+                -2.081066017177983
+            ],
+            "frontier_candidate_count": 7,
+            "selected_frontier_id": "fx223_fy-208",
+            "selected_frontier_rank": 0,
+            "top_value": 0.2223470336766622,
+            "top_margin": 0.01823034488348793,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 54
+        },
+        {
+            "step": 30,
+            "event": "target_candidate",
+            "target_category": "couch",
+            "detector_confidence": 0.9443359375,
+            "bbox_xyxy": [
+                0.0,
+                227.00001525878906,
+                618.0,
+                388.0000305175781
+            ],
+            "track_id": "track_00016",
+            "track_state": "provisional",
+            "verdict": "defer",
+            "probability_true": null,
+            "reason_codes": [
+                "oracle_track_defer"
+            ],
+            "mask_area": 0.141748046875,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                2.8622834256587666,
+                -2.486804631912569,
+                0.36853869747769585
+            ],
+            "extent_xyz": [
+                0.9030920159754703,
+                1.6495693521640304,
+                0.3548037673679336
+            ],
+            "point_count": 1774,
+            "camera_distance": 2.06640636160371,
+            "observation_count": 1,
+            "centroid_drift": 0.0,
+            "detector_mean": 0.9443359375,
+            "detector_std": 0.0,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": false,
+            "candidate_revoked": false,
+            "gt_semantic_match": false,
+            "gt_semantic_overlap": 0.0,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 55
+        },
+        {
+            "step": 30,
+            "event": "candidate_deferred",
+            "track_id": "track_00016",
+            "target_category": "couch",
+            "probability_true": null,
+            "reason_codes": [
+                "oracle_track_defer"
+            ],
+            "observation_count": 1,
+            "schema_version": 1,
+            "event_id": 56
+        },
+        {
+            "step": 29,
+            "event": "frontier_selected",
+            "selected_xy": [
+                2.281066017177983,
+                -2.131066017177983
+            ],
+            "frontier_candidate_count": 7,
+            "selected_frontier_id": "fx228_fy-213",
+            "selected_frontier_rank": 0,
+            "top_value": 0.2131362029522877,
+            "top_margin": 0.010730316074588936,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 57
+        },
+        {
+            "step": 31,
+            "event": "target_candidate",
+            "target_category": "couch",
+            "detector_confidence": 0.9404296875,
+            "bbox_xyxy": [
+                224.0,
+                224.00001525878906,
+                640.0,
+                367.0
+            ],
+            "track_id": "track_00016",
+            "track_state": "rejected",
+            "verdict": "reject",
+            "probability_true": 0.0,
+            "reason_codes": [
+                "oracle_track_reject"
+            ],
+            "mask_area": 0.11321614583333334,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                2.966592262181644,
+                -2.6705173259877855,
+                0.3628831474483869
+            ],
+            "extent_xyz": [
+                0.8887506319816185,
+                1.7104064961352266,
+                0.37565093275108014
+            ],
+            "point_count": 2160,
+            "camera_distance": 2.0904923749049393,
+            "observation_count": 2,
+            "centroid_drift": 0.2112597627119995,
+            "detector_mean": 0.9423828125,
+            "detector_std": 0.001953125,
+            "distinct_yaw_bins": 2,
+            "candidate_committed": false,
+            "candidate_revoked": false,
+            "gt_semantic_match": false,
+            "gt_semantic_overlap": 0.0,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 58
+        },
+        {
+            "step": 31,
+            "event": "candidate_rejected",
+            "track_id": "track_00016",
+            "target_category": "couch",
+            "probability_true": 0.0,
+            "reason_codes": [
+                "oracle_track_reject"
+            ],
+            "observation_count": 2,
+            "schema_version": 1,
+            "event_id": 59
+        },
+        {
+            "step": 30,
+            "event": "frontier_selected",
+            "selected_xy": [
+                2.281066017177983,
+                -2.131066017177983
+            ],
+            "frontier_candidate_count": 7,
+            "selected_frontier_id": "fx228_fy-213",
+            "selected_frontier_rank": 0,
+            "top_value": 0.21176431172913288,
+            "top_margin": 0.009358424851434122,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 60
+        },
+        {
+            "step": 32,
+            "event": "target_candidate",
+            "target_category": "couch",
+            "detector_confidence": 0.900390625,
+            "bbox_xyxy": [
+                446.0000305175781,
+                227.00001525878906,
+                640.0,
+                399.0000305175781
+            ],
+            "track_id": "track_00017",
+            "track_state": "provisional",
+            "verdict": "defer",
+            "probability_true": null,
+            "reason_codes": [
+                "oracle_track_defer"
+            ],
+            "mask_area": 0.04359375,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                2.65765530326849,
+                -2.1748294660630814,
+                0.37041560292340514
+            ],
+            "extent_xyz": [
+                0.6025627797676143,
+                0.3561135619714517,
+                0.29105591783999235
+            ],
+            "point_count": 2491,
+            "camera_distance": 2.0852262870324023,
+            "observation_count": 1,
+            "centroid_drift": 0.0,
+            "detector_mean": 0.900390625,
+            "detector_std": 0.0,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": false,
+            "candidate_revoked": false,
+            "gt_semantic_match": false,
+            "gt_semantic_overlap": 0.0,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 61
+        },
+        {
+            "step": 32,
+            "event": "candidate_deferred",
+            "track_id": "track_00017",
+            "target_category": "couch",
+            "probability_true": null,
+            "reason_codes": [
+                "oracle_track_defer"
+            ],
+            "observation_count": 1,
+            "schema_version": 1,
+            "event_id": 62
+        },
+        {
+            "step": 31,
+            "event": "frontier_selected",
+            "selected_xy": [
+                2.281066017177983,
+                -2.131066017177983
+            ],
+            "frontier_candidate_count": 7,
+            "selected_frontier_id": "fx228_fy-213",
+            "selected_frontier_rank": 0,
+            "top_value": 0.21114789555729202,
+            "top_margin": 0.008742008679593266,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 63
+        },
+        {
+            "step": 32,
+            "event": "frontier_selected",
+            "selected_xy": [
+                2.281066017177983,
+                -2.131066017177983
+            ],
+            "frontier_candidate_count": 7,
+            "selected_frontier_id": "fx228_fy-213",
+            "selected_frontier_rank": 0,
+            "top_value": 0.21114789555729202,
+            "top_margin": 0.008742008679593266,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 64
+        },
+        {
+            "step": 33,
+            "event": "frontier_selected",
+            "selected_xy": [
+                2.281066017177983,
+                -2.131066017177983
+            ],
+            "frontier_candidate_count": 7,
+            "selected_frontier_id": "fx228_fy-213",
+            "selected_frontier_rank": 0,
+            "top_value": 0.21114789555729202,
+            "top_margin": 0.008742008679593266,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 65
+        },
+        {
+            "step": 34,
+            "event": "frontier_selected",
+            "selected_xy": [
+                2.281066017177983,
+                -2.131066017177983
+            ],
+            "frontier_candidate_count": 7,
+            "selected_frontier_id": "fx228_fy-213",
+            "selected_frontier_rank": 0,
+            "top_value": 0.21114789555729202,
+            "top_margin": 0.008742008679593266,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 66
+        },
+        {
+            "step": 35,
+            "event": "frontier_selected",
+            "selected_xy": [
+                2.281066017177983,
+                -2.131066017177983
+            ],
+            "frontier_candidate_count": 7,
+            "selected_frontier_id": "fx228_fy-213",
+            "selected_frontier_rank": 0,
+            "top_value": 0.21114789555729202,
+            "top_margin": 0.008742008679593266,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 67
+        },
+        {
+            "step": 36,
+            "event": "frontier_selected",
+            "selected_xy": [
+                2.281066017177983,
+                -2.131066017177983
+            ],
+            "frontier_candidate_count": 8,
+            "selected_frontier_id": "fx228_fy-213",
+            "selected_frontier_rank": 0,
+            "top_value": 0.21114789555729202,
+            "top_margin": 0.008742008679593266,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 68
+        },
+        {
+            "step": 37,
+            "event": "frontier_selected",
+            "selected_xy": [
+                2.281066017177983,
+                -2.131066017177983
+            ],
+            "frontier_candidate_count": 8,
+            "selected_frontier_id": "fx228_fy-213",
+            "selected_frontier_rank": 0,
+            "top_value": 0.21114789555729202,
+            "top_margin": 0.008742008679593266,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 69
+        },
+        {
+            "step": 38,
+            "event": "frontier_selected",
+            "selected_xy": [
+                2.281066017177983,
+                -2.131066017177983
+            ],
+            "frontier_candidate_count": 8,
+            "selected_frontier_id": "fx228_fy-213",
+            "selected_frontier_rank": 0,
+            "top_value": 0.21114789555729202,
+            "top_margin": 0.008742008679593266,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 70
+        },
+        {
+            "step": 40,
+            "event": "target_candidate",
+            "target_category": "couch",
+            "detector_confidence": 0.9404296875,
+            "bbox_xyxy": [
+                332.0,
+                224.00001525878906,
+                640.0,
+                438.0
+            ],
+            "track_id": "track_00018",
+            "track_state": "provisional",
+            "verdict": "defer",
+            "probability_true": null,
+            "reason_codes": [
+                "oracle_track_defer"
+            ],
+            "mask_area": 0.071845703125,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                3.661022939717477,
+                -2.585048657185294,
+                0.7892474221625554
+            ],
+            "extent_xyz": [
+                1.0317048723141786,
+                1.8726735460479464,
+                0.45302211993828784
+            ],
+            "point_count": 2263,
+            "camera_distance": 2.351503649887232,
+            "observation_count": 1,
+            "centroid_drift": 0.0,
+            "detector_mean": 0.9404296875,
+            "detector_std": 0.0,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": false,
+            "candidate_revoked": false,
+            "gt_semantic_match": false,
+            "gt_semantic_overlap": 0.0,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 71
+        },
+        {
+            "step": 40,
+            "event": "candidate_deferred",
+            "track_id": "track_00018",
+            "target_category": "couch",
+            "probability_true": null,
+            "reason_codes": [
+                "oracle_track_defer"
+            ],
+            "observation_count": 1,
+            "schema_version": 1,
+            "event_id": 72
+        },
+        {
+            "step": 40,
+            "event": "target_candidate",
+            "target_category": "couch",
+            "detector_confidence": 0.83349609375,
+            "bbox_xyxy": [
+                419.0,
+                320.0,
+                640.0,
+                479.0
+            ],
+            "track_id": "track_00019",
+            "track_state": "provisional",
+            "verdict": "defer",
+            "probability_true": null,
+            "reason_codes": [
+                "oracle_track_defer"
+            ],
+            "mask_area": 0.09264322916666666,
+            "depth_valid_ratio": 0.4314476458186929,
+            "estimated_centroid": [
+                5.750001401820458,
+                -4.2124573887376275,
+                -1.5672486453956904
+            ],
+            "extent_xyz": [
+                5.450281737040541e-07,
+                2.1638830127708575,
+                1.4168281631238209
+            ],
+            "point_count": 3068,
+            "camera_distance": 5.680021819830223,
+            "observation_count": 1,
+            "centroid_drift": 0.0,
+            "detector_mean": 0.83349609375,
+            "detector_std": 0.0,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": false,
+            "candidate_revoked": false,
+            "gt_semantic_match": false,
+            "gt_semantic_overlap": 0.0,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 73
+        },
+        {
+            "step": 40,
+            "event": "candidate_deferred",
+            "track_id": "track_00019",
+            "target_category": "couch",
+            "probability_true": null,
+            "reason_codes": [
+                "oracle_track_defer"
+            ],
+            "observation_count": 1,
+            "schema_version": 1,
+            "event_id": 74
+        },
+        {
+            "step": 39,
+            "event": "frontier_selected",
+            "selected_xy": [
+                2.308578643762689,
+                -2.15
+            ],
+            "frontier_candidate_count": 8,
+            "selected_frontier_id": "fx231_fy-215",
+            "selected_frontier_rank": 0,
+            "top_value": 0.2120933526739051,
+            "top_margin": 0.009200697040917194,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 75
+        },
+        {
+            "step": 40,
+            "event": "frontier_selected",
+            "selected_xy": [
+                2.308578643762689,
+                -2.15
+            ],
+            "frontier_candidate_count": 8,
+            "selected_frontier_id": "fx231_fy-215",
+            "selected_frontier_rank": 0,
+            "top_value": 0.2120933526739051,
+            "top_margin": 0.009200697040917194,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 76
+        },
+        {
+            "step": 41,
+            "event": "frontier_selected",
+            "selected_xy": [
+                2.308578643762689,
+                -2.15
+            ],
+            "frontier_candidate_count": 8,
+            "selected_frontier_id": "fx231_fy-215",
+            "selected_frontier_rank": 0,
+            "top_value": 0.2120933526739051,
+            "top_margin": 0.009200697040917194,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 77
+        },
+        {
+            "step": 43,
+            "event": "target_candidate",
+            "target_category": "couch",
+            "detector_confidence": 0.95361328125,
+            "bbox_xyxy": [
+                357.0,
+                224.00001525878906,
+                640.0,
+                466.0
+            ],
+            "track_id": "track_00017",
+            "track_state": "rejected",
+            "verdict": "reject",
+            "probability_true": 0.0,
+            "reason_codes": [
+                "oracle_track_reject"
+            ],
+            "mask_area": 0.11902994791666667,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                2.515629933713404,
+                -1.7277834023253704,
+                0.36282520170599686
+            ],
+            "extent_xyz": [
+                1.073056989995035,
+                1.653490979970241,
+                0.5107006139302004
+            ],
+            "point_count": 3726,
+            "camera_distance": 1.3181084041429711,
+            "observation_count": 2,
+            "centroid_drift": 0.4690643758596897,
+            "detector_mean": 0.927001953125,
+            "detector_std": 0.026611328125,
+            "distinct_yaw_bins": 2,
+            "candidate_committed": false,
+            "candidate_revoked": false,
+            "gt_semantic_match": false,
+            "gt_semantic_overlap": 0.0,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 78
+        },
+        {
+            "step": 43,
+            "event": "candidate_rejected",
+            "track_id": "track_00017",
+            "target_category": "couch",
+            "probability_true": 0.0,
+            "reason_codes": [
+                "oracle_track_reject"
+            ],
+            "observation_count": 2,
+            "schema_version": 1,
+            "event_id": 79
+        },
+        {
+            "step": 42,
+            "event": "frontier_selected",
+            "selected_xy": [
+                2.308578643762689,
+                -2.15
+            ],
+            "frontier_candidate_count": 8,
+            "selected_frontier_id": "fx231_fy-215",
+            "selected_frontier_rank": 0,
+            "top_value": 0.2120933526739051,
+            "top_margin": 0.004116871227921065,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 80
+        },
+        {
+            "step": 43,
+            "event": "frontier_selected",
+            "selected_xy": [
+                2.308578643762689,
+                -2.15
+            ],
+            "frontier_candidate_count": 8,
+            "selected_frontier_id": "fx231_fy-215",
+            "selected_frontier_rank": 0,
+            "top_value": 0.2120933526739051,
+            "top_margin": 0.004116871227921065,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 81
+        },
+        {
+            "step": 44,
+            "event": "frontier_selected",
+            "selected_xy": [
+                2.308578643762689,
+                -2.15
+            ],
+            "frontier_candidate_count": 8,
+            "selected_frontier_id": "fx231_fy-215",
+            "selected_frontier_rank": 0,
+            "top_value": 0.2120933526739051,
+            "top_margin": 0.004116871227921065,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 82
+        },
+        {
+            "step": 46,
+            "event": "target_candidate",
+            "target_category": "couch",
+            "detector_confidence": 0.9306640625,
+            "bbox_xyxy": [
+                390.0,
+                225.00001525878906,
+                640.0,
+                479.0
+            ],
+            "track_id": "track_00020",
+            "track_state": "provisional",
+            "verdict": "defer",
+            "probability_true": null,
+            "reason_codes": [
+                "oracle_track_defer"
+            ],
+            "mask_area": 0.134951171875,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                2.5072426550114124,
+                -1.6938199575227495,
+                0.3230322721258925
+            ],
+            "extent_xyz": [
+                0.7652141299983919,
+                1.0944631827173656,
+                0.5213809004968574
+            ],
+            "point_count": 3788,
+            "camera_distance": 1.3936725300285444,
+            "observation_count": 1,
+            "centroid_drift": 0.0,
+            "detector_mean": 0.9306640625,
+            "detector_std": 0.0,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": false,
+            "candidate_revoked": false,
+            "gt_semantic_match": false,
+            "gt_semantic_overlap": 0.0,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 83
+        },
+        {
+            "step": 46,
+            "event": "candidate_deferred",
+            "track_id": "track_00020",
+            "target_category": "couch",
+            "probability_true": null,
+            "reason_codes": [
+                "oracle_track_defer"
+            ],
+            "observation_count": 1,
+            "schema_version": 1,
+            "event_id": 84
+        },
+        {
+            "step": 45,
+            "event": "frontier_selected",
+            "selected_xy": [
+                2.308578643762689,
+                -2.15
+            ],
+            "frontier_candidate_count": 8,
+            "selected_frontier_id": "fx231_fy-215",
+            "selected_frontier_rank": 0,
+            "top_value": 0.2120933526739051,
+            "top_margin": 0.009687465796206357,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 85
+        },
+        {
+            "step": 47,
+            "event": "target_candidate",
+            "target_category": "couch",
+            "detector_confidence": 0.947265625,
+            "bbox_xyxy": [
+                418.0,
+                225.00001525878906,
+                640.0,
+                478.0000305175781
+            ],
+            "track_id": "track_00021",
+            "track_state": "provisional",
+            "verdict": "defer",
+            "probability_true": null,
+            "reason_codes": [
+                "oracle_track_defer"
+            ],
+            "mask_area": 0.11011393229166666,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                2.446146998983446,
+                -1.6371102206750312,
+                0.39582695206434415
+            ],
+            "extent_xyz": [
+                0.6562660829425928,
+                0.4561236924919956,
+                0.4988494357285246
+            ],
+            "point_count": 3351,
+            "camera_distance": 1.1870251306316197,
+            "observation_count": 1,
+            "centroid_drift": 0.0,
+            "detector_mean": 0.947265625,
+            "detector_std": 0.0,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": false,
+            "candidate_revoked": false,
+            "gt_semantic_match": false,
+            "gt_semantic_overlap": 0.0,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 86
+        },
+        {
+            "step": 47,
+            "event": "candidate_deferred",
+            "track_id": "track_00021",
+            "target_category": "couch",
+            "probability_true": null,
+            "reason_codes": [
+                "oracle_track_defer"
+            ],
+            "observation_count": 1,
+            "schema_version": 1,
+            "event_id": 87
+        },
+        {
+            "step": 46,
+            "event": "frontier_selected",
+            "selected_xy": [
+                2.308578643762689,
+                -2.15
+            ],
+            "frontier_candidate_count": 8,
+            "selected_frontier_id": "fx231_fy-215",
+            "selected_frontier_rank": 0,
+            "top_value": 0.2120933526739051,
+            "top_margin": 0.009687465796206357,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 88
+        },
+        {
+            "step": 48,
+            "event": "target_candidate",
+            "target_category": "couch",
+            "detector_confidence": 0.95703125,
+            "bbox_xyxy": [
+                194.0,
+                224.00001525878906,
+                640.0,
+                479.0
+            ],
+            "track_id": "track_00022",
+            "track_state": "provisional",
+            "verdict": "defer",
+            "probability_true": null,
+            "reason_codes": [
+                "oracle_track_defer"
+            ],
+            "mask_area": 0.13958984375,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                2.5370629088407854,
+                -1.6842133133821529,
+                0.34970059247087537
+            ],
+            "extent_xyz": [
+                1.0147756745033725,
+                1.6642959975392388,
+                0.5254426856535239
+            ],
+            "point_count": 3469,
+            "camera_distance": 1.1882608207363352,
+            "observation_count": 1,
+            "centroid_drift": 0.0,
+            "detector_mean": 0.95703125,
+            "detector_std": 0.0,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": false,
+            "candidate_revoked": false,
+            "gt_semantic_match": false,
+            "gt_semantic_overlap": 0.0,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 89
+        },
+        {
+            "step": 48,
+            "event": "candidate_deferred",
+            "track_id": "track_00022",
+            "target_category": "couch",
+            "probability_true": null,
+            "reason_codes": [
+                "oracle_track_defer"
+            ],
+            "observation_count": 1,
+            "schema_version": 1,
+            "event_id": 90
+        },
+        {
+            "step": 47,
+            "event": "frontier_selected",
+            "selected_xy": [
+                2.331066017177983,
+                -2.181066017177983
+            ],
+            "frontier_candidate_count": 8,
+            "selected_frontier_id": "fx233_fy-218",
+            "selected_frontier_rank": 0,
+            "top_value": 0.21760966294890302,
+            "top_margin": 0.012593595000480934,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 91
+        },
+        {
+            "step": 48,
+            "event": "frontier_selected",
+            "selected_xy": [
+                3.9457106781186555,
+                -1.4957106781186553
+            ],
+            "frontier_candidate_count": 5,
+            "selected_frontier_id": "fx395_fy-150",
+            "selected_frontier_rank": 0,
+            "top_value": 0.20936268215254755,
+            "top_margin": 0.05647986130310911,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 92
+        },
+        {
+            "step": 49,
+            "event": "frontier_selected",
+            "selected_xy": [
+                3.9457106781186555,
+                -1.4957106781186553
+            ],
+            "frontier_candidate_count": 5,
+            "selected_frontier_id": "fx395_fy-150",
+            "selected_frontier_rank": 0,
+            "top_value": 0.1940911574250078,
+            "top_margin": 0.030520918979997785,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 93
+        },
+        {
+            "step": 50,
+            "event": "frontier_selected",
+            "selected_xy": [
+                3.9457106781186555,
+                -1.4957106781186553
+            ],
+            "frontier_candidate_count": 5,
+            "selected_frontier_id": "fx395_fy-150",
+            "selected_frontier_rank": 0,
+            "top_value": 0.1940911574250078,
+            "top_margin": 0.057285405376819504,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 94
+        },
+        {
+            "step": 51,
+            "event": "frontier_selected",
+            "selected_xy": [
+                3.9457106781186555,
+                -1.4957106781186553
+            ],
+            "frontier_candidate_count": 5,
+            "selected_frontier_id": "fx395_fy-150",
+            "selected_frontier_rank": 0,
+            "top_value": 0.1940911574250078,
+            "top_margin": 0.05734415511018692,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 95
+        },
+        {
+            "step": 52,
+            "event": "frontier_selected",
+            "selected_xy": [
+                3.9457106781186555,
+                -1.4957106781186553
+            ],
+            "frontier_candidate_count": 5,
+            "selected_frontier_id": "fx395_fy-150",
+            "selected_frontier_rank": 0,
+            "top_value": 0.1940911574250078,
+            "top_margin": 0.05734415511018692,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 96
+        },
+        {
+            "step": 53,
+            "event": "frontier_selected",
+            "selected_xy": [
+                3.9457106781186555,
+                -1.4957106781186553
+            ],
+            "frontier_candidate_count": 5,
+            "selected_frontier_id": "fx395_fy-150",
+            "selected_frontier_rank": 0,
+            "top_value": 0.1940911574250078,
+            "top_margin": 0.05734415511018692,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 97
+        },
+        {
+            "step": 54,
+            "event": "frontier_selected",
+            "selected_xy": [
+                3.9457106781186555,
+                -1.4957106781186553
+            ],
+            "frontier_candidate_count": 5,
+            "selected_frontier_id": "fx395_fy-150",
+            "selected_frontier_rank": 0,
+            "top_value": 0.1940911574250078,
+            "top_margin": 0.06892665330231237,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 98
+        },
+        {
+            "step": 55,
+            "event": "frontier_selected",
+            "selected_xy": [
+                3.9457106781186555,
+                -1.4957106781186553
+            ],
+            "frontier_candidate_count": 5,
+            "selected_frontier_id": "fx395_fy-150",
+            "selected_frontier_rank": 0,
+            "top_value": 0.1940911574250078,
+            "top_margin": 0.06892665330231237,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 99
+        },
+        {
+            "step": 56,
+            "event": "frontier_selected",
+            "selected_xy": [
+                3.993933982822017,
+                -1.55
+            ],
+            "frontier_candidate_count": 5,
+            "selected_frontier_id": "fx399_fy-155",
+            "selected_frontier_rank": 0,
+            "top_value": 0.17527859873287827,
+            "top_margin": 0.05011409461018285,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 100
+        },
+        {
+            "step": 57,
+            "event": "frontier_selected",
+            "selected_xy": [
+                4.0883883476483165,
+                -1.6883883476483164
+            ],
+            "frontier_candidate_count": 5,
+            "selected_frontier_id": "fx409_fy-169",
+            "selected_frontier_rank": 0,
+            "top_value": 0.17648590798619118,
+            "top_margin": 0.05132140386349576,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 101
+        },
+        {
+            "step": 58,
+            "event": "frontier_selected",
+            "selected_xy": [
+                4.198743686707644,
+                -1.898743686707644
+            ],
+            "frontier_candidate_count": 5,
+            "selected_frontier_id": "fx420_fy-190",
+            "selected_frontier_rank": 0,
+            "top_value": 0.19814595702794505,
+            "top_margin": 0.07298145290524963,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 102
+        },
+        {
+            "step": 59,
+            "event": "frontier_selected",
+            "selected_xy": [
+                4.3426776695296665,
+                -2.0426776695296667
+            ],
+            "frontier_candidate_count": 6,
+            "selected_frontier_id": "fx434_fy-204",
+            "selected_frontier_rank": 0,
+            "top_value": 0.1994626705663513,
+            "top_margin": 0.04784044947656618,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 103
+        },
+        {
+            "step": 60,
+            "event": "frontier_selected",
+            "selected_xy": [
+                4.3426776695296665,
+                -2.0426776695296667
+            ],
+            "frontier_candidate_count": 6,
+            "selected_frontier_id": "fx434_fy-204",
+            "selected_frontier_rank": 0,
+            "top_value": 0.1994626705663513,
+            "top_margin": 0.04784044947656618,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 104
+        },
+        {
+            "step": 62,
+            "event": "target_candidate",
+            "target_category": "couch",
+            "detector_confidence": 0.8134765625,
+            "bbox_xyxy": [
+                612.0,
+                221.00001525878906,
+                640.0,
+                457.0000305175781
+            ],
+            "track_id": "track_00023",
+            "track_state": "provisional",
+            "verdict": "defer",
+            "probability_true": null,
+            "reason_codes": [
+                "oracle_track_defer"
+            ],
+            "mask_area": 0.018229166666666668,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                3.777810116738376,
+                -2.253563979663233,
+                0.5802935307523607
+            ],
+            "extent_xyz": [
+                0.2797607970103422,
+                0.5221534145985691,
+                0.7688299299860392
+            ],
+            "point_count": 3882,
+            "camera_distance": 1.570887769912784,
+            "observation_count": 1,
+            "centroid_drift": 0.0,
+            "detector_mean": 0.8134765625,
+            "detector_std": 0.0,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": false,
+            "candidate_revoked": false,
+            "gt_semantic_match": false,
+            "gt_semantic_overlap": 0.0,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 105
+        },
+        {
+            "step": 62,
+            "event": "candidate_deferred",
+            "track_id": "track_00023",
+            "target_category": "couch",
+            "probability_true": null,
+            "reason_codes": [
+                "oracle_track_defer"
+            ],
+            "observation_count": 1,
+            "schema_version": 1,
+            "event_id": 106
+        },
+        {
+            "step": 61,
+            "event": "frontier_selected",
+            "selected_xy": [
+                4.55,
+                -3.225
+            ],
+            "frontier_candidate_count": 6,
+            "selected_frontier_id": "fx455_fy-322",
+            "selected_frontier_rank": 0,
+            "top_value": 0.21701528164265205,
+            "top_margin": 0.05375933319700113,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 107
+        },
+        {
+            "step": 62,
+            "event": "frontier_selected",
+            "selected_xy": [
+                4.517677669529661,
+                -3.317677669529661
+            ],
+            "frontier_candidate_count": 6,
+            "selected_frontier_id": "fx452_fy-332",
+            "selected_frontier_rank": 0,
+            "top_value": 0.21702822554914475,
+            "top_margin": 0.06687759589656658,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 108
+        },
+        {
+            "step": 63,
+            "event": "frontier_selected",
+            "selected_xy": [
+                4.5,
+                -3.325
+            ],
+            "frontier_candidate_count": 6,
+            "selected_frontier_id": "fx450_fy-332",
+            "selected_frontier_rank": 0,
+            "top_value": 0.21702822554914475,
+            "top_margin": 0.08480322893565104,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 109
+        },
+        {
+            "step": 64,
+            "event": "frontier_selected",
+            "selected_xy": [
+                5.467677669529661,
+                -2.317677669529661
+            ],
+            "frontier_candidate_count": 5,
+            "selected_frontier_id": "fx547_fy-232",
+            "selected_frontier_rank": 0,
+            "top_value": 0.170863205201262,
+            "top_margin": 0.04569870107856658,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 110
+        },
+        {
+            "step": 65,
+            "event": "frontier_selected",
+            "selected_xy": [
+                5.467677669529661,
+                -2.317677669529661
+            ],
+            "frontier_candidate_count": 5,
+            "selected_frontier_id": "fx547_fy-232",
+            "selected_frontier_rank": 0,
+            "top_value": 0.18869958970440903,
+            "top_margin": 0.06353508558171361,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 111
+        },
+        {
+            "step": 66,
+            "event": "frontier_selected",
+            "selected_xy": [
+                5.467677669529661,
+                -2.317677669529661
+            ],
+            "frontier_candidate_count": 5,
+            "selected_frontier_id": "fx547_fy-232",
+            "selected_frontier_rank": 0,
+            "top_value": 0.18880957443239982,
+            "top_margin": 0.0636450703097044,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 112
+        },
+        {
+            "step": 67,
+            "event": "frontier_selected",
+            "selected_xy": [
+                5.5146446609406725,
+                -2.3
+            ],
+            "frontier_candidate_count": 5,
+            "selected_frontier_id": "fx551_fy-230",
+            "selected_frontier_rank": 0,
+            "top_value": 0.18801143713514976,
+            "top_margin": 0.06284693301245434,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 113
+        },
+        {
+            "step": 68,
+            "event": "frontier_selected",
+            "selected_xy": [
+                5.7,
+                -2.2646446609406725
+            ],
+            "frontier_candidate_count": 5,
+            "selected_frontier_id": "fx570_fy-226",
+            "selected_frontier_rank": 0,
+            "top_value": 0.18073763821209066,
+            "top_margin": 0.05557313408939524,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 114
+        },
+        {
+            "step": 69,
+            "event": "frontier_selected",
+            "selected_xy": [
+                5.714644660940673,
+                -2.25
+            ],
+            "frontier_candidate_count": 5,
+            "selected_frontier_id": "fx571_fy-225",
+            "selected_frontier_rank": 0,
+            "top_value": 0.18073763821209066,
+            "top_margin": 0.05557313408939524,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 115
+        },
+        {
+            "step": 70,
+            "event": "frontier_selected",
+            "selected_xy": [
+                5.714644660940673,
+                -2.25
+            ],
+            "frontier_candidate_count": 5,
+            "selected_frontier_id": "fx571_fy-225",
+            "selected_frontier_rank": 0,
+            "top_value": 0.18073763821209066,
+            "top_margin": 0.05557313408939524,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 116
+        },
+        {
+            "step": 71,
+            "event": "frontier_selected",
+            "selected_xy": [
+                5.925,
+                -2.125
+            ],
+            "frontier_candidate_count": 5,
+            "selected_frontier_id": "fx592_fy-212",
+            "selected_frontier_rank": 0,
+            "top_value": 0.14196905710653218,
+            "top_margin": 0.016804552983836762,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 117
+        },
+        {
+            "step": 72,
+            "event": "frontier_selected",
+            "selected_xy": [
+                6.025,
+                -2.05
+            ],
+            "frontier_candidate_count": 5,
+            "selected_frontier_id": "fx602_fy-205",
+            "selected_frontier_rank": 0,
+            "top_value": 0.12980040310215796,
+            "top_margin": 0.004635898979462538,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 118
+        },
+        {
+            "step": 73,
+            "event": "frontier_selected",
+            "selected_xy": [
+                6.2,
+                -1.95
+            ],
+            "frontier_candidate_count": 5,
+            "selected_frontier_id": "fx620_fy-195",
+            "selected_frontier_rank": 0,
+            "top_value": 0.129200821531901,
+            "top_margin": 0.00403631740920557,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 119
+        },
+        {
+            "step": 74,
+            "event": "frontier_selected",
+            "selected_xy": [
+                6.2,
+                -1.95
+            ],
+            "frontier_candidate_count": 5,
+            "selected_frontier_id": "fx620_fy-195",
+            "selected_frontier_rank": 0,
+            "top_value": 0.129200821531901,
+            "top_margin": 0.00403631740920557,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 120
+        },
+        {
+            "step": 75,
+            "event": "frontier_selected",
+            "selected_xy": [
+                6.435355339059328,
+                -1.6146446609406724
+            ],
+            "frontier_candidate_count": 6,
+            "selected_frontier_id": "fx644_fy-161",
+            "selected_frontier_rank": 1,
+            "top_value": 0.14412686478294767,
+            "top_margin": 0.0051822192821846524,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 121
+        },
+        {
+            "step": 76,
+            "event": "frontier_selected",
+            "selected_xy": [
+                7.010355339059328,
+                -1.9
+            ],
+            "frontier_candidate_count": 6,
+            "selected_frontier_id": "fx701_fy-190",
+            "selected_frontier_rank": 0,
+            "top_value": 0.13354538998343932,
+            "top_margin": 0.0047389601820289895,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 122
+        },
+        {
+            "step": 77,
+            "event": "frontier_selected",
+            "selected_xy": [
+                7.010355339059328,
+                -1.9
+            ],
+            "frontier_candidate_count": 4,
+            "selected_frontier_id": "fx701_fy-190",
+            "selected_frontier_rank": 0,
+            "top_value": 0.17261824192852943,
+            "top_margin": 0.047453737805834006,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 123
+        },
+        {
+            "step": 78,
+            "event": "frontier_selected",
+            "selected_xy": [
+                7.010355339059328,
+                -1.9
+            ],
+            "frontier_candidate_count": 4,
+            "selected_frontier_id": "fx701_fy-190",
+            "selected_frontier_rank": 0,
+            "top_value": 0.19619371048964634,
+            "top_margin": 0.07102920636695093,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 124
+        },
+        {
+            "step": 79,
+            "event": "frontier_selected",
+            "selected_xy": [
+                7.010355339059328,
+                -1.9
+            ],
+            "frontier_candidate_count": 4,
+            "selected_frontier_id": "fx701_fy-190",
+            "selected_frontier_rank": 0,
+            "top_value": 0.1722430078083749,
+            "top_margin": 0.04707850368567948,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 125
+        },
+        {
+            "step": 80,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -2.4042893218813446,
+                -2.5
+            ],
+            "frontier_candidate_count": 3,
+            "selected_frontier_id": "fx-240_fy-250",
+            "selected_frontier_rank": 0,
+            "top_value": 0.12516450412269542,
+            "top_margin": 0.006277639430600668,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 126
+        },
+        {
+            "step": 81,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -2.4042893218813446,
+                -2.5
+            ],
+            "frontier_candidate_count": 3,
+            "selected_frontier_id": "fx-240_fy-250",
+            "selected_frontier_rank": 0,
+            "top_value": 0.12516450412269542,
+            "top_margin": 0.006277639430600668,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 127
+        },
+        {
+            "step": 82,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -2.4042893218813446,
+                -2.5
+            ],
+            "frontier_candidate_count": 3,
+            "selected_frontier_id": "fx-240_fy-250",
+            "selected_frontier_rank": 0,
+            "top_value": 0.12516450412269542,
+            "top_margin": 0.006277639430600668,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 128
+        },
+        {
+            "step": 83,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -2.4042893218813446,
+                -2.5
+            ],
+            "frontier_candidate_count": 3,
+            "selected_frontier_id": "fx-240_fy-250",
+            "selected_frontier_rank": 0,
+            "top_value": 0.12516450412269542,
+            "top_margin": 0.006277639430600668,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 129
+        },
+        {
+            "step": 84,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -2.4042893218813446,
+                -2.5
+            ],
+            "frontier_candidate_count": 3,
+            "selected_frontier_id": "fx-240_fy-250",
+            "selected_frontier_rank": 0,
+            "top_value": 0.12516450412269542,
+            "top_margin": 0.004795439674675578,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 130
+        },
+        {
+            "step": 85,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -2.4042893218813446,
+                -2.5
+            ],
+            "frontier_candidate_count": 3,
+            "selected_frontier_id": "fx-240_fy-250",
+            "selected_frontier_rank": 1,
+            "top_value": 0.21267690682974788,
+            "top_margin": 0.08751240270705246,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 131
+        },
+        {
+            "step": 86,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -2.4042893218813446,
+                -2.5
+            ],
+            "frontier_candidate_count": 3,
+            "selected_frontier_id": "fx-240_fy-250",
+            "selected_frontier_rank": 1,
+            "top_value": 0.23396718820982773,
+            "top_margin": 0.10880268408713231,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 132
+        },
+        {
+            "step": 87,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -2.4042893218813446,
+                -2.5
+            ],
+            "frontier_candidate_count": 3,
+            "selected_frontier_id": "fx-240_fy-250",
+            "selected_frontier_rank": 1,
+            "top_value": 0.23396718820982773,
+            "top_margin": 0.10880268408713231,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 133
+        },
+        {
+            "step": 88,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -2.4042893218813446,
+                -2.5
+            ],
+            "frontier_candidate_count": 3,
+            "selected_frontier_id": "fx-240_fy-250",
+            "selected_frontier_rank": 1,
+            "top_value": 0.23396718820982773,
+            "top_margin": 0.10880268408713231,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 134
+        },
+        {
+            "step": 89,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -2.4042893218813446,
+                -2.5
+            ],
+            "frontier_candidate_count": 3,
+            "selected_frontier_id": "fx-240_fy-250",
+            "selected_frontier_rank": 1,
+            "top_value": 0.23396718820982773,
+            "top_margin": 0.10880268408713231,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 135
+        },
+        {
+            "step": 90,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -2.4042893218813446,
+                -2.5
+            ],
+            "frontier_candidate_count": 3,
+            "selected_frontier_id": "fx-240_fy-250",
+            "selected_frontier_rank": 1,
+            "top_value": 0.23396718820982773,
+            "top_margin": 0.10880268408713231,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 136
+        },
+        {
+            "step": 91,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -2.4042893218813446,
+                -2.5
+            ],
+            "frontier_candidate_count": 3,
+            "selected_frontier_id": "fx-240_fy-250",
+            "selected_frontier_rank": 1,
+            "top_value": 0.23396718820982773,
+            "top_margin": 0.10880268408713231,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 137
+        },
+        {
+            "step": 92,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -2.4042893218813446,
+                -2.5
+            ],
+            "frontier_candidate_count": 3,
+            "selected_frontier_id": "fx-240_fy-250",
+            "selected_frontier_rank": 1,
+            "top_value": 0.23396718820982773,
+            "top_margin": 0.10880268408713231,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 138
+        },
+        {
+            "step": 94,
+            "event": "target_candidate",
+            "target_category": "couch",
+            "detector_confidence": 0.91162109375,
+            "bbox_xyxy": [
+                0.0,
+                210.00001525878906,
+                310.0,
+                478.0000305175781
+            ],
+            "track_id": "track_00024",
+            "track_state": "provisional",
+            "verdict": "defer",
+            "probability_true": null,
+            "reason_codes": [
+                "oracle_track_defer"
+            ],
+            "mask_area": 0.2259765625,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                3.789674281909477,
+                -2.280902082197131,
+                0.556076359208882
+            ],
+            "extent_xyz": [
+                0.7769638421539549,
+                1.187056657826545,
+                0.8428980107096471
+            ],
+            "point_count": 5000,
+            "camera_distance": 1.2003366876164319,
+            "observation_count": 1,
+            "centroid_drift": 0.0,
+            "detector_mean": 0.91162109375,
+            "detector_std": 0.0,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": false,
+            "candidate_revoked": false,
+            "gt_semantic_match": false,
+            "gt_semantic_overlap": 0.0,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 139
+        },
+        {
+            "step": 94,
+            "event": "candidate_deferred",
+            "track_id": "track_00024",
+            "target_category": "couch",
+            "probability_true": null,
+            "reason_codes": [
+                "oracle_track_defer"
+            ],
+            "observation_count": 1,
+            "schema_version": 1,
+            "event_id": 140
+        },
+        {
+            "step": 93,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -2.4042893218813446,
+                -2.5
+            ],
+            "frontier_candidate_count": 3,
+            "selected_frontier_id": "fx-240_fy-250",
+            "selected_frontier_rank": 1,
+            "top_value": 0.2296382305661335,
+            "top_margin": 0.10447372644343808,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 141
+        },
+        {
+            "step": 95,
+            "event": "target_candidate",
+            "target_category": "couch",
+            "detector_confidence": 0.84228515625,
+            "bbox_xyxy": [
+                0.0,
+                207.00001525878906,
+                309.0,
+                479.0
+            ],
+            "track_id": "track_00024",
+            "track_state": "rejected",
+            "verdict": "reject",
+            "probability_true": 0.0,
+            "reason_codes": [
+                "oracle_track_reject"
+            ],
+            "mask_area": 0.23541666666666666,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                3.70214282881401,
+                -2.1399710950075104,
+                0.5846638724154632
+            ],
+            "extent_xyz": [
+                0.6893368652651914,
+                1.0468949266476124,
+                0.843794944046787
+            ],
+            "point_count": 5000,
+            "camera_distance": 1.072095207124517,
+            "observation_count": 2,
+            "centroid_drift": 0.16590147205870395,
+            "detector_mean": 0.876953125,
+            "detector_std": 0.03466796875,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": false,
+            "candidate_revoked": false,
+            "gt_semantic_match": false,
+            "gt_semantic_overlap": 0.0,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 142
+        },
+        {
+            "step": 95,
+            "event": "candidate_rejected",
+            "track_id": "track_00024",
+            "target_category": "couch",
+            "probability_true": 0.0,
+            "reason_codes": [
+                "oracle_track_reject"
+            ],
+            "observation_count": 2,
+            "schema_version": 1,
+            "event_id": 143
+        },
+        {
+            "step": 94,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -2.4042893218813446,
+                -2.5
+            ],
+            "frontier_candidate_count": 3,
+            "selected_frontier_id": "fx-240_fy-250",
+            "selected_frontier_rank": 1,
+            "top_value": 0.2296382305661335,
+            "top_margin": 0.10447372644343808,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 144
+        },
+        {
+            "step": 95,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -2.4042893218813446,
+                -2.5
+            ],
+            "frontier_candidate_count": 3,
+            "selected_frontier_id": "fx-240_fy-250",
+            "selected_frontier_rank": 1,
+            "top_value": 0.2296382305661335,
+            "top_margin": 0.10447372644343808,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 145
+        },
+        {
+            "step": 96,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -2.4042893218813446,
+                -2.5
+            ],
+            "frontier_candidate_count": 3,
+            "selected_frontier_id": "fx-240_fy-250",
+            "selected_frontier_rank": 1,
+            "top_value": 0.2296382305661335,
+            "top_margin": 0.10447372644343808,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 146
+        },
+        {
+            "step": 97,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -2.4042893218813446,
+                -2.5
+            ],
+            "frontier_candidate_count": 3,
+            "selected_frontier_id": "fx-240_fy-250",
+            "selected_frontier_rank": 1,
+            "top_value": 0.2296382305661335,
+            "top_margin": 0.10447372644343808,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 147
+        },
+        {
+            "step": 98,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -2.4042893218813446,
+                -2.5
+            ],
+            "frontier_candidate_count": 3,
+            "selected_frontier_id": "fx-240_fy-250",
+            "selected_frontier_rank": 1,
+            "top_value": 0.2296382305661335,
+            "top_margin": 0.10447372644343808,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 148
+        },
+        {
+            "step": 99,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -2.4042893218813446,
+                -2.5
+            ],
+            "frontier_candidate_count": 3,
+            "selected_frontier_id": "fx-240_fy-250",
+            "selected_frontier_rank": 1,
+            "top_value": 0.16583964228630066,
+            "top_margin": 0.04067513816360524,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 149
+        },
+        {
+            "step": 100,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -2.4042893218813446,
+                -2.5
+            ],
+            "frontier_candidate_count": 3,
+            "selected_frontier_id": "fx-240_fy-250",
+            "selected_frontier_rank": 2,
+            "top_value": 0.14926795661449432,
+            "top_margin": 0.023679784591630643,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 150
+        },
+        {
+            "step": 101,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -2.4042893218813446,
+                -2.5
+            ],
+            "frontier_candidate_count": 4,
+            "selected_frontier_id": "fx-240_fy-250",
+            "selected_frontier_rank": 3,
+            "top_value": 0.1489692861879647,
+            "top_margin": 0.009505563482123641,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 151
+        },
+        {
+            "step": 102,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -2.4042893218813446,
+                -2.5
+            ],
+            "frontier_candidate_count": 4,
+            "selected_frontier_id": "fx-240_fy-250",
+            "selected_frontier_rank": 3,
+            "top_value": 0.1435347213342878,
+            "top_margin": 0.006009609897443924,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 152
+        },
+        {
+            "step": 103,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -2.4042893218813446,
+                -2.5
+            ],
+            "frontier_candidate_count": 4,
+            "selected_frontier_id": "fx-240_fy-250",
+            "selected_frontier_rank": 3,
+            "top_value": 0.1435347213342878,
+            "top_margin": 0.006009609897443924,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 153
+        },
+        {
+            "step": 104,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -2.4042893218813446,
+                -2.5
+            ],
+            "frontier_candidate_count": 4,
+            "selected_frontier_id": "fx-240_fy-250",
+            "selected_frontier_rank": 3,
+            "top_value": 0.1435347213342878,
+            "top_margin": 0.003131804350229639,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 154
+        },
+        {
+            "step": 105,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -2.4042893218813446,
+                -2.5
+            ],
+            "frontier_candidate_count": 4,
+            "selected_frontier_id": "fx-240_fy-250",
+            "selected_frontier_rank": 3,
+            "top_value": 0.1435347213342878,
+            "top_margin": 0.006009609897443924,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 155
+        },
+        {
+            "step": 106,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -2.4042893218813446,
+                -2.5
+            ],
+            "frontier_candidate_count": 4,
+            "selected_frontier_id": "fx-240_fy-250",
+            "selected_frontier_rank": 2,
+            "top_value": 0.1435347213342878,
+            "top_margin": 0.006009609897443924,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 156
+        },
+        {
+            "step": 107,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -2.4042893218813446,
+                -2.5
+            ],
+            "frontier_candidate_count": 4,
+            "selected_frontier_id": "fx-240_fy-250",
+            "selected_frontier_rank": 2,
+            "top_value": 0.1435347213342878,
+            "top_margin": 0.006009609897443924,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 157
+        },
+        {
+            "step": 108,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -2.4042893218813446,
+                -2.5
+            ],
+            "frontier_candidate_count": 4,
+            "selected_frontier_id": "fx-240_fy-250",
+            "selected_frontier_rank": 2,
+            "top_value": 0.1435347213342878,
+            "top_margin": 0.006009609897443924,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 158
+        },
+        {
+            "step": 109,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -2.4042893218813446,
+                -2.5
+            ],
+            "frontier_candidate_count": 4,
+            "selected_frontier_id": "fx-240_fy-250",
+            "selected_frontier_rank": 2,
+            "top_value": 0.1435347213342878,
+            "top_margin": 0.006009609897443924,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 159
+        },
+        {
+            "step": 110,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -2.4042893218813446,
+                -2.5
+            ],
+            "frontier_candidate_count": 4,
+            "selected_frontier_id": "fx-240_fy-250",
+            "selected_frontier_rank": 2,
+            "top_value": 0.1435347213342878,
+            "top_margin": 0.006009609897443924,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 160
+        },
+        {
+            "step": 111,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -2.4042893218813446,
+                -2.5
+            ],
+            "frontier_candidate_count": 4,
+            "selected_frontier_id": "fx-240_fy-250",
+            "selected_frontier_rank": 2,
+            "top_value": 0.1435347213342878,
+            "top_margin": 0.006009609897443924,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 161
+        },
+        {
+            "step": 112,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -2.3792893218813447,
+                -2.5
+            ],
+            "frontier_candidate_count": 4,
+            "selected_frontier_id": "fx-238_fy-250",
+            "selected_frontier_rank": 2,
+            "top_value": 0.1435347213342878,
+            "top_margin": 0.006009609897443924,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 162
+        },
+        {
+            "step": 113,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -2.3792893218813447,
+                -2.5
+            ],
+            "frontier_candidate_count": 4,
+            "selected_frontier_id": "fx-238_fy-250",
+            "selected_frontier_rank": 2,
+            "top_value": 0.1435347213342878,
+            "top_margin": 0.006009609897443924,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 163
+        },
+        {
+            "step": 114,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -2.3792893218813447,
+                -2.5
+            ],
+            "frontier_candidate_count": 4,
+            "selected_frontier_id": "fx-238_fy-250",
+            "selected_frontier_rank": 2,
+            "top_value": 0.1435347213342878,
+            "top_margin": 0.006009609897443924,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 164
+        },
+        {
+            "step": 115,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -2.3792893218813447,
+                -2.5
+            ],
+            "frontier_candidate_count": 4,
+            "selected_frontier_id": "fx-238_fy-250",
+            "selected_frontier_rank": 2,
+            "top_value": 0.1435347213342878,
+            "top_margin": 0.006009609897443924,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 165
+        },
+        {
+            "step": 116,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -2.3792893218813447,
+                -2.5
+            ],
+            "frontier_candidate_count": 4,
+            "selected_frontier_id": "fx-238_fy-250",
+            "selected_frontier_rank": 2,
+            "top_value": 0.1435347213342878,
+            "top_margin": 0.006009609897443924,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 166
+        },
+        {
+            "step": 117,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -2.3792893218813447,
+                -2.5
+            ],
+            "frontier_candidate_count": 4,
+            "selected_frontier_id": "fx-238_fy-250",
+            "selected_frontier_rank": 2,
+            "top_value": 0.1435347213342878,
+            "top_margin": 0.006009609897443924,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 167
+        },
+        {
+            "step": 118,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -2.3792893218813447,
+                -2.5
+            ],
+            "frontier_candidate_count": 4,
+            "selected_frontier_id": "fx-238_fy-250",
+            "selected_frontier_rank": 2,
+            "top_value": 0.1435347213342878,
+            "top_margin": 0.006009609897443924,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 168
+        },
+        {
+            "step": 119,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -2.3792893218813447,
+                -2.5
+            ],
+            "frontier_candidate_count": 4,
+            "selected_frontier_id": "fx-238_fy-250",
+            "selected_frontier_rank": 2,
+            "top_value": 0.1435347213342878,
+            "top_margin": 0.006009609897443924,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 169
+        },
+        {
+            "step": 120,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -2.3792893218813447,
+                -2.5
+            ],
+            "frontier_candidate_count": 4,
+            "selected_frontier_id": "fx-238_fy-250",
+            "selected_frontier_rank": 2,
+            "top_value": 0.1435347213342878,
+            "top_margin": 0.006009609897443924,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 170
+        },
+        {
+            "step": 121,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -2.3792893218813447,
+                -2.5
+            ],
+            "frontier_candidate_count": 4,
+            "selected_frontier_id": "fx-238_fy-250",
+            "selected_frontier_rank": 2,
+            "top_value": 0.1435347213342878,
+            "top_margin": 0.006009609897443924,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 171
+        },
+        {
+            "step": 122,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -2.3792893218813447,
+                -2.5
+            ],
+            "frontier_candidate_count": 4,
+            "selected_frontier_id": "fx-238_fy-250",
+            "selected_frontier_rank": 2,
+            "top_value": 0.1435347213342878,
+            "top_margin": 0.006009609897443924,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 172
+        },
+        {
+            "step": 123,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -2.3792893218813447,
+                -2.5
+            ],
+            "frontier_candidate_count": 4,
+            "selected_frontier_id": "fx-238_fy-250",
+            "selected_frontier_rank": 2,
+            "top_value": 0.1435347213342878,
+            "top_margin": 0.006009609897443924,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 173
+        },
+        {
+            "step": 124,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -2.3792893218813447,
+                -2.5
+            ],
+            "frontier_candidate_count": 4,
+            "selected_frontier_id": "fx-238_fy-250",
+            "selected_frontier_rank": 2,
+            "top_value": 0.1435347213342878,
+            "top_margin": 0.006009609897443924,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 174
+        },
+        {
+            "step": 125,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -2.3792893218813447,
+                -2.5
+            ],
+            "frontier_candidate_count": 4,
+            "selected_frontier_id": "fx-238_fy-250",
+            "selected_frontier_rank": 2,
+            "top_value": 0.1435347213342878,
+            "top_margin": 0.006009609897443924,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 175
+        },
+        {
+            "step": 126,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -2.3792893218813447,
+                -2.5
+            ],
+            "frontier_candidate_count": 4,
+            "selected_frontier_id": "fx-238_fy-250",
+            "selected_frontier_rank": 2,
+            "top_value": 0.1435347213342878,
+            "top_margin": 0.006009609897443924,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 176
+        },
+        {
+            "step": 127,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -2.3792893218813447,
+                -2.5
+            ],
+            "frontier_candidate_count": 4,
+            "selected_frontier_id": "fx-238_fy-250",
+            "selected_frontier_rank": 2,
+            "top_value": 0.1435347213342878,
+            "top_margin": 0.006009609897443924,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 177
+        },
+        {
+            "step": 128,
+            "event": "frontier_selected",
+            "selected_xy": [
+                -2.4042893218813446,
+                -2.55
+            ],
+            "frontier_candidate_count": 4,
+            "selected_frontier_id": "fx-240_fy-255",
+            "selected_frontier_rank": 2,
+            "top_value": 0.1435347213342878,
+            "top_margin": 0.006009609897443924,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 178
+        },
+        {
+            "step": 129,
+            "event": "frontier_selected",
+            "selected_xy": [
+                3.0,
+                2.9042893218813446
+            ],
+            "frontier_candidate_count": 5,
+            "selected_frontier_id": "fx300_fy290",
+            "selected_frontier_rank": 0,
+            "top_value": 0.1435347213342878,
+            "top_margin": 0.006009609897443924,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 179
+        },
+        {
+            "step": 130,
+            "event": "frontier_selected",
+            "selected_xy": [
+                3.0,
+                2.9042893218813446
+            ],
+            "frontier_candidate_count": 5,
+            "selected_frontier_id": "fx300_fy290",
+            "selected_frontier_rank": 0,
+            "top_value": 0.1435347213342878,
+            "top_margin": 0.006009609897443924,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 180
+        },
+        {
+            "step": 131,
+            "event": "frontier_selected",
+            "selected_xy": [
+                3.0,
+                2.9042893218813446
+            ],
+            "frontier_candidate_count": 5,
+            "selected_frontier_id": "fx300_fy290",
+            "selected_frontier_rank": 0,
+            "top_value": 0.1435347213342878,
+            "top_margin": 0.006009609897443924,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 181
+        },
+        {
+            "step": 132,
+            "event": "frontier_selected",
+            "selected_xy": [
+                3.0,
+                2.9042893218813446
+            ],
+            "frontier_candidate_count": 5,
+            "selected_frontier_id": "fx300_fy290",
+            "selected_frontier_rank": 0,
+            "top_value": 0.1435347213342878,
+            "top_margin": 0.006009609897443924,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 182
+        },
+        {
+            "step": 133,
+            "event": "frontier_selected",
+            "selected_xy": [
+                3.0,
+                2.9042893218813446
+            ],
+            "frontier_candidate_count": 5,
+            "selected_frontier_id": "fx300_fy290",
+            "selected_frontier_rank": 0,
+            "top_value": 0.1435347213342878,
+            "top_margin": 0.006009609897443924,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 183
+        },
+        {
+            "step": 134,
+            "event": "frontier_selected",
+            "selected_xy": [
+                3.0,
+                2.9042893218813446
+            ],
+            "frontier_candidate_count": 5,
+            "selected_frontier_id": "fx300_fy290",
+            "selected_frontier_rank": 0,
+            "top_value": 0.1435347213342878,
+            "top_margin": 0.006009609897443924,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 184
+        },
+        {
+            "step": 135,
+            "event": "frontier_selected",
+            "selected_xy": [
+                3.0,
+                2.9042893218813446
+            ],
+            "frontier_candidate_count": 5,
+            "selected_frontier_id": "fx300_fy290",
+            "selected_frontier_rank": 0,
+            "top_value": 0.1435347213342878,
+            "top_margin": 0.006009609897443924,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 185
+        },
+        {
+            "step": 136,
+            "event": "frontier_selected",
+            "selected_xy": [
+                3.0,
+                2.9042893218813446
+            ],
+            "frontier_candidate_count": 5,
+            "selected_frontier_id": "fx300_fy290",
+            "selected_frontier_rank": 0,
+            "top_value": 0.1435347213342878,
+            "top_margin": 0.006009609897443924,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 186
+        },
+        {
+            "step": 137,
+            "event": "frontier_selected",
+            "selected_xy": [
+                3.0,
+                2.9042893218813446
+            ],
+            "frontier_candidate_count": 5,
+            "selected_frontier_id": "fx300_fy290",
+            "selected_frontier_rank": 0,
+            "top_value": 0.1435347213342878,
+            "top_margin": 0.006009609897443924,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 187
+        },
+        {
+            "step": 138,
+            "event": "frontier_selected",
+            "selected_xy": [
+                3.0,
+                2.9042893218813446
+            ],
+            "frontier_candidate_count": 5,
+            "selected_frontier_id": "fx300_fy290",
+            "selected_frontier_rank": 0,
+            "top_value": 0.1435347213342878,
+            "top_margin": 0.006009609897443924,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 188
+        },
+        {
+            "step": 139,
+            "event": "frontier_selected",
+            "selected_xy": [
+                3.0,
+                2.9042893218813446
+            ],
+            "frontier_candidate_count": 5,
+            "selected_frontier_id": "fx300_fy290",
+            "selected_frontier_rank": 0,
+            "top_value": 0.1435347213342878,
+            "top_margin": 0.006009609897443924,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 189
+        },
+        {
+            "step": 140,
+            "event": "frontier_selected",
+            "selected_xy": [
+                3.0,
+                2.9042893218813446
+            ],
+            "frontier_candidate_count": 5,
+            "selected_frontier_id": "fx300_fy290",
+            "selected_frontier_rank": 0,
+            "top_value": 0.1435347213342878,
+            "top_margin": 0.006009609897443924,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 190
+        },
+        {
+            "step": 141,
+            "event": "frontier_selected",
+            "selected_xy": [
+                3.0,
+                2.9042893218813446
+            ],
+            "frontier_candidate_count": 5,
+            "selected_frontier_id": "fx300_fy290",
+            "selected_frontier_rank": 0,
+            "top_value": 0.1435347213342878,
+            "top_margin": 0.006009609897443924,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 191
+        },
+        {
+            "step": 142,
+            "event": "frontier_selected",
+            "selected_xy": [
+                3.0,
+                2.9042893218813446
+            ],
+            "frontier_candidate_count": 5,
+            "selected_frontier_id": "fx300_fy290",
+            "selected_frontier_rank": 0,
+            "top_value": 0.1435347213342878,
+            "top_margin": 0.006009609897443924,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 192
+        },
+        {
+            "step": 143,
+            "event": "frontier_selected",
+            "selected_xy": [
+                3.0,
+                2.9042893218813446
+            ],
+            "frontier_candidate_count": 5,
+            "selected_frontier_id": "fx300_fy290",
+            "selected_frontier_rank": 0,
+            "top_value": 0.1435347213342878,
+            "top_margin": 0.006009609897443924,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 193
+        },
+        {
+            "step": 144,
+            "event": "frontier_selected",
+            "selected_xy": [
+                3.0,
+                2.9042893218813446
+            ],
+            "frontier_candidate_count": 5,
+            "selected_frontier_id": "fx300_fy290",
+            "selected_frontier_rank": 0,
+            "top_value": 0.1435347213342878,
+            "top_margin": 0.006009609897443924,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 194
+        },
+        {
+            "step": 146,
+            "event": "target_candidate",
+            "target_category": "couch",
+            "detector_confidence": 0.88916015625,
+            "bbox_xyxy": [
+                444.0,
+                229.00001525878906,
+                640.0,
+                372.0000305175781
+            ],
+            "track_id": "track_00025",
+            "track_state": "provisional",
+            "verdict": "defer",
+            "probability_true": null,
+            "reason_codes": [
+                "oracle_track_defer"
+            ],
+            "mask_area": 0.045257161458333334,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                2.5353390739601482,
+                -1.662851660479575,
+                0.2911798233404176
+            ],
+            "extent_xyz": [
+                0.6801380262139909,
+                0.8310853597125842,
+                0.3826664876429823
+            ],
+            "point_count": 3349,
+            "camera_distance": 2.7903282312650317,
+            "observation_count": 1,
+            "centroid_drift": 0.0,
+            "detector_mean": 0.88916015625,
+            "detector_std": 0.0,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": false,
+            "candidate_revoked": false,
+            "gt_semantic_match": false,
+            "gt_semantic_overlap": 0.0,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 195
+        },
+        {
+            "step": 146,
+            "event": "candidate_deferred",
+            "track_id": "track_00025",
+            "target_category": "couch",
+            "probability_true": null,
+            "reason_codes": [
+                "oracle_track_defer"
+            ],
+            "observation_count": 1,
+            "schema_version": 1,
+            "event_id": 196
+        },
+        {
+            "step": 145,
+            "event": "frontier_selected",
+            "selected_xy": [
+                3.0,
+                2.9042893218813446
+            ],
+            "frontier_candidate_count": 5,
+            "selected_frontier_id": "fx300_fy290",
+            "selected_frontier_rank": 0,
+            "top_value": 0.1435347213342878,
+            "top_margin": 0.006009609897443924,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 197
+        },
+        {
+            "step": 147,
+            "event": "target_candidate",
+            "target_category": "couch",
+            "detector_confidence": 0.87744140625,
+            "bbox_xyxy": [
+                448.0,
+                229.00001525878906,
+                640.0,
+                386.0000305175781
+            ],
+            "track_id": "track_00025",
+            "track_state": "rejected",
+            "verdict": "reject",
+            "probability_true": 0.0,
+            "reason_codes": [
+                "oracle_track_reject"
+            ],
+            "mask_area": 0.059827473958333335,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                2.537338847407224,
+                -1.6679247510272153,
+                0.3302570119047976
+            ],
+            "extent_xyz": [
+                0.9263860313206282,
+                1.298583476412769,
+                0.5006549318720989
+            ],
+            "point_count": 4122,
+            "camera_distance": 2.1691189952821883,
+            "observation_count": 2,
+            "centroid_drift": 0.005453012153313764,
+            "detector_mean": 0.88330078125,
+            "detector_std": 0.005859375,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": false,
+            "candidate_revoked": false,
+            "gt_semantic_match": false,
+            "gt_semantic_overlap": 0.0,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 198
+        },
+        {
+            "step": 147,
+            "event": "candidate_rejected",
+            "track_id": "track_00025",
+            "target_category": "couch",
+            "probability_true": 0.0,
+            "reason_codes": [
+                "oracle_track_reject"
+            ],
+            "observation_count": 2,
+            "schema_version": 1,
+            "event_id": 199
+        },
+        {
+            "step": 146,
+            "event": "frontier_selected",
+            "selected_xy": [
+                3.0,
+                2.9042893218813446
+            ],
+            "frontier_candidate_count": 5,
+            "selected_frontier_id": "fx300_fy290",
+            "selected_frontier_rank": 0,
+            "top_value": 0.1435347213342878,
+            "top_margin": 0.006009609897443924,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 200
+        },
+        {
+            "step": 147,
+            "event": "frontier_selected",
+            "selected_xy": [
+                3.0,
+                2.9042893218813446
+            ],
+            "frontier_candidate_count": 5,
+            "selected_frontier_id": "fx300_fy290",
+            "selected_frontier_rank": 0,
+            "top_value": 0.1435347213342878,
+            "top_margin": 0.006009609897443924,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 201
+        },
+        {
+            "step": 149,
+            "event": "target_candidate",
+            "target_category": "couch",
+            "detector_confidence": 0.83203125,
+            "bbox_xyxy": [
+                476.0000305175781,
+                228.00001525878906,
+                640.0,
+                428.0000305175781
+            ],
+            "track_id": "track_00026",
+            "track_state": "provisional",
+            "verdict": "defer",
+            "probability_true": null,
+            "reason_codes": [
+                "oracle_track_defer"
+            ],
+            "mask_area": 0.0586328125,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                2.4811241804048114,
+                -1.632448482229068,
+                0.2955843004286015
+            ],
+            "extent_xyz": [
+                0.7018777494298836,
+                0.6142692870036135,
+                0.5142024393726166
+            ],
+            "point_count": 4420,
+            "camera_distance": 2.1384927250559387,
+            "observation_count": 1,
+            "centroid_drift": 0.0,
+            "detector_mean": 0.83203125,
+            "detector_std": 0.0,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": false,
+            "candidate_revoked": false,
+            "gt_semantic_match": false,
+            "gt_semantic_overlap": 0.0,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 202
+        },
+        {
+            "step": 149,
+            "event": "candidate_deferred",
+            "track_id": "track_00026",
+            "target_category": "couch",
+            "probability_true": null,
+            "reason_codes": [
+                "oracle_track_defer"
+            ],
+            "observation_count": 1,
+            "schema_version": 1,
+            "event_id": 203
+        },
+        {
+            "step": 148,
+            "event": "frontier_selected",
+            "selected_xy": [
+                3.0,
+                2.9042893218813446
+            ],
+            "frontier_candidate_count": 5,
+            "selected_frontier_id": "fx300_fy290",
+            "selected_frontier_rank": 0,
+            "top_value": 0.1435347213342878,
+            "top_margin": 0.006009609897443924,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 204
+        },
+        {
+            "step": 149,
+            "event": "frontier_selected",
+            "selected_xy": [
+                3.0,
+                2.9042893218813446
+            ],
+            "frontier_candidate_count": 5,
+            "selected_frontier_id": "fx300_fy290",
+            "selected_frontier_rank": 0,
+            "top_value": 0.1435347213342878,
+            "top_margin": 0.006009609897443924,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 205
+        },
+        {
+            "step": 150,
+            "event": "frontier_selected",
+            "selected_xy": [
+                3.0,
+                2.9042893218813446
+            ],
+            "frontier_candidate_count": 5,
+            "selected_frontier_id": "fx300_fy290",
+            "selected_frontier_rank": 0,
+            "top_value": 0.1435347213342878,
+            "top_margin": 0.006009609897443924,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 206
+        },
+        {
+            "step": 151,
+            "event": "frontier_selected",
+            "selected_xy": [
+                3.0,
+                2.9042893218813446
+            ],
+            "frontier_candidate_count": 5,
+            "selected_frontier_id": "fx300_fy290",
+            "selected_frontier_rank": 0,
+            "top_value": 0.1435347213342878,
+            "top_margin": 0.006009609897443924,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 207
+        },
+        {
+            "step": 152,
+            "event": "frontier_selected",
+            "selected_xy": [
+                3.0,
+                2.9042893218813446
+            ],
+            "frontier_candidate_count": 5,
+            "selected_frontier_id": "fx300_fy290",
+            "selected_frontier_rank": 0,
+            "top_value": 0.1435347213342878,
+            "top_margin": 0.006009609897443924,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 208
+        },
+        {
+            "step": 153,
+            "event": "frontier_selected",
+            "selected_xy": [
+                3.0,
+                2.9042893218813446
+            ],
+            "frontier_candidate_count": 5,
+            "selected_frontier_id": "fx300_fy290",
+            "selected_frontier_rank": 0,
+            "top_value": 0.1435347213342878,
+            "top_margin": 0.006009609897443924,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 209
+        },
+        {
+            "step": 154,
+            "event": "frontier_selected",
+            "selected_xy": [
+                3.0,
+                2.9042893218813446
+            ],
+            "frontier_candidate_count": 5,
+            "selected_frontier_id": "fx300_fy290",
+            "selected_frontier_rank": 0,
+            "top_value": 0.1435347213342878,
+            "top_margin": 0.006009609897443924,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 210
+        },
+        {
+            "step": 155,
+            "event": "frontier_selected",
+            "selected_xy": [
+                3.0,
+                2.9042893218813446
+            ],
+            "frontier_candidate_count": 5,
+            "selected_frontier_id": "fx300_fy290",
+            "selected_frontier_rank": 0,
+            "top_value": 0.1435347213342878,
+            "top_margin": 0.006009609897443924,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 211
+        },
+        {
+            "step": 156,
+            "event": "frontier_selected",
+            "selected_xy": [
+                3.0,
+                2.9042893218813446
+            ],
+            "frontier_candidate_count": 5,
+            "selected_frontier_id": "fx300_fy290",
+            "selected_frontier_rank": 0,
+            "top_value": 0.1435347213342878,
+            "top_margin": 0.006009609897443924,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 212
+        },
+        {
+            "step": 157,
+            "event": "frontier_selected",
+            "selected_xy": [
+                3.0,
+                2.9042893218813446
+            ],
+            "frontier_candidate_count": 5,
+            "selected_frontier_id": "fx300_fy290",
+            "selected_frontier_rank": 0,
+            "top_value": 0.1435347213342878,
+            "top_margin": 0.006009609897443924,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 213
+        },
+        {
+            "step": 158,
+            "event": "frontier_selected",
+            "selected_xy": [
+                3.0,
+                2.9042893218813446
+            ],
+            "frontier_candidate_count": 5,
+            "selected_frontier_id": "fx300_fy290",
+            "selected_frontier_rank": 0,
+            "top_value": 0.1435347213342878,
+            "top_margin": 0.006009609897443924,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 214
+        },
+        {
+            "step": 159,
+            "event": "frontier_selected",
+            "selected_xy": [
+                3.0,
+                2.9042893218813446
+            ],
+            "frontier_candidate_count": 5,
+            "selected_frontier_id": "fx300_fy290",
+            "selected_frontier_rank": 0,
+            "top_value": 0.1435347213342878,
+            "top_margin": 0.006009609897443924,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 215
+        },
+        {
+            "step": 160,
+            "event": "frontier_selected",
+            "selected_xy": [
+                3.0,
+                2.9042893218813446
+            ],
+            "frontier_candidate_count": 5,
+            "selected_frontier_id": "fx300_fy290",
+            "selected_frontier_rank": 0,
+            "top_value": 0.1435347213342878,
+            "top_margin": 0.006009609897443924,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 216
+        },
+        {
+            "step": 161,
+            "event": "frontier_selected",
+            "selected_xy": [
+                3.0,
+                2.9042893218813446
+            ],
+            "frontier_candidate_count": 5,
+            "selected_frontier_id": "fx300_fy290",
+            "selected_frontier_rank": 0,
+            "top_value": 0.1435347213342878,
+            "top_margin": 0.006009609897443924,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 217
+        },
+        {
+            "step": 162,
+            "event": "frontier_selected",
+            "selected_xy": [
+                3.0,
+                2.9042893218813446
+            ],
+            "frontier_candidate_count": 5,
+            "selected_frontier_id": "fx300_fy290",
+            "selected_frontier_rank": 0,
+            "top_value": 0.14353015237769456,
+            "top_margin": 0.016586485350734148,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 218
+        },
+        {
+            "step": 163,
+            "event": "frontier_selected",
+            "selected_xy": [
+                3.0,
+                2.9042893218813446
+            ],
+            "frontier_candidate_count": 5,
+            "selected_frontier_id": "fx300_fy290",
+            "selected_frontier_rank": 0,
+            "top_value": 0.14353015237769456,
+            "top_margin": 0.019750024472980965,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 219
+        },
+        {
+            "step": 164,
+            "event": "frontier_selected",
+            "selected_xy": [
+                3.0,
+                2.9042893218813446
+            ],
+            "frontier_candidate_count": 5,
+            "selected_frontier_id": "fx300_fy290",
+            "selected_frontier_rank": 0,
+            "top_value": 0.14353015237769456,
+            "top_margin": 0.019750024472980965,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 220
+        },
+        {
+            "step": 165,
+            "event": "frontier_selected",
+            "selected_xy": [
+                2.45,
+                3.4
+            ],
+            "frontier_candidate_count": 7,
+            "selected_frontier_id": "fx245_fy340",
+            "selected_frontier_rank": 0,
+            "top_value": 0.16941821575164795,
+            "top_margin": 0.0,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 221
+        },
+        {
+            "step": 166,
+            "event": "frontier_selected",
+            "selected_xy": [
+                2.0396446609406724,
+                3.7103553390593276
+            ],
+            "frontier_candidate_count": 7,
+            "selected_frontier_id": "fx204_fy371",
+            "selected_frontier_rank": 0,
+            "top_value": 0.16941821575164795,
+            "top_margin": 0.0013034673273417674,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 222
+        },
+        {
+            "step": 167,
+            "event": "frontier_selected",
+            "selected_xy": [
+                2.0396446609406724,
+                3.7103553390593276
+            ],
+            "frontier_candidate_count": 7,
+            "selected_frontier_id": "fx204_fy371",
+            "selected_frontier_rank": 0,
+            "top_value": 0.18310736091586313,
+            "top_margin": 0.00117181405075642,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 223
+        },
+        {
+            "step": 168,
+            "event": "frontier_selected",
+            "selected_xy": [
+                1.8896446609406723,
+                3.9603553390593276
+            ],
+            "frontier_candidate_count": 7,
+            "selected_frontier_id": "fx189_fy396",
+            "selected_frontier_rank": 0,
+            "top_value": 0.16688803233811061,
+            "top_margin": 0.0006756207956621907,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 224
+        },
+        {
+            "step": 169,
+            "event": "frontier_selected",
+            "selected_xy": [
+                1.75,
+                3.9792893218813448
+            ],
+            "frontier_candidate_count": 7,
+            "selected_frontier_id": "fx175_fy398",
+            "selected_frontier_rank": 0,
+            "top_value": 0.15283788814052202,
+            "top_margin": 3.139344980937486e-05,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 225
+        },
+        {
+            "step": 170,
+            "event": "frontier_selected",
+            "selected_xy": [
+                1.75,
+                3.9792893218813448
+            ],
+            "frontier_candidate_count": 7,
+            "selected_frontier_id": "fx175_fy398",
+            "selected_frontier_rank": 1,
+            "top_value": 0.15224264242343172,
+            "top_margin": 5.263776898242756e-05,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 226
+        },
+        {
+            "step": 171,
+            "event": "frontier_selected",
+            "selected_xy": [
+                1.6469669914110114,
+                3.9530330085889887
+            ],
+            "frontier_candidate_count": 7,
+            "selected_frontier_id": "fx165_fy395",
+            "selected_frontier_rank": 0,
+            "top_value": 0.16126328656990327,
+            "top_margin": 0.0001582011162971353,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 227
+        },
+        {
+            "step": 172,
+            "event": "frontier_selected",
+            "selected_xy": [
+                2.45,
+                5.35
+            ],
+            "frontier_candidate_count": 7,
+            "selected_frontier_id": "fx245_fy535",
+            "selected_frontier_rank": 0,
+            "top_value": 0.14440377200632917,
+            "top_margin": 0.0005608221071576602,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 228
+        },
+        {
+            "step": 173,
+            "event": "frontier_selected",
+            "selected_xy": [
+                2.45,
+                5.35
+            ],
+            "frontier_candidate_count": 7,
+            "selected_frontier_id": "fx245_fy535",
+            "selected_frontier_rank": 0,
+            "top_value": 0.14346077907178872,
+            "top_margin": 0.0003591603565195056,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 229
+        },
+        {
+            "step": 174,
+            "event": "frontier_selected",
+            "selected_xy": [
+                2.5,
+                5.3603553390593275
+            ],
+            "frontier_candidate_count": 7,
+            "selected_frontier_id": "fx250_fy536",
+            "selected_frontier_rank": 2,
+            "top_value": 0.15462169973224016,
+            "top_margin": 2.9552822687073377e-05,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 230
+        },
+        {
+            "step": 175,
+            "event": "frontier_selected",
+            "selected_xy": [
+                2.5,
+                5.339644660940673
+            ],
+            "frontier_candidate_count": 7,
+            "selected_frontier_id": "fx250_fy534",
+            "selected_frontier_rank": 2,
+            "top_value": 0.161839674480836,
+            "top_margin": 9.508832291074687e-05,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 231
+        },
+        {
+            "step": 176,
+            "event": "frontier_selected",
+            "selected_xy": [
+                2.55,
+                5.35
+            ],
+            "frontier_candidate_count": 7,
+            "selected_frontier_id": "fx255_fy535",
+            "selected_frontier_rank": 2,
+            "top_value": 0.17609642202686676,
+            "top_margin": 0.0005743202989647866,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 232
+        },
+        {
+            "step": 177,
+            "event": "frontier_selected",
+            "selected_xy": [
+                2.592677669529661,
+                5.3426776695296665
+            ],
+            "frontier_candidate_count": 7,
+            "selected_frontier_id": "fx259_fy534",
+            "selected_frontier_rank": 2,
+            "top_value": 0.19023601016996025,
+            "top_margin": 0.009757788237979098,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 233
+        },
+        {
+            "step": 178,
+            "event": "frontier_selected",
+            "selected_xy": [
+                2.6,
+                5.364644660940672
+            ],
+            "frontier_candidate_count": 7,
+            "selected_frontier_id": "fx260_fy536",
+            "selected_frontier_rank": 2,
+            "top_value": 0.18230485344808356,
+            "top_margin": 0.001826631516102406,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 234
+        },
+        {
+            "step": 179,
+            "event": "frontier_selected",
+            "selected_xy": [
+                2.6,
+                5.364644660940672
+            ],
+            "frontier_candidate_count": 6,
+            "selected_frontier_id": "fx260_fy536",
+            "selected_frontier_rank": 0,
+            "top_value": 0.1805879939132385,
+            "top_margin": 0.0001097719812573339,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 235
+        },
+        {
+            "step": 180,
+            "event": "frontier_selected",
+            "selected_xy": [
+                1.4,
+                3.8
+            ],
+            "frontier_candidate_count": 6,
+            "selected_frontier_id": "fx140_fy380",
+            "selected_frontier_rank": 0,
+            "top_value": 0.18047822193198115,
+            "top_margin": 0.010406221437273572,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 236
+        },
+        {
+            "step": 182,
+            "event": "target_candidate",
+            "target_category": "couch",
+            "detector_confidence": 0.82763671875,
+            "bbox_xyxy": [
+                496.0000305175781,
+                238.00001525878906,
+                640.0,
+                456.0000305175781
+            ],
+            "track_id": "track_00027",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "mask_area": 0.07014973958333333,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                2.5481992929060877,
+                5.8618337379458705,
+                0.44577806584345364
+            ],
+            "extent_xyz": [
+                0.623311756170351,
+                0.6446708721294936,
+                0.8521532417012566
+            ],
+            "point_count": 5000,
+            "camera_distance": 1.8662661811559547,
+            "observation_count": 1,
+            "centroid_drift": 0.0,
+            "detector_mean": 0.82763671875,
+            "detector_std": 0.0,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.6677030162412994,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 237
+        },
+        {
+            "step": 182,
+            "event": "candidate_accepted",
+            "track_id": "track_00027",
+            "target_category": "couch",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "observation_count": 1,
+            "schema_version": 1,
+            "event_id": 238
+        },
+        {
+            "step": 182,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00027",
+            "target_category": "couch",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 239
+        },
+        {
+            "step": 181,
+            "event": "frontier_selected",
+            "selected_xy": [
+                1.4,
+                3.8
+            ],
+            "frontier_candidate_count": 6,
+            "selected_frontier_id": "fx140_fy380",
+            "selected_frontier_rank": 0,
+            "top_value": 0.18047822193198115,
+            "top_margin": 0.010406221437273572,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 240
+        },
+        {
+            "step": 182,
+            "event": "frontier_selected",
+            "selected_xy": [
+                2.6,
+                5.364644660940672
+            ],
+            "frontier_candidate_count": 6,
+            "selected_frontier_id": "fx260_fy536",
+            "selected_frontier_rank": 0,
+            "top_value": 0.17007200049470758,
+            "top_margin": 0.0403349797454757,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 241
+        },
+        {
+            "step": 184,
+            "event": "target_candidate",
+            "target_category": "couch",
+            "detector_confidence": 0.82763671875,
+            "bbox_xyxy": [
+                496.0000305175781,
+                238.00001525878906,
+                640.0,
+                456.0000305175781
+            ],
+            "track_id": "track_00027",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "mask_area": 0.07015299479166667,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                2.5516386535514046,
+                5.861574675413425,
+                0.4472657088146642
+            ],
+            "extent_xyz": [
+                0.6242839651430154,
+                0.6411450565766215,
+                0.8510612569520228
+            ],
+            "point_count": 5000,
+            "camera_distance": 1.8654412684587016,
+            "observation_count": 2,
+            "centroid_drift": 0.0034491035131280043,
+            "detector_mean": 0.82763671875,
+            "detector_std": 0.0,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.667672033780335,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 242
+        },
+        {
+            "step": 184,
+            "event": "candidate_accepted",
+            "track_id": "track_00027",
+            "target_category": "couch",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "observation_count": 2,
+            "schema_version": 1,
+            "event_id": 243
+        },
+        {
+            "step": 184,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00027",
+            "target_category": "couch",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 244
+        },
+        {
+            "step": 183,
+            "event": "frontier_selected",
+            "selected_xy": [
+                2.6,
+                5.364644660940672
+            ],
+            "frontier_candidate_count": 6,
+            "selected_frontier_id": "fx260_fy536",
+            "selected_frontier_rank": 0,
+            "top_value": 0.17007200049470758,
+            "top_margin": 0.0403349797454757,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 245
+        },
+        {
+            "step": 184,
+            "event": "frontier_selected",
+            "selected_xy": [
+                2.6,
+                5.364644660940672
+            ],
+            "frontier_candidate_count": 6,
+            "selected_frontier_id": "fx260_fy536",
+            "selected_frontier_rank": 0,
+            "top_value": 0.16497079174069282,
+            "top_margin": 0.03523377099146094,
+            "stuck_to_last": false,
+            "cyclic_suppressed": false,
+            "slow_think_reranked": false,
+            "schema_version": 1,
+            "event_id": 246
+        },
+        {
+            "step": 186,
+            "event": "target_candidate",
+            "target_category": "couch",
+            "detector_confidence": 0.853515625,
+            "bbox_xyxy": [
+                4.0,
+                241.00001525878906,
+                220.0,
+                400.0000305175781
+            ],
+            "track_id": "track_00028",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "mask_area": 0.039990234375,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                1.194678283989872,
+                6.090605149880533,
+                0.5421172638465481
+            ],
+            "extent_xyz": [
+                0.8148337536341155,
+                0.32656913203454785,
+                0.6740280053342649
+            ],
+            "point_count": 5000,
+            "camera_distance": 2.214074249448082,
+            "observation_count": 1,
+            "centroid_drift": 0.0,
+            "detector_mean": 0.853515625,
+            "detector_std": 0.0,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.2744810744810745,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 247
+        },
+        {
+            "step": 186,
+            "event": "candidate_accepted",
+            "track_id": "track_00028",
+            "target_category": "couch",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "observation_count": 1,
+            "schema_version": 1,
+            "event_id": 248
+        },
+        {
+            "step": 186,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00028",
+            "target_category": "couch",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 249
+        },
+        {
+            "step": 186,
+            "event": "target_navigation_enter",
+            "target_category": "couch",
+            "target_detected": true,
+            "schema_version": 1,
+            "event_id": 250
+        },
+        {
+            "step": 187,
+            "event": "target_candidate",
+            "target_category": "couch",
+            "detector_confidence": 0.89453125,
+            "bbox_xyxy": [
+                488.0,
+                237.00001525878906,
+                640.0,
+                476.0000305175781
+            ],
+            "track_id": "track_00027",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "mask_area": 0.08045247395833334,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                2.5347713482151573,
+                5.8510811345309985,
+                0.44479355019612155
+            ],
+            "extent_xyz": [
+                0.5807702694636503,
+                0.652078360453288,
+                0.8804913275121556
+            ],
+            "point_count": 5000,
+            "camera_distance": 1.6213039063200267,
+            "observation_count": 3,
+            "centroid_drift": 0.01720256314681632,
+            "detector_mean": 0.8499348958333334,
+            "detector_std": 0.031534384447446946,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.6610965001011532,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 251
+        },
+        {
+            "step": 187,
+            "event": "candidate_accepted",
+            "track_id": "track_00027",
+            "target_category": "couch",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "observation_count": 3,
+            "schema_version": 1,
+            "event_id": 252
+        },
+        {
+            "step": 187,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00027",
+            "target_category": "couch",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 253
+        },
+        {
+            "step": 188,
+            "event": "target_candidate",
+            "target_category": "couch",
+            "detector_confidence": 0.884765625,
+            "bbox_xyxy": [
+                509.0,
+                243.00001525878906,
+                640.0,
+                478.0000305175781
+            ],
+            "track_id": "track_00027",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "mask_area": 0.056028645833333335,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                2.411003111629168,
+                5.931514226962352,
+                0.40507828793610867
+            ],
+            "extent_xyz": [
+                0.3833473172473725,
+                0.6818569981578992,
+                0.7330960716614952
+            ],
+            "point_count": 5000,
+            "camera_distance": 1.4252708782940908,
+            "observation_count": 4,
+            "centroid_drift": 0.15387710260641566,
+            "detector_mean": 0.858642578125,
+            "detector_std": 0.031197503819013366,
+            "distinct_yaw_bins": 1,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.6735998140831978,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 254
+        },
+        {
+            "step": 188,
+            "event": "candidate_accepted",
+            "track_id": "track_00027",
+            "target_category": "couch",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "observation_count": 4,
+            "schema_version": 1,
+            "event_id": 255
+        },
+        {
+            "step": 188,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00027",
+            "target_category": "couch",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 256
+        },
+        {
+            "step": 193,
+            "event": "target_candidate",
+            "target_category": "couch",
+            "detector_confidence": 0.884765625,
+            "bbox_xyxy": [
+                326.0000305175781,
+                237.00001525878906,
+                640.0,
+                479.0
+            ],
+            "track_id": "track_00027",
+            "track_state": "accepted",
+            "verdict": "accept",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "mask_area": 0.16182291666666668,
+            "depth_valid_ratio": 1.0,
+            "estimated_centroid": [
+                2.5737306848455934,
+                5.900276737605303,
+                0.5177590127451319
+            ],
+            "extent_xyz": [
+                0.8063955811862313,
+                0.4795860651243755,
+                0.7412920901598422
+            ],
+            "point_count": 4999,
+            "camera_distance": 1.0984855078456826,
+            "observation_count": 5,
+            "centroid_drift": 0.04614884827581051,
+            "detector_mean": 0.8638671875,
+            "detector_std": 0.029796200565092763,
+            "distinct_yaw_bins": 2,
+            "candidate_committed": true,
+            "candidate_revoked": false,
+            "gt_semantic_match": true,
+            "gt_semantic_overlap": 0.65386626971355,
+            "gt_instance_id": null,
+            "candidate_to_gt_distance": null,
+            "candidate_navigable": null,
+            "agent_to_candidate_geodesic": null,
+            "schema_version": 1,
+            "event_id": 257
+        },
+        {
+            "step": 193,
+            "event": "candidate_accepted",
+            "track_id": "track_00027",
+            "target_category": "couch",
+            "probability_true": 1.0,
+            "reason_codes": [
+                "oracle_track_accept"
+            ],
+            "observation_count": 5,
+            "schema_version": 1,
+            "event_id": 258
+        },
+        {
+            "step": 193,
+            "event": "candidate_committed_to_map",
+            "track_id": "track_00027",
+            "target_category": "couch",
+            "num_clouds": 1,
+            "schema_version": 1,
+            "event_id": 259
+        },
+        {
+            "step": 195,
+            "event": "stop_attempt",
+            "action_source": "policy_or_pointnav",
+            "commit_state": "none",
+            "success_if_stop_now": null,
+            "distance_to_goal": null,
+            "geodesic_to_goal": null,
+            "target_visible": true,
+            "candidate_semantic_correct": null,
+            "candidate_location_correct": null,
+            "schema_version": 1,
+            "event_id": 260
+        }
+    ],
+    "candidate_admission": {
+        "enabled": true,
+        "mode": "oracle_track",
+        "track_id": "track_00027",
+        "verdict": "accept",
+        "probability_true": 1.0,
+        "reason_codes": [
+            "oracle_track_accept"
+        ]
+    },
+    "active_candidate_track": "track_00027",
+    "candidate_admission_summary": {
+        "candidate_track_count": 28,
+        "accepted_track_count": 2,
+        "rejected_track_count": 7,
+        "revoked_track_count": 0,
+        "deferred_observation_count": 26,
+        "timeout_fallback_accept_count": 0,
+        "first_candidate_step": 10,
+        "first_accept_step": 182,
+        "first_revoke_step": null,
+        "candidate_navigation_hijack_count": 4
+    },
+    "nav_mode": "navigate",
+    "step_id": 195
+}
